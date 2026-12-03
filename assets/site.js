@@ -20,7 +20,7 @@
   const devMenu=$('.dev-menu');
   document.addEventListener('click',e=>{if(devMenu.open&&(!devMenu.contains(e.target)||e.target.closest('a')))devMenu.open=false;});
   devMenu.addEventListener('keydown',e=>{if(e.key==='Escape'){devMenu.open=false;devMenu.querySelector('summary').focus();}});
-  const themeLabels={portfolio:'포트폴리오',archive:'개발·학습 기록 (이전 홈)',editorial:'프로젝트 인덱스',cinematic:'시네마틱',terminal:'터미널',dashboard:'대시보드'};
+  const themeLabels={portfolio:'포트폴리오',journal:'초기 TIL',archive:'개발·학습 기록 (이전 홈)'};
   const themeMenu=document.createElement('details');
   themeMenu.className='pf-settings';
   themeMenu.innerHTML='<summary aria-label="사이트 디자인 설정">디자인 <span class="pf-theme-current"></span><span aria-hidden="true">▾</span></summary><div class="pf-settings-panel" role="group" aria-label="사이트 디자인 선택"><p>디자인 스타일</p>'+Object.entries(themeLabels).map(([id,name])=>'<button type="button" data-theme-option="'+id+'" aria-pressed="false">'+name+'</button>').join('')+'<small>선택한 디자인은 이 브라우저에 저장됩니다.</small></div>';
@@ -30,7 +30,7 @@
   settingsFooter.append(themeMenu);
   const syncThemeMenu=()=>{const current=window.TIL_PORTFOLIO?.theme||'portfolio';themeMenu.querySelector('.pf-theme-current').textContent=themeLabels[current]||themeLabels.portfolio;themeMenu.querySelectorAll('[data-theme-option]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeOption===current)));};
   syncThemeMenu();
-  themeMenu.addEventListener('click',e=>{const button=e.target.closest('[data-theme-option]');if(!button)return;const theme=button.dataset.themeOption;if(!window.TIL_PORTFOLIO?.setTheme(theme))return;syncThemeMenu();themeMenu.open=false;themeMenu.querySelector('summary').focus();const routeNow=route();if(routeNow.type==='home'){const target=$('#sitePages');target.innerHTML=home();}});
+  themeMenu.addEventListener('click',e=>{const button=e.target.closest('[data-theme-option]');if(!button)return;const theme=button.dataset.themeOption;if(!window.TIL_PORTFOLIO?.setTheme(theme))return;syncThemeMenu();themeMenu.open=false;themeMenu.querySelector('summary').focus();if(['home','list'].includes(route().type))navigate();});
   document.addEventListener('click',e=>{if(themeMenu.open&&!themeMenu.contains(e.target))themeMenu.open=false;});
   themeMenu.addEventListener('keydown',e=>{if(e.key==='Escape'){themeMenu.open=false;themeMenu.querySelector('summary').focus();}});
   page.insertAdjacentHTML('afterbegin','<div id="sitePages" hidden></div><header id="listIntro" hidden></header><div id="siteFilters" hidden></div>');
@@ -314,7 +314,17 @@
     const menu=r.type==='documents'?'documents':r.type==='career'?(window.TIL_SHOWCASE?.has(r.id)?'projects':'documents'):r.type==='home'||r.type==='search'?'home':['project','projects','reflection'].includes(r.type)?'projects':['library','material'].includes(r.type)?'library':['algorithms','algorithm'].includes(r.type)?'algorithms':'list';
     devMenu.open=false;
     document.querySelectorAll('[data-menu]').forEach(a=>{if(a.dataset.menu===menu)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-    if(custom){for(const id of ['listPage','articlePage','libraryPage','algorithmPage'])$('#'+id).hidden=true;const target=$('#sitePages');target.hidden=false;
+    const journal = document.body.dataset.portfolioTheme === 'journal' && ['home','list'].includes(r.type);
+    document.body.classList.toggle('journal-home', journal);
+    $('#listPage .topic-head').hidden = !journal;
+    if(journal){
+      for(const id of ['articlePage','libraryPage','algorithmPage'])$('#'+id).hidden=true;
+      $('#listPage').hidden=false;
+      $('#listIntro').hidden=false;
+      $('#listIntro').innerHTML='<span class="journal-label">TIL</span><h1>공부하면서<br>적어둔 것들</h1><p>C++와 Unreal을 배우면서 막혔던 부분과 직접 만든 기능을 날짜별로 남겼습니다.</p><div class="journal-stats"><span>기록 '+records.length+'개</span><span>주제 '+$('#topicTotal').textContent+'개</span></div>';
+      $('#listPage').prepend(dateBox);
+      views.record.update({query:'',tags:[]});
+    }else if(custom){for(const id of ['listPage','articlePage','libraryPage','algorithmPage'])$('#'+id).hidden=true;const target=$('#sitePages');target.hidden=false;
       if(r.type==='home')target.innerHTML=home();else if(r.type==='projects')target.innerHTML=projectList();else if(r.type==='search')target.innerHTML=searchPage(r.id||'');else if(r.type==='career'||r.type==='documents'){target.innerHTML=window.TIL_CAREER.render(r.type==='career'?r.id||'':'');window.TIL_CAREER.attach(target);}else{const p=projects.find(p=>p.id===r.id);if(!p||(r.type==='reflection'&&!p.reflection))target.innerHTML='<h1>글을 찾을 수 없습니다</h1><a href="#projects">프로젝트 목록으로</a>';else{target.innerHTML=r.type==='reflection'?reflection(p):projectPage(p);if(r.type==='project'){if(lastProject!==p.id)projectFilter={query:'',tags:[],from:'',to:'',sort:'asc'};lastProject=p.id;filters('project',$('#projectFilterSlot'));apply({});}}}
     }else if(!reading){const kind=menu==='library'?'material':menu==='algorithms'?'algorithm':'record';$('#listIntro').hidden=false;$('#listIntro').innerHTML=`<h1>${kind==='record'?'학습 기록':kind==='material'?'자료실':'알고리즘'}</h1><p class="intro">${kind==='record'?'프로젝트 작업과 공부한 과정을 날짜별로 모았습니다.':kind==='material'?'분야를 선택하거나 함수·개념 이름으로 검색하세요.':'풀이 과정과 제출 결과를 남긴 기록입니다. 미완성 문제도 함께 표시합니다.'}</p>`;$('#siteFilters').hidden=false;filters(kind,$('#siteFilters'));}
     // Asynchronous readers build the outline when the current article is ready.
