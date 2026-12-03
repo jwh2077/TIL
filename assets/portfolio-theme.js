@@ -1,2 +1,2 @@
 /* Default home theme; visitor preferences stay in the browser. */
-window.TIL_PORTFOLIO_THEME='editorial';
+window.TIL_PORTFOLIO_THEME='portfolio';

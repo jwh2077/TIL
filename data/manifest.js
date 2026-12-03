@@ -1,10 +1,10 @@
 window.TIL_INDEX = {
   "records": [
     {
-      "id": "20261125-dont-drop",
-      "date": "2026-11-25",
+      "id": "20261124-dont-drop",
+      "date": "2026-11-24",
       "date_end": null,
-      "date_label": "2026-11-25",
+      "date_label": "2026-11-24",
       "title": "Don’t Drop · 캐릭터 작업을 돌아보며",
       "summary": "팀 회고 브로셔를 작성하며 공격할 때 걸음이 멈추던 문제와 무기 손잡이가 손에서 어긋나던 문제를 정리했다.",
       "project": "Don’t Drop",
@@ -15,7 +15,7 @@ window.TIL_INDEX = {
       ],
       "activity": "team",
       "month": "2026-11",
-      "file": "data/2026/11/2026-11-25.js"
+      "file": "data/2026/11/2026-11-24.js"
     },
     {
       "id": "20261123-dont-drop",

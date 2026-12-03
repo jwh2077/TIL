@@ -265,3 +265,9 @@ body:has(.career-case) #readingToc{display:none!important}.career-case{color:#20
 .career-project-image{display:none!important}.career-case-facts{break-inside:avoid}
 .career-case-section{break-inside:auto}.career-case-section h2,.career-case-section h3{break-after:avoid}
 }
+
+@media print{
+  .career-case .career-case-section{padding-block:4mm}
+  .career-case p,.career-prose p{orphans:3;widows:3}
+  .career-prose tr,.career-case figure{break-inside:avoid}
+}

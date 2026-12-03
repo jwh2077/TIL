@@ -3,6 +3,7 @@
   const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const cases=[
     {
+      homeStory:{linkLabel:'공격 판정 조사 과정',title:'공격 모션은 나오는데 피해가 들어가지 않을 때',text:'공격 대상과 Notify 실행 시점, 충돌 범위를 나눠 살폈습니다. 제 테스트에서는 충돌 박스 높이를 조정한 뒤 판정이 더 안정적으로 들어왔습니다. 팀 발표에는 공격 순간에 전방 범위를 검사하는 방법도 담겼습니다.'},
       id:'case-priest',index:'02',title:'Project Priest',kind:'팀 액션 게임 · 4명',status:'발표 완료',
       period:'2026.09',engine:'Unreal Engine 5 · C++',role:'적 AI · 무기 파츠 · UI 데이터 연동',
       lead:'적의 행동 전환과 공격 판정을 구현하면서, 상태가 연결되는 구간의 문제를 추적했습니다.',
@@ -18,6 +19,7 @@
       evidence:'TIL 2026.09.07~09.30 / 팀 발표 및 플레이 기록',record:'20260925-priest-ai'
     },
     {
+      homeStory:{title:'가드를 풀면 방어구 무게에 맞춰 이동 속도를 다시 계산한다',text:'가드를 풀 때 기본 속도로 되돌리면 무거운 방어구의 감속 효과까지 사라질 수 있습니다. 가드 상태가 바뀌는 순간 캐릭터가 알림을 받아, 현재 방어구 무게와 가드 여부로 이동 속도를 다시 계산하도록 바꿨습니다.',record:'20261117-dont-drop'},
       id:'case-dontdrop',index:'01',title:'Don’t Drop',kind:'팀 멀티플레이 게임 · 5명',status:'발표 완료',
       projectName:'Don’t Drop',
       period:'2026.10~11',engine:'Unreal Engine 5.6 · C++',role:'캐릭터 이동 · 입력 · 전투 연결',
@@ -48,6 +50,7 @@
       evidence:'TIL 2026.10.12 / RPC·숫자 야구 실습 기록',record:'20261012-chatx'
     },
     {
+      homeStory:{linkLabel:'상점·아이템 구조',title:'상점 거래와 아이템 소유권 분리',text:'Shop은 구매·판매를 처리하고 Item은 아이템 데이터를 관리하도록 나눴습니다. 아이템 소유권은 unique_ptr로 표현하고, 전투·아이템·골드 기록을 Logger에 모았습니다. 당시 상점 화면과 집계 화면에서 두 기능을 살펴볼 수 있습니다.'},
       id:'case-textrpg',index:'03',title:'제13 던전',kind:'C++ 콘솔 팀 프로젝트',status:'팀 과제 마무리',
       period:'2026.07~08',engine:'C++ · STL',role:'상점 · 아이템 · Logger',
       lead:'상점 기능을 구현하고 아이템 소유권과 클래스 책임을 분리했습니다.',
@@ -127,5 +130,5 @@
       '<footer class="career-case-footer"><span>근거 · '+esc(item.evidence)+'</span><a href="#record='+encodeURIComponent(item.record)+'">원본 작업 기록 보기 →</a></footer>'+
       '<div class="career-case-next"><span>다음 프로젝트</span><a href="#career='+esc(cases[(cases.indexOf(item)+1)%cases.length].id)+'">'+esc(cases[(cases.indexOf(item)+1)%cases.length].title)+' →</a></div></div>';
   }
-  window.TIL_SHOWCASE={detail,workFigures,has:id=>cases.some(c=>c.id===id),cases:cases.map(({id,index,title,kind,status,period,engine,role,lead,summary,tags,projectName})=>({id,index,title,kind,status,period,engine,role,lead,summary,tags,projectName}))};
+  window.TIL_SHOWCASE={detail,workFigures,has:id=>cases.some(c=>c.id===id),cases:cases.map(({id,index,title,kind,status,period,engine,role,lead,summary,tags,projectName,record,homeStory,observation})=>({id,index,title,kind,status,period,engine,role,lead,summary,tags,projectName,record,homeStory,observation}))};
 })();

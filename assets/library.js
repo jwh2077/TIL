@@ -26,8 +26,9 @@
   function controls() {
     $('#materialTopics').innerHTML = [['all','모든 분야'],...Object.entries(topics).filter(([id])=>materials.some(r=>fields(r).includes(id)))].map(([id,label])=>`<button type="button" class="project" data-field="${id}" aria-pressed="${id==='all'?state.fields.length===0:state.fields.includes(id)}">${label}</button>`).join('');
   }
-  const queryTerms = query => query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  const contains = (text, query) => queryTerms(query).every(term => String(text).toLocaleLowerCase().includes(term));
+  const searchText = window.TIL_FILTERS?.searchText ?? (value => String(value).trim().toLocaleLowerCase());
+  const queryTerms = query => searchText(query).split(/\s+/).filter(Boolean);
+  const contains = (text, query) => queryTerms(query).every(term => searchText(text).includes(term));
   const matchesQuery = (r, query) => contains([r.title,r.summary,classification(r),...(r.outline||[]).map(s=>s.text)].join(' '), query);
   const subjectGroups = window.TIL_LIBRARY_NAVIGATION || [];
   if(!subjectGroups.some(g=>g.id===state.subject)&&!['all','pinned','unfiled'].includes(state.subject))state.subject='all';

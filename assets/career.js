@@ -59,7 +59,8 @@ const groups=[
 ];
 const remaining=docs.filter(d=>!groups.some(g=>g.items.includes(d)));
 if(remaining.length)groups.push({title:'기타 문서',items:remaining});
-const matches=(d,q)=>[d.title,d.summary,d.markdown].join(' ').toLocaleLowerCase().includes(q.trim().toLocaleLowerCase());
+const searchText=window.TIL_FILTERS?.searchText ?? (value=>String(value).trim().toLocaleLowerCase());
+const matches=(d,q)=>searchText([d.title,d.summary,d.markdown].join(' ')).includes(searchText(q));
 const matchingDocuments=q=>docs.filter(d=>matches(d,q));
 function catalog(q){
   const html=groups.map(group=>{

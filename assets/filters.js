@@ -23,14 +23,15 @@
     if(topics.includes('project'))found.push('project');
     return found;
   }
+  const searchText=value=>String(value??'').trim().toLocaleLowerCase().replace(/[‘’]/g,"'");
   function matches(r,state,kind) {
     if(state.category&&state.category!=='all'&&!categoriesOf(r,kind).includes(state.category))return false;
     if(state.from&&state.to&&state.from>state.to)return false;
     if((state.from||state.to)&&(!r.date||(state.from&&(r.date_end||r.date)<state.from)||(state.to&&r.date>state.to)))return false;
     if(!(state.tags||[]).every(t=>tags(r,kind).includes(kind==='algorithm'?normalizeAlgorithmTag(t):t)))return false;
-    if(kind==='record'&&state.query&&!([r.title,r.summary,r.project,...tags(r,kind)].join(' ').toLocaleLowerCase().includes(state.query.trim().toLocaleLowerCase())))return false;
+    if(kind==='record'&&state.query&&!searchText([r.title,r.summary,r.project,...tags(r,kind)].join(' ')).includes(searchText(state.query)))return false;
     return true;
   }
   function compare(a,b,sort='desc'){if(!a.date||!b.date)return !a.date&&!b.date?0:!a.date?1:-1;return (sort==='asc'?1:-1)*a.date.localeCompare(b.date);}
-  window.TIL_FILTERS={tags,matches,compare,labels,categories,categoriesOf,normalizeAlgorithmTag,algorithmTagLabel,algorithmTagGroups};
+  window.TIL_FILTERS={searchText,tags,matches,compare,labels,categories,categoriesOf,normalizeAlgorithmTag,algorithmTagLabel,algorithmTagGroups};
 })();

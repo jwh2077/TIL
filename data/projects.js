@@ -29,13 +29,15 @@ window.TIL_PROJECTS = [{
     {title:'프레임이 달라지면 공격 판정도 달라졌다',text:'공격 모션은 나오는데 피해가 들어가지 않는 경우가 있었다. 프레임이 바뀌었을 때도 같은 결과가 나오게 만드는 게 어려웠다. 문서에서 본 내용과 실제 엔진 동작이 달라 로직을 다시 구성하기도 했다. 예상하지 못한 조건에서 문제가 남아 있어, 한 번 동작하는 것만으로 끝내기는 어려웠다.'},
     {title:'내 파츠 데이터와 팀원의 화면 연결하기',text:'UI와 파츠 시스템을 연결할 때 담당 팀원과 필요한 값과 연결할 부분을 같이 봤다. 각자 만든 뒤 마지막에 합치기보다, 어떤 값을 주고받을지 작업하면서 맞추는 게 도움이 됐다.'},
     {title:'공부와 구현을 같이 진행했던 부분',text:'연휴와 주말을 빼면 실제 작업 기간은 약 15일이었다. 그 안에서 Behavior Tree, Blackboard, MVC처럼 익숙하지 않은 개념을 공부하면서 구현해야 했다. 공부에 예상보다 시간이 많이 들어 구현하고 다듬을 시간이 부족했다. 다시 AI를 만든다면 감지부터 Blackboard, Behavior Tree, 이동, 애니메이션과 공격 판정까지 연결되는 흐름을 먼저 정리하고 싶다.'}
-  ],sources:['ProjectPriest_프로젝트_돌아보기.md · 로컬 원자료','ProjectPriest_개발_원자료.md · 로컬 원자료','팀 발표 PDF 34쪽 · 정우혁 돌아보기','2026-09-30 ProjectPriest 대화 · 실제 작업 기간과 파츠 기능 설명'],notice:'9월 29일 발표를 마치고, 9월 30일에 작업을 돌아보며 적었다. 날짜를 적지 않은 작업도 있어 정확한 수정일은 구분하기 어렵다. 당시 수정하면서 적어 둔 내용은 마지막 코드와 조금 다를 수 있다.'}
+  ],sources:['ProjectPriest_프로젝트_돌아보기.md · 로컬 원자료','ProjectPriest_개발_원자료.md · 로컬 원자료','팀 발표 PDF 34쪽 · 개인 회고','2026-09-30 ProjectPriest 대화 · 실제 작업 기간과 파츠 기능 설명'],notice:'9월 29일 발표를 마치고, 9월 30일에 작업을 돌아보며 적었다. 날짜를 적지 않은 작업도 있어 정확한 수정일은 구분하기 어렵다. 당시 수정하면서 적어 둔 내용은 마지막 코드와 조금 다를 수 있다.'}
 }];
 
 // Optional project media and grouped entry points; daily records remain unchanged.
 window.TIL_PROJECTS.push(...[
   {
     id: 'chapter-4-team',
+    cardRole: '캐릭터 이동 · 방어구 무게 연동',
+    gameplay: '좁아지는 링에서 상대를 밀어내고 마지막까지 살아남는 멀티플레이 액션 게임입니다.',
     cover: {src: 'assets/images/dont-drop-demo.webp', alt: '짙은 남색과 청록색 배경에 노란 Don’t Drop 로고가 놓인 타이틀 화면'},
     media: {label: 'Don’t Drop 팀 시연 영상', url: 'https://www.youtube.com/watch?v=Z17FAkNCGB4'},
     links: [{label: '팀 프로젝트 저장소', url: 'https://github.com/NBcampUnrealTrack/10th-Team2-CH4-Project'}],
@@ -195,6 +197,7 @@ window.TIL_PROJECTS.push(...[
     period: "2026.07.28–08.05", period_end: "2026-08-05",
     period_note: "과정 일정표의 CH2 팀 프로젝트 발제부터 마감·발표까지.",
     "title": "제13 던전",
+    gameplay: "텍스트로 전투와 아이템 거래를 진행하는 C++ 콘솔 RPG.",
     cover: { src: "assets/images/team-textrpg-shop-stats.png", alt: "제13 던전의 탕비실 자판기 구매 화면, 보급품 회수소 판매 화면, 아이템·골드 집계 화면" },
     "archive": true,
     "activity": "team",

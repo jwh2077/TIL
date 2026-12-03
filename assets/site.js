@@ -15,13 +15,20 @@
   const views={record:window.TIL_RECORD_VIEW,material:window.TIL_MATERIAL_VIEW,algorithm:window.TIL_ALGORITHM_VIEW};
   const route=()=>{const hash=location.hash.slice(1);if(!hash||hash==='home'||hash==='top')return {type:'home'};if(hash==='career')return {type:'documents'};const at=hash.indexOf('=');return at<0?{type:hash}:{type:hash.slice(0,at),id:decodeURIComponent(hash.slice(at+1))};};
   const page=$('main');
-  $('body').insertAdjacentHTML('afterbegin','<a class="skip-link" href="#top">본문으로 바로가기</a><div class="site-header"><a class="site-brand" href="#home">개발·학습 기록 <span>C++ · Unreal Engine</span></a><nav aria-label="주 메뉴">'+[['home','홈'],['projects','프로젝트'],['list','학습 기록'],['library','자료실'],['algorithms','알고리즘'],['documents','문서']].map(([id,label])=>`<a href="#${id}" data-menu="${id}">${label}</a>`).join('')+'</nav></div>');
-  const themeLabels={editorial:'포트폴리오',cinematic:'시네마틱',terminal:'터미널',dashboard:'대시보드'};
+  const menuLink=(id,label)=>'<a href="#'+id+'" data-menu="'+id+'">'+label+'</a>';
+  $('body').insertAdjacentHTML('afterbegin','<a class="skip-link" href="#top">본문으로 바로가기</a><div class="site-header"><a class="site-brand" data-menu="home" href="#home">게임 클라이언트 포트폴리오</a><nav aria-label="주 메뉴">'+menuLink('projects','프로젝트')+menuLink('documents','이력서·문서')+'<details class="dev-menu"><summary>개발 기록</summary><div>'+menuLink('list','학습 기록')+menuLink('library','자료실')+menuLink('algorithms','알고리즘')+'</div></details></nav></div>');
+  const devMenu=$('.dev-menu');
+  document.addEventListener('click',e=>{if(devMenu.open&&(!devMenu.contains(e.target)||e.target.closest('a')))devMenu.open=false;});
+  devMenu.addEventListener('keydown',e=>{if(e.key==='Escape'){devMenu.open=false;devMenu.querySelector('summary').focus();}});
+  const themeLabels={portfolio:'포트폴리오',archive:'개발·학습 기록 (이전 홈)',editorial:'프로젝트 인덱스',cinematic:'시네마틱',terminal:'터미널',dashboard:'대시보드'};
   const themeMenu=document.createElement('details');
   themeMenu.className='pf-settings';
   themeMenu.innerHTML='<summary aria-label="사이트 디자인 설정">디자인 <span class="pf-theme-current"></span><span aria-hidden="true">▾</span></summary><div class="pf-settings-panel" role="group" aria-label="사이트 디자인 선택"><p>디자인 스타일</p>'+Object.entries(themeLabels).map(([id,name])=>'<button type="button" data-theme-option="'+id+'" aria-pressed="false">'+name+'</button>').join('')+'<small>선택한 디자인은 이 브라우저에 저장됩니다.</small></div>';
-  document.querySelector('.site-header').append(themeMenu);
-  const syncThemeMenu=()=>{const current=window.TIL_PORTFOLIO?.theme||'editorial';themeMenu.querySelector('.pf-theme-current').textContent=themeLabels[current]||themeLabels.editorial;themeMenu.querySelectorAll('[data-theme-option]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeOption===current)));};
+  const settingsFooter=document.createElement('footer');
+  settingsFooter.className='site-preferences';
+  document.body.append(settingsFooter);
+  settingsFooter.append(themeMenu);
+  const syncThemeMenu=()=>{const current=window.TIL_PORTFOLIO?.theme||'portfolio';themeMenu.querySelector('.pf-theme-current').textContent=themeLabels[current]||themeLabels.portfolio;themeMenu.querySelectorAll('[data-theme-option]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeOption===current)));};
   syncThemeMenu();
   themeMenu.addEventListener('click',e=>{const button=e.target.closest('[data-theme-option]');if(!button)return;const theme=button.dataset.themeOption;if(!window.TIL_PORTFOLIO?.setTheme(theme))return;syncThemeMenu();themeMenu.open=false;themeMenu.querySelector('summary').focus();const routeNow=route();if(routeNow.type==='home'){const target=$('#sitePages');target.innerHTML=home();}});
   document.addEventListener('click',e=>{if(themeMenu.open&&!themeMenu.contains(e.target))themeMenu.open=false;});
@@ -36,7 +43,9 @@
   function projectCover(p){
     return p.cover ? '<img class="project-cover" src="'+esc(p.cover.src)+'" alt="'+esc(p.cover.alt)+'" width="960" height="540">' : '';
   }
-  function home(){return window.TIL_PORTFOLIO.home();}
+  function home(){
+    return window.TIL_PORTFOLIO?.home?.() ?? '<h1>게임 클라이언트 포트폴리오</h1><p>홈 화면을 불러오지 못했습니다.</p><nav class="search-jumps" aria-label="자료 바로가기"><a href="#projects">프로젝트</a><a href="#list">학습 기록</a><a href="#library">자료실</a></nav>';
+  }
 
   function projectList(){
     const isTeam=p=>p.activity==='team'||Boolean(p.team);
@@ -89,15 +98,20 @@
     }).join(''));
   }
 
+  function projectHistory(p){
+    const count=projectRecords(p).length;
+    return section('project-history','전체 작업 기록','<details class="project-journal"><summary>작업 기록 '+count+'개 보기</summary><div id="projectFilterSlot"></div><div id="projectRows"></div></details>');
+  }
   function teamProjectPage(p){
     const technicalCase=window.TIL_SHOWCASE?.cases.find(c=>c.projectName===p.title);
     const caseLink=technicalCase?'<a class="source" href="#career='+encodeURIComponent(technicalCase.id)+'">기술 사례 →</a>':'';
     const facts=[['기간',p.period],['팀',p.team],['기술',p.technology]].filter(([,v])=>v);
-    const intro='<a class="source" href="#projects">← 프로젝트 목록</a><header class="project-intro team-detail-intro"><p class="team-detail-kind">팀 프로젝트'+(p.featured?' · 대표 프로젝트':'')+'</p><h1>'+esc(p.title)+'</h1><p class="intro">'+esc(p.summary)+'</p><dl class="team-detail-facts">'+facts.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl></header>';
+    const media=mediaLink(p.media);
+    const intro='<a class="source" href="#projects">← 프로젝트 목록</a><header class="project-intro team-detail-intro"><p class="team-detail-kind">팀 프로젝트'+(p.featured?' · 대표 프로젝트':'')+'</p><h1>'+esc(p.title)+'</h1><p class="intro">'+esc(p.summary)+'</p><dl class="team-detail-facts">'+facts.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>'+(p.role_summary?'<p><b>담당</b> · '+esc(p.role_summary)+'</p>':'')+(media||'<button type="button" class="section-jump" data-scroll="project-result">결과 화면 보기 ↓</button>')+'</header>';
     const roles=section('project-role','내가 맡은 부분','<ul class="team-detail-roles">'+p.roles.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>');
-    const media=mediaLink(p.media), refs=p.links?.length?links(p.links):'';
+    const refs=p.links?.length?links(p.links):'';
     const visual=p.cover?'<figure class="team-detail-cover"><img src="'+esc(p.cover.src)+'" alt="'+esc(p.cover.alt)+'" loading="lazy"><figcaption>'+esc(p.cover.alt)+'</figcaption></figure>':'';
-    const result=section('project-result','결과물','<div class="team-detail-result">'+visual+'<div><p>'+esc(p.result)+'</p>'+(media||refs||caseLink?'<div class="team-detail-links">'+caseLink+media+refs+'</div>':'')+(p.result_note?'<p class="caption">'+esc(p.result_note)+'</p>':'')+(p.period_note?'<p class="caption">'+esc(p.period_note)+'</p>':'')+'</div></div>');
+    const result=section('project-result','결과물','<div class="team-detail-result">'+visual+'<div><p>'+esc(p.result)+'</p>'+(refs||caseLink?'<div class="team-detail-links">'+caseLink+refs+'</div>':'')+(p.result_note?'<p class="caption">'+esc(p.result_note)+'</p>':'')+(p.period_note?'<p class="caption">'+esc(p.period_note)+'</p>':'')+'</div></div>');
     const topics=[...new Set(p.work.map(w=>w.topic))];
     const work=section('project-work','작업 과정',topics.map((topic,groupIndex)=>{
       const group=p.work.filter(w=>w.topic===topic);
@@ -110,7 +124,7 @@
       }).join('')+'</div></div>';
     }).join(''));
     const review=p.reflection?section('project-reflection','프로젝트 돌아보기','<p>'+esc(p.reflection.summary)+'</p><a class="source" href="#reflection='+esc(p.id)+'">돌아보기 읽기 →</a>'):'';
-    const history=section('project-history','전체 작업 기록','<div id="projectFilterSlot"></div><div id="projectRows"></div>');
+    const history=projectHistory(p);
     return '<div class="team-detail">'+intro+'<div id="projectTocSlot"></div>'+roles+result+work+review+history+'</div>';
   }
   function projectPage(p){
@@ -118,7 +132,7 @@
     const title=`<a class="source" href="#projects">← 프로젝트 목록</a><header class="project-intro"><div class="eyebrow">${p.archive?(p.activity==='team'?'팀 프로젝트':'개인 프로젝트·실습'):'팀 프로젝트'}</div><h1>${esc(p.title)}</h1><p class="intro">${esc(p.summary)}</p>${mediaLink(p.media)}<div class="project-facts">${[p.team,p.technology,p.role_summary&&'담당 · '+p.role_summary,p.period].filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join('')}</div></header>`;
     const shortcuts=p.highlights?.length?`<nav class="project-shortcuts" aria-label="대표 작업">${p.highlights.map(h=>`<button type="button" data-scroll="project-work-${h.work}"><strong>${esc(h.label)} <span aria-hidden="true">↓</span></strong><span>${esc(h.summary)}</span></button>`).join('')}</nav>`:'';
     const parts=p.parts?.length?section('project-parts','영상과 연결된 작업 기록',`<div class="project-parts">${p.parts.map(part=>`<div class="project-part"><h3>${esc(part.title)}</h3>${mediaLink({url:part.video})}<div class="related-list">${relatedRecords(part.ids)}</div></div>`).join('')}</div>`):'';
-    const history=section('project-history','전체 작업 기록','<div id="projectFilterSlot"></div><div id="projectRows"></div>');
+    const history=projectHistory(p);
     const work=projectWork(p.work);
     const projectLinks=p.links?.length?`<div class="material-links">${links(p.links)}</div>`:'';
     const captions=[p.result_note,p.period_note].filter(Boolean).map(note=>`<p class="caption">${esc(note)}</p>`).join('');
@@ -128,9 +142,9 @@
     return title+roles+result+shortcuts+(work?'<div id="projectTocSlot"></div>':'')+work+review+parts+history;
   }
   function reflection(p){const r=p.reflection;return `<a class="source" href="#project=${p.id}">← ${esc(p.title)} 상세로</a><header><div class="eyebrow">프로젝트 돌아보기</div><h1>${esc(r.title)}</h1><p class="intro">${esc(r.summary)}</p></header>${r.sections.map((s,i)=>section('reflection-'+i,s.title,`<p>${esc(s.text)}</p>`)).join('')}<section class="project-section"><h2>덧붙임과 참고 자료</h2><p class="caption">${esc(r.notice)}</p><ul>${r.sources.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><div class="material-links">${links(p.links||[])}${r.record?`<a class="source" href="${recordURL(r.record)}">원본 회고 일지 →</a>`:''}</div></section>`;}
-  let tocOwner=null,tocHash='',tocTargets=new Map();
+  let selectedTocY=null,tocOwner=null,tocHash='',tocTargets=new Map();
   function clearToc(){
-    tocObserver?.disconnect();tocObserver=null;tocOwner=null;tocHash='';tocTargets.clear();
+    selectedTocY=null;tocObserver?.disconnect();tocObserver=null;tocOwner=null;tocHash='';tocTargets.clear();
     const toc=$('#readingToc');toc.hidden=true;toc.open=false;toc.querySelector('nav').replaceChildren();
   }
   function buildToc(expectedHash=location.hash){
@@ -143,7 +157,7 @@
     if(!content||content.hidden)return;
     const slot=type==='project'&&content.querySelector('#projectTocSlot');
     (slot||page).append(toc);
-    const pageTitle=content.querySelector('h1,#detailTitle');if(pageTitle)document.title=pageTitle.textContent+' · 개발·학습 기록';
+    const pageTitle=content.querySelector('h1,#detailTitle');if(pageTitle)document.title=pageTitle.textContent+' · 게임 클라이언트 포트폴리오';
     const headings=[...content.querySelectorAll('.project-section>h2,.work-block>h3,.team-work-heading,.material-section>h2,.material-section>.vector-demo-heading>h2,.material-section>h3,.note-body>h3,.section>h3,.related>h3')];
     if(headings.length<(content.id==='libraryPage'?2:3))return;
     toc.hidden=false;toc.open=!matchMedia('(max-width:800px)').matches&&!content.querySelector('.work-topic,.team-work-group');
@@ -170,10 +184,34 @@
       const sectionTargets=sections.map(section=>targets.filter(h=>section.contains(h)));
       toc.querySelector('nav').innerHTML=groups.map((g,i)=>`<details ${i===0?'open':''}><summary>${esc(g.title||'목차')}</summary>${g.sections.map(s=>sectionToc(sectionTargets[s.index]||[],false)).join('')}</details>`).join('')+targets.filter(h=>!sections.includes(h.closest('.material-section'))).map(tocButton).join('');
     }else toc.querySelector('nav').innerHTML=material?sectionToc(targets):targets.map(tocButton).join('');
-    tocObserver=new IntersectionObserver(entries=>{if(tocOwner!==content||tocHash!==expectedHash||location.hash!==expectedHash)return;for(const e of entries)if(e.isIntersecting){toc.querySelectorAll('button').forEach(b=>{if(b.dataset.scroll===e.target.id){b.setAttribute('aria-current','location');let group=b.closest('nav details');while(group){group.open=true;group=group.parentElement.closest('nav details');}}else b.removeAttribute('aria-current');});}},{rootMargin:'-12% 0px -65% 0px'});
+    tocObserver=new IntersectionObserver(()=>{
+      if(tocOwner!==content||location.hash!==expectedHash||selectedTocY===window.scrollY)return;
+      const top=$('.site-header').getBoundingClientRect().bottom+16;
+      const current=targets.filter(h=>h.getBoundingClientRect().top<=top).at(-1)||targets[0];
+      highlightToc(current.id);
+    },{rootMargin:'-12% 0px -65% 0px'});
     targets.forEach(h=>tocObserver.observe(h));
   }
-  $('#readingToc').addEventListener('click',e=>{const b=e.target.closest('[data-scroll]');if(b){e.preventDefault();const target=tocTargets.get(b.dataset.scroll);if(tocHash!==location.hash||!tocOwner||tocOwner.hidden||!target?.isConnected||!tocOwner.contains(target))return;target.setAttribute('tabindex','-1');target.scrollIntoView();target.focus({preventScroll:true});}});
+  function highlightToc(id){
+    const nav=$('#readingToc nav');
+    const button=nav.querySelector('[data-scroll="'+CSS.escape(id)+'"]');
+    if(!button)return;
+    nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    button.setAttribute('aria-current','location');
+    for(let group=button.closest('nav details');group;group=group.parentElement.closest('nav details'))group.open=true;
+  }
+  $('#readingToc').addEventListener('click',event=>{
+    const button=event.target.closest('[data-scroll]');
+    const target=tocTargets.get(button?.dataset.scroll);
+    if(!target||tocHash!==location.hash||!tocOwner?.contains(target))return;
+    event.preventDefault();
+    event.stopPropagation();
+    highlightToc(target.id);
+    target.setAttribute('tabindex','-1');
+    target.scrollIntoView({behavior:'instant'});
+    target.focus({preventScroll:true});
+    selectedTocY=window.scrollY;
+  });
   $('#sitePages').addEventListener('click',e=>{const b=e.target.closest('[data-scroll]');if(!b)return;const target=document.getElementById(b.dataset.scroll);if(target?.matches('details'))target.open=true;target?.setAttribute('tabindex','-1');target?.scrollIntoView();target?.focus({preventScroll:true});});
   window.TIL_SITE={articleLoading:clearToc,articleReady(){const hash=location.hash;queueMicrotask(()=>buildToc(hash));}};
   function filterState(){return currentKind==='project'?projectFilter:views[currentKind]?.state;}
@@ -233,8 +271,35 @@
     host.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=e.target.closest('details');if(d){d.open=false;d.querySelector('summary').focus();}}});
     selectionSummary();
   }
-  function searchPage(query){const q=query.trim().toLocaleLowerCase();let output=`<header><h1>전체 검색</h1><p class="intro">“${esc(query)}” 검색 결과</p></header><form id="globalSearch"><label class="sr-only" for="globalQuery">전체 자료 검색</label><input id="globalQuery" type="search" required value="${esc(query)}"><button class="button">검색</button></form>`;
-    for(const [title,items,kind,url] of [['프로젝트',projects,'project',r=>'#project='+r.id],['학습 기록',records,'record',r=>recordURL(r.id)],['알고리즘',algorithms,'algorithm',r=>'#algorithm='+r.id],['자료실',materials,'material',r=>'#material='+r.id]]){const found=items.filter(r=>kind==='material'?(views.material.matchesPublication(r)&&views.material.matchesQuery(r,q)):[r.title,r.summary,r.project,...window.TIL_FILTERS.tags(r,kind)].join(' ').toLocaleLowerCase().includes(q));output+=section('search-'+kind,`${title} · ${found.length}개`,found.map(r=>`<a class="search-result" href="${url(r)}">${esc(r.title)} →</a>`).join('')||'<p class="caption">검색 결과가 없습니다.</p>');}const docs=window.TIL_CAREER.matchingDocuments(q);output+=section('search-documents',`문서 · ${docs.length}개`,docs.map(d=>`<a class="search-result" href="#career=${encodeURIComponent(d.id)}">${esc(d.title)} →</a>`).join('')||'<p class="caption">검색 결과가 없습니다.</p>');return output;}
+  function searchPage(query){
+    const normalize=window.TIL_FILTERS.searchText;
+    const q=normalize(query);
+    function matches(item,kind){
+      const fields=[item.title,item.summary,item.project,...window.TIL_FILTERS.tags(item,kind)];
+      if(kind==='project')fields.push(item.technology,item.role_summary,...(item.roles||[]));
+      return normalize(fields.join(' ')).includes(q);
+    }
+    const groups=[
+      ['프로젝트','project',projects.filter(item=>matches(item,'project'))],
+      ['학습 기록','record',records.filter(item=>matches(item,'record'))],
+      ['알고리즘','algorithm',algorithms.filter(item=>matches(item,'algorithm'))],
+      ['자료실','material',materials.filter(item=>views.material.matchesPublication(item)&&views.material.matchesQuery(item,q))],
+      ['문서','career',window.TIL_CAREER.matchingDocuments(q)]
+    ];
+    const header='<header><h1>전체 검색</h1><p class="intro">“'+esc(query)+'” 검색 결과</p></header>';
+    const form='<form id="globalSearch"><label class="sr-only" for="globalQuery">전체 자료 검색</label><input id="globalQuery" type="search" required value="'+esc(query)+'"><button class="button">검색</button></form>';
+    const jumps=groups.filter(([, ,items])=>items.length).map(([title,kind,items])=>
+      '<button class="section-jump" data-scroll="search-'+kind+'">'+title+' '+items.length+'</button>');
+    const sections=groups.map(([title,kind,items])=>section('search-'+kind,title+' · '+items.length+'개',
+      items.map(item=>'<a class="search-result" href="#'+kind+'='+encodeURIComponent(item.id)+'">'+esc(item.title)+' →</a>').join('')||'<p class="caption">검색 결과가 없습니다.</p>'));
+    return header+form+(jumps.length?'<nav class="search-jumps" aria-label="검색 결과 분류">'+jumps.join('')+'</nav>':'')+sections.join('');
+  }
+  $('#sitePages').addEventListener('click',event=>{
+    const link=event.target.closest('a.search-result');
+    if(link&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){
+      history.replaceState({...history.state,searchReturn:{hash:location.hash,href:link.hash,y:window.scrollY}},'');
+    }
+  });
   $('#sitePages').addEventListener('submit',e=>{if(e.target.id==='globalSearch'){e.preventDefault();const q=$('#globalQuery').value.trim();if(q)location.hash='search='+encodeURIComponent(q);}});
   function navigate(){
     let r;try{r=route();}catch{r={type:'home'};}
@@ -242,11 +307,12 @@
     clearToc();page.append($('#readingToc'));
     if(dateBox.parentElement!==dateParking)dateParking.append(dateBox);
     $('#siteFilters').innerHTML='';$('#siteFilters').hidden=true;$('#sitePages').hidden=true;$('#sitePages').replaceChildren();$('#listIntro').hidden=true;currentKind='';
-    document.body.dataset.portfolioTheme=window.TIL_PORTFOLIO?.theme||'editorial';
+    document.body.dataset.portfolioTheme=window.TIL_PORTFOLIO?.theme||'portfolio';
     const custom=['home','projects','project','reflection','search','career','documents'].includes(r.type);
     const reading=['record','material','algorithm','project','reflection'].includes(r.type)||(r.type==='career'&&Boolean(r.id));
     document.body.classList.toggle('reading',reading);document.body.classList.toggle('listing',!reading&&!custom);
     const menu=r.type==='documents'?'documents':r.type==='career'?(window.TIL_SHOWCASE?.has(r.id)?'projects':'documents'):r.type==='home'||r.type==='search'?'home':['project','projects','reflection'].includes(r.type)?'projects':['library','material'].includes(r.type)?'library':['algorithms','algorithm'].includes(r.type)?'algorithms':'list';
+    devMenu.open=false;
     document.querySelectorAll('[data-menu]').forEach(a=>{if(a.dataset.menu===menu)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     if(custom){for(const id of ['listPage','articlePage','libraryPage','algorithmPage'])$('#'+id).hidden=true;const target=$('#sitePages');target.hidden=false;
       if(r.type==='home')target.innerHTML=home();else if(r.type==='projects')target.innerHTML=projectList();else if(r.type==='search')target.innerHTML=searchPage(r.id||'');else if(r.type==='career'||r.type==='documents'){target.innerHTML=window.TIL_CAREER.render(r.type==='career'?r.id||'':'');window.TIL_CAREER.attach(target);}else{const p=projects.find(p=>p.id===r.id);if(!p||(r.type==='reflection'&&!p.reflection))target.innerHTML='<h1>글을 찾을 수 없습니다</h1><a href="#projects">프로젝트 목록으로</a>';else{target.innerHTML=r.type==='reflection'?reflection(p):projectPage(p);if(r.type==='project'){if(lastProject!==p.id)projectFilter={query:'',tags:[],from:'',to:'',sort:'asc'};lastProject=p.id;filters('project',$('#projectFilterSlot'));apply({});}}}
@@ -254,8 +320,11 @@
     // Asynchronous readers build the outline when the current article is ready.
     if(reading&&custom)buildToc();
     const recordMeta=r.type==='record'?records.find(x=>x.id===r.id):null;const p=recordMeta&&projects.find(p=>projectNames(p).includes(recordMeta.project));if(p&&!$('#articlePage .project-return'))$('#backToList').insertAdjacentHTML('afterend',`<a class="source project-return" href="#project=${p.id}">${esc(p.title)}로 →</a>`);else if(!p)$('#articlePage .project-return')?.remove();else if(p){const a=$('#articlePage .project-return');a.href='#project='+p.id;a.textContent=p.title+'로 →';}
-    document.title=(r.type==='project'||r.type==='reflection'?(r.type==='reflection'?projects.find(p=>p.id===r.id)?.reflection?.title:projects.find(p=>p.id===r.id)?.title)||'프로젝트':{home:'홈',projects:'프로젝트',list:'학습 기록',library:'자료실',algorithms:'알고리즘',career:window.TIL_CAREER_DOCUMENTS?.find(d=>d.id===r.id)?.title||window.TIL_SHOWCASE?.cases.find(c=>c.id===r.id)?.title||'문서',documents:'문서',search:'전체 검색'}[r.type]||'학습 기록')+' · 개발·학습 기록';
-    window.scrollTo({top:0,behavior:'instant'});
+    document.title=(r.type==='project'||r.type==='reflection'?(r.type==='reflection'?projects.find(p=>p.id===r.id)?.reflection?.title:projects.find(p=>p.id===r.id)?.title)||'프로젝트':{home:'홈',projects:'프로젝트',list:'학습 기록',library:'자료실',algorithms:'알고리즘',career:window.TIL_CAREER_DOCUMENTS?.find(d=>d.id===r.id)?.title||window.TIL_SHOWCASE?.cases.find(c=>c.id===r.id)?.title||'문서',documents:'문서',search:'전체 검색'}[r.type]||'학습 기록')+' · 게임 클라이언트 포트폴리오';
+    const saved=r.type==='search'&&history.state?.searchReturn;
+    const result=saved?.hash===location.hash&&Array.from(page.querySelectorAll('a.search-result')).find(link=>link.hash===saved.href);
+    window.scrollTo({top:result?saved.y:0,behavior:'instant'});
+    if(result)result.focus({preventScroll:true});
   }
   document.addEventListener('click',e=>{document.querySelectorAll('.filter-option[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});
   window.addEventListener('hashchange',navigate);navigate();
