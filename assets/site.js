@@ -20,7 +20,7 @@
   const devMenu=$('.dev-menu');
   document.addEventListener('click',e=>{if(devMenu.open&&(!devMenu.contains(e.target)||e.target.closest('a')))devMenu.open=false;});
   devMenu.addEventListener('keydown',e=>{if(e.key==='Escape'){devMenu.open=false;devMenu.querySelector('summary').focus();}});
-  const themeLabels={portfolio:'포트폴리오',journal:'초기 TIL',archive:'개발·학습 기록 (이전 홈)'};
+  const themeLabels={portfolio:'포트폴리오',journal:'초기 TIL',archive:'개발·학습 기록 (이전 홈)',study:'프로젝트와 공부 기록',magazine:'에디토리얼 포트폴리오',casebook:'작업 사례 포트폴리오'};
   const themeMenu=document.createElement('details');
   themeMenu.className='pf-settings';
   themeMenu.innerHTML='<summary aria-label="사이트 디자인 설정">디자인 <span class="pf-theme-current"></span><span aria-hidden="true">▾</span></summary><div class="pf-settings-panel" role="group" aria-label="사이트 디자인 선택"><p>디자인 스타일</p>'+Object.entries(themeLabels).map(([id,name])=>'<button type="button" data-theme-option="'+id+'" aria-pressed="false">'+name+'</button>').join('')+'<small>선택한 디자인은 이 브라우저에 저장됩니다.</small></div>';
@@ -43,7 +43,11 @@
   function projectCover(p){
     return p.cover ? '<img class="project-cover" src="'+esc(p.cover.src)+'" alt="'+esc(p.cover.alt)+'" width="960" height="540">' : '';
   }
+  const chips=tags=>`<div class="pills">${tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>`;
+  function feature(p){return `<div class="featured"><div class="feature-art">${projectCover(p)}<div class="eyebrow">팀 프로젝트 · Unreal Engine 5</div><strong>${esc(p.title)}</strong><p>${esc(p.team)}</p></div><div class="feature-copy"><div class="meta">${esc(p.period)} · 기획부터 발표까지</div><h2>${esc(p.subtitle)}</h2><p>${esc(p.summary)}</p><p class="role-summary">담당 · ${esc(p.role_summary)}</p>${chips(p.tags)}<a class="button" href="#project=${p.id}">프로젝트 살펴보기 →</a></div></div>`;}
+  function studyHome(){return `<header class="home-intro"><h1>만든 프로젝트와 공부한 기록</h1><p class="intro">C++ · Unreal 프로젝트와 그 과정에서 배운 내용을 모았습니다.</p></header><form id="globalSearch"><label class="sr-only" for="globalQuery">전체 자료 검색</label><input id="globalQuery" type="search" placeholder="프로젝트, 글 제목, 태그로 찾기" required><button class="button">검색</button></form><div class="section-head"><h2>프로젝트</h2><a href="#projects" class="source">전체 프로젝트 →</a></div>${feature(projects.find(p=>p.id==="priest")||featured)}<div class="section-head"><h2>다른 공부 기록도 찾아보기</h2></div><div class="areas">${[['list','학습 기록','날짜별 작업과 작은 기능 연습, C++와 Unreal을 공부한 과정.',records.length],['algorithms','알고리즘','문제를 풀 때의 접근과 시행착오, 제출 코드와 풀이 기록.',algorithms.length],['library','자료실','다시 찾아볼 개념과 정리 자료, 관련 원문과 참고 링크.',materials.length]].map(([id,title,text,n])=>`<a class="area" href="#${id}"><span class="meta">${n}개 기록</span><h3>${title}</h3><p>${text}</p><span class="source">찾아보기 →</span></a>`).join('')}</div><div class="section-head"><h2>최근 학습 기록</h2><a class="source" href="#list">전체 보기 →</a></div>${[...records].filter(r=>r.date).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(row).join('')}<p class="caption">학습 날짜 기준입니다. 자료를 추가하거나 수정한 날짜와는 다를 수 있습니다.</p><p class="caption">화면 구성과 글 정리에 AI의 도움을 받았으며, 내용과 코드는 제 실제 학습·작업 기록을 바탕으로 했습니다.</p>`;}
   function home(){
+    if(window.TIL_PORTFOLIO?.theme==="study")return '<div class="study-home">'+studyHome()+'</div>';
     return window.TIL_PORTFOLIO?.home?.() ?? '<h1>게임 클라이언트 포트폴리오</h1><p>홈 화면을 불러오지 못했습니다.</p><nav class="search-jumps" aria-label="자료 바로가기"><a href="#projects">프로젝트</a><a href="#list">학습 기록</a><a href="#library">자료실</a></nav>';
   }
 
