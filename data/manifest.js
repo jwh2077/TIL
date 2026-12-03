@@ -1,6 +1,24 @@
 window.TIL_INDEX = {
   "records": [
     {
+      "id": "20261203-briefing-claude-mcp",
+      "date": "2026-12-03",
+      "date_end": null,
+      "date_label": "2026-12-03",
+      "title": "발제와 Claude MCP 연결",
+      "summary": "발제에 참여하고 Claude에 MCP를 연결했다.",
+      "project": "",
+      "primary_topic": "project",
+      "tags": [
+        "발제",
+        "Claude",
+        "MCP"
+      ],
+      "activity": "study",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-03.js"
+    },
+    {
       "id": "20261124-dont-drop",
       "date": "2026-11-24",
       "date_end": null,
