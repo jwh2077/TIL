@@ -1,6 +1,43 @@
 window.TIL_INDEX = {
   "records": [
     {
+      "id": "20261204-dont-drop-customization",
+      "date": "2026-12-04",
+      "date_end": null,
+      "date_label": "2026-12-04",
+      "title": "Don’t Drop · 캐릭터 외형 커스터마이징 이어서 만들기",
+      "summary": "모자와 표정을 고르는 외형 선택 UI를 만들고, 방어구 색을 데이터 테이블에서 정하도록 바꿨다. Tripo API로 캐릭터 부위를 만드는 스크립트도 준비했다.",
+      "project": "Don’t Drop",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "UI",
+        "DataTable"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-04.js"
+    },
+    {
+      "id": "20261204-portfolio-measurement",
+      "date": "2026-12-04",
+      "date_end": null,
+      "date_label": "2026-12-04",
+      "title": "포트폴리오 수치 측정과 사이트 정리",
+      "summary": "포트폴리오에서 가장 약했던 수치 항목을 자동화 테스트 측정으로 보강하고, 사이트 홈과 프로젝트 상세를 정리했다.",
+      "project": "",
+      "primary_topic": "project",
+      "tags": [
+        "포트폴리오",
+        "Unreal",
+        "테스트"
+      ],
+      "activity": "personal",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-04.js"
+    },
+    {
       "id": "20261203-briefing-claude-mcp",
       "date": "2026-12-03",
       "date_end": null,
