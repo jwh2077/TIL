@@ -20,7 +20,7 @@ window.TIL_PROJECTS = [{
       figures:[
         {src:'assets/images/priest-melee-10fps.png',alt:'10 FPS에서 몬스터가 팔을 휘두르기 전과 후의 손 위치',caption:'손의 충돌체가 두 프레임 사이에 대상을 지나쳐 판정이 누락됐다. 팀 발표 PDF 14쪽.'},
         {src:'assets/images/priest-melee-notify.png',alt:'몬스터 전방의 공격 판정 범위를 표시한 에디터 화면',caption:'ApplyAttack Notify가 발생하면 몬스터 앞의 범위 안에 플레이어가 있는지 검사했다. 팀 발표 PDF 15쪽.'}
-      ],ids:['20260910-priest','20260921-priest']},
+      ],details:[{text:'충돌 Box 높이를 조정했을 때 판정이 더 안정적으로 들어오는 현상을 확인했다. 최종 코드에서 범위 검사 방식과 어떻게 결합되었는지는 추가 검증이 필요하다.'}],ids:['20260910-priest','20260921-priest']},
     {topic:'무기 파츠와 UI',title:'파츠 데이터를 무기 능력치와 화면에 연결하기',text:'스테이지 클리어 보상으로 받은 파츠를 다음 스테이지 시작 전 UI에서 장착해 무기 능력치를 바꾸도록 했다. 파츠는 슬롯별로 장착·교체할 수 있다. DataTable과 GameInstance에서 파츠 정보를 다뤘고, UI 담당 팀원과 화면에 필요한 값과 연결할 부분을 맞췄다.',note:'PartSubsystem으로 옮기는 과정도 적어 뒀다. 팀 저장소 커밋 기준으로 9월 22일에 UPartSubsystem으로 옮겼고, 최종 dev 브랜치에도 이 구조가 남아 있다.',ids:['20260917-priest','20260921-priest']},
     {topic:'전투와 판정',title:'숨기려던 Mesh와 실제 보이는 Mesh가 달랐다',text:'GetMesh()로 숨기려던 컴포넌트와 BP의 Real Mesh가 달랐다. OnDeath()를 통해 BP에서 실제 Mesh를 숨기도록 바꿨다. Particle을 바로 제거하면 효과가 끊겨서 정리 시점도 따로 다뤘다.',note:'당시 수정하면서 적어 둔 내용이라, 마지막 코드와는 조금 다를 수 있다. 정확한 작업일과 마지막 Particle 설정은 기록에 없다.',ids:['20260914-priest','20260915-priest']}
   ],
@@ -53,6 +53,11 @@ window.TIL_PROJECTS.push(...[
         title: '출발 속도와 키를 누르는 동안의 가속을 분리했다',
         text: '출발 속도만 높였더니 캐릭터가 대시하듯 튀어나갔다가 급하게 느려졌다. 입력을 처음 받았을 때의 속도와 키를 누르고 있는 동안 커지는 이동 세기를 나눠 조절했다. 방어구 무게가 바뀌면 이동 설정도 다시 적용하도록 연결했다.',
         figures: [{src:'assets/images/dont-drop-movement.webp', still:'assets/images/dont-drop-movement-preview.webp', alt:'발판을 따라 이동하는 캐릭터의 시연. 원본 크기로 열기', caption:'발판 위 캐릭터 이동'}],
+        details: [
+          {title: '문제', text: '출발 속도를 높였더니 처음 빠르게 움직인 뒤 급격히 느려져 대시처럼 보였다. 테이블에 있는 값이 실제 이동 컴포넌트에 적용되지 않는 구간도 확인했다.'},
+          {title: '조정 방법', text: 'StartMoving은 지상에서 거의 멈춘 상태일 때만 입력 방향으로 출발 속도를 적용한다. 방향을 정규화하고 현재 최대 보행 속도를 넘지 않게 제한했다. 입력 유지 시간으로 계산한 Alpha를 제한한 뒤 Alpha × Alpha를 입력 세기에 곱하도록 연결했다. 출발 속도, 가속 시간, 최소 Alpha는 설정값에서 읽고 방어구 상태가 바뀌면 이동 속도를 다시 계산하도록 했다.'},
+          {title: '확인된 결과', text: '11월 6일 직접 테스트에서 출발 속도만 높이면 대시처럼 움직였다가 급하게 느려졌다. 이를 바탕으로 출발 속도와 입력 세기를 별도로 조절하는 작업을 진행했다. 기존 발판 위 이동 시연 자료가 남아 있으나 최종 가속 수치나 해당 문제의 완전한 해결 여부까지 입증하지는 않는다.'}
+        ],
         ids: ['20261106-dont-drop', '20261109-dont-drop']
       },
       {
@@ -65,12 +70,21 @@ window.TIL_PROJECTS.push(...[
         topic: '애니메이션',
         title: '일반 공격 중에도 걷도록 상체와 하체 포즈를 나눴다',
         text: '이동 중에 일반 공격을 하면 다리까지 공격 포즈를 따라가서 발이 멈춰 보였다. AI에 블렌딩 수정을 요청하고, spine_01을 기준으로 상체에는 공격 포즈가, 하체에는 이동 포즈가 들어가는 구성을 살펴봤다.',
+        details: [{text: 'ToyHammer 회전 공격은 일반 공격과 달리 전신 회전이 필요하다. 블렌딩 구성은 수정했지만 이동·공격 동시 실행과 전신 회전이 자연스러운지는 PIE에서 더 확인해야 한다.'}],
+        ids: ['20261119-dont-drop', '20261120-dont-drop']
+      },
+      {
+        topic: '애니메이션',
+        title: '무기가 손과 따로 움직일 때',
+        text: 'HandGrip_R 소켓을 옮긴 뒤에도 무기가 손과 따로 움직여 AI에 보정을 요청했다. AI가 lowerarm_r을 부착 기준으로 잡고 무기별 Weapon Grip Offsets에서 위치와 회전값을 조정했다.',
+        note: '회전 공격 중에도 손잡이가 손에 붙어 있는지는 당시 기록에서 확인되지 않는다.',
         ids: ['20261119-dont-drop', '20261120-dont-drop']
       },
       {
         topic: '애니메이션',
         title: '숨긴 메시의 본을 계속 갱신하자 흔들림이 사라졌다',
         text: 'Set Leader Pose Component로 외형 파츠가 기준 메시의 본을 따르도록 했다. 플레이 중에 기준 메시만 숨기자 캐릭터가 위아래로 흔들렸다. 기준 메시의 설정을 Always Tick Pose and Refresh Bones로 바꾸고 같은 맵에서 다시 실행했더니 흔들림이 사라졌다.',
+        figures: [{src: 'assets/images/dont-drop-leader-pose-20261111.png', alt: '외형 파츠를 기본 Mesh의 본 자세에 연결한 블루프린트', caption: '외형 파츠를 기준 메시의 본 자세에 연결한 블루프린트'}],
         ids: ['20261111-dont-drop']
       },
       {

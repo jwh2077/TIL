@@ -25,7 +25,7 @@ C++ · Unreal Engine 게임플레이 개발
 - 공격·가드 입력을 팀원의 전투 컴포넌트에 전달했습니다.
 - 숨긴 기준 메시의 본 자세 갱신 설정을 바꿔 외형 파츠가 흔들리던 현상을 테스트 맵에서 해결했습니다.
 
-[작업 과정과 테스트](../index.html#career=case-dontdrop)
+[작업 과정과 테스트](../index.html#project=chapter-4-team)
 
 ### Project Priest · 팀 액션 게임
 
@@ -35,7 +35,7 @@ C++ · Unreal Engine 게임플레이 개발
 - 무기 파츠 장착과 능력치 반영을 맡고 UI 담당자와 데이터를 연결했습니다.
 - 공격 판정 누락을 Overlap·대상·Notify·충돌 범위로 나눠 조사했습니다.
 
-[담당 기능과 결과물](../index.html#career=case-priest)
+[담당 기능과 결과물](../index.html#project=priest)
 
 ### 제13 던전 · C++
 

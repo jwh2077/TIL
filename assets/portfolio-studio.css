@@ -578,3 +578,74 @@ body.journal-home .layout { display:grid; grid-template-columns:clamp(220px,22vw
   .journal-home main { padding:24px 16px 44px }
 }
 .journal-home aside>.brand+.side-title, .journal-home #archiveModes { display:none }
+
+/* Portfolio home intro, featured project and project detail hero (2026-12-04). */
+:root{--pf-fs-h1:clamp(28px,3.4vw,40px);--pf-fs-h2:clamp(21px,2vw,25px);--pf-fs-h3:18px;--pf-fs-body:16px;--pf-fs-caption:13px}
+.pf-button,.pf-button-secondary{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:9px 16px;border:1px solid var(--pf-accent);border-radius:6px;font-size:14px;font-weight:700;line-height:1.3;text-decoration:none;white-space:nowrap}
+.pf-button,.pf-site .pf-button{background:var(--pf-accent);color:#fff}
+.pf-button:hover,.pf-button:focus-visible,.pf-site .pf-button:hover,.pf-site .pf-button:focus-visible{background:var(--pf-accent-hover);border-color:var(--pf-accent-hover);color:#fff}
+.pf-button-secondary,.pf-site .pf-button-secondary{background:var(--pf-paper);color:var(--pf-accent);border-color:var(--pf-line)}
+.pf-button-secondary:hover,.pf-button-secondary:focus-visible{background:var(--pf-soft);border-color:var(--pf-accent)}
+.folio .folio-intro{padding:clamp(26px,5vw,56px) 0 clamp(24px,4vw,40px);border-bottom:1px solid var(--pf-line);margin-bottom:28px}
+.folio .folio-intro h1{margin:0 0 14px;font-size:var(--pf-fs-h1);line-height:1.2;letter-spacing:-.04em;word-break:keep-all}
+.folio-intro p{max-width:62ch;margin:0;font-size:17px;line-height:1.8;color:var(--pf-dim);word-break:keep-all}
+.folio-intro-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.folio .pf-index-heading h2,.folio .pf-index-section>h2{margin:0 0 12px;font-size:var(--pf-fs-h2);line-height:1.35;letter-spacing:-.03em}
+.folio-projects .pf-index-heading{margin-bottom:14px}
+.folio-feature{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);margin-bottom:18px}
+.folio-feature:focus-within{border-color:var(--pf-accent)}
+.folio-feature-media{display:block;background:#252627}
+.folio-feature-media img{height:100%;min-height:100%;object-fit:cover}
+.folio-feature .folio-copy{padding:clamp(20px,3vw,34px);gap:4px}
+.folio-feature h2{font-size:clamp(26px,2.6vw,34px)}
+.folio-feature h2 a{color:inherit;text-decoration:none}
+.folio-feature h2 a::after{content:"";position:absolute;inset:0}
+.folio-feature{position:relative}
+.folio-feature .folio-context{margin:0 0 6px;font-size:13px;color:var(--pf-accent);font-weight:650}
+.folio-feature .folio-role{margin-top:12px}
+.folio-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:20px;position:relative;z-index:1}
+.folio-feature+.folio-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.folio-practice .folio-story{border-top:0;padding-top:0}
+.folio-practice .folio-story .folio-context{margin:0 0 6px}
+.folio .pf-index-simple a{font-size:15px;padding:12px 4px}
+.pf-footer{align-items:center}
+.pf-footer-theme:empty{display:none}
+.pf-footer-theme .pf-settings{position:relative}
+.pf-footer-theme .pf-settings-panel{top:auto;bottom:calc(100% + 6px);right:0}
+@media(max-width:760px){
+ .folio-feature{grid-template-columns:minmax(0,1fr)}
+ .folio-feature-media img{aspect-ratio:16/9;height:auto}
+ .folio-feature+.folio-cards{grid-template-columns:minmax(0,1fr)}
+ .folio-intro p{font-size:16px}
+ .pf-footer-theme{margin-top:16px}
+ .pf-footer-theme .pf-settings-panel{right:auto;left:0}
+}
+.team-detail-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.team-detail-toolbar .career-print{min-height:39px;background:var(--pf-accent);border-color:var(--pf-accent);color:#fff}
+.team-detail-toolbar .career-print:hover,.team-detail-toolbar .career-print:focus-visible{background:var(--pf-accent-hover);border-color:var(--pf-accent-hover);color:#fff}
+.team-detail .team-detail-intro h1{font-size:var(--pf-fs-h1);line-height:1.2;letter-spacing:-.04em}
+.team-detail .team-detail-lead{margin:10px 0 0;font-size:17px;line-height:1.75;color:var(--pf-ink);font-weight:600;word-break:keep-all}
+.team-detail .team-detail-actions{margin-top:14px}
+.team-detail .team-detail-actions .project-video{margin:0}
+.team-hero{margin:4px 0 26px}
+.team-hero-frame{position:relative;border-radius:8px;overflow:hidden;background:#252627;aspect-ratio:16/9}
+.team-hero img{display:block;width:100%;height:100%;object-fit:contain}
+.team-hero-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:rgba(20,30,48,.82);color:#fff;font-size:24px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.team-hero-play:hover,.team-hero-play:focus-visible{background:var(--pf-accent);color:#fff}
+.team-hero-play span{margin-left:4px}
+.team-hero figcaption{margin-top:6px;font-size:var(--pf-fs-caption);color:var(--pf-dim)}
+.team-detail .project-section>h2{font-size:var(--pf-fs-h2)}
+.team-outcome{display:grid;gap:14px}
+.team-outcome>div{padding:18px 20px;border:1px solid var(--pf-line);border-radius:8px;background:var(--pf-paper)}
+.team-outcome-main{border-left:4px solid var(--pf-accent)!important}
+.team-outcome h3{margin:0 0 8px;font-size:15px;color:var(--pf-accent)}
+.team-outcome-limit h3{color:var(--pf-dim)}
+.team-outcome p{margin:0;line-height:1.8;font-size:15px;word-break:keep-all}
+.team-outcome-source{margin-top:10px}
+.team-outcome-source a{color:var(--pf-accent)}
+.team-work-tools{display:flex;justify-content:flex-end;margin:-4px 0 6px}
+.team-work-toggle{min-height:36px;padding:6px 12px;border:1px solid var(--pf-line);border-radius:6px;background:var(--pf-paper);color:var(--pf-accent);font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.team-work-toggle:hover,.team-work-toggle:focus-visible{border-color:var(--pf-accent);background:var(--pf-soft)}
+.team-detail .work-entry-body h4{margin:14px 0 4px;font-size:15px;color:var(--pf-ink)}
+@media(max-width:760px){.team-hero-play{width:56px;height:56px;font-size:20px}.team-outcome>div{padding:14px 15px}}
+@media print{.team-detail-toolbar,.team-work-tools,.team-hero-play,.folio-intro-links{display:none!important}.team-detail #project-history:not(:has(.project-journal[open])),.team-detail #projectFilterSlot{display:none}.team-hero-frame{background:none}.team-outcome>div{break-inside:avoid}}

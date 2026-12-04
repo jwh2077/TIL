@@ -4,7 +4,7 @@
   const cases=[
     {
       homeStory:{linkLabel:'공격 판정 조사 과정',title:'공격 모션은 나오는데 피해가 들어가지 않을 때',text:'공격 대상과 Notify 실행 시점, 충돌 범위를 나눠 살폈습니다. 제 테스트에서는 충돌 박스 높이를 조정한 뒤 판정이 더 안정적으로 들어왔습니다. 팀 발표에는 공격 순간에 전방 범위를 검사하는 방법도 담겼습니다.'},
-      id:'case-priest',index:'02',title:'Project Priest',kind:'팀 액션 게임 · 4명',status:'발표 완료',
+      id:'case-priest',merged:true,index:'02',title:'Project Priest',kind:'팀 액션 게임 · 4명',status:'발표 완료',
       period:'2026.09',engine:'Unreal Engine 5 · C++',role:'적 AI · 무기 파츠 · UI 데이터 연동',
       lead:'적의 행동 전환과 공격 판정을 구현하면서, 상태가 연결되는 구간의 문제를 추적했습니다.',
       summary:'순찰부터 추적·공격까지 이어지는 AI와 무기 파츠 정보를 게임 및 UI에 전달하는 기능을 담당했습니다.',
@@ -16,11 +16,11 @@
       outcome:'팀 발표와 플레이 영상에 일반 전투, 인벤토리, 구역 이동, 보스전이 담겼습니다. 발표 자료에는 Notify 시점에 공격 범위를 검사하는 개선 과정도 정리되어 있습니다. 2026년 12월 4일 바꾸기 전과 후의 코드에 같은 자동화 테스트를 넣어 비교했습니다. 고정 120·60·30·15 Hz에서 손 Sphere 방식은 피해가 48~76%만 들어갔고, 루트 Box 방식은 조건마다 50회 모두 들어갔습니다.',
       caution:'팀 저장소의 최종 dev 브랜치에서는 루트 Box의 Overlap으로 플레이어를 저장하고 Notify에서 피해를 주는 방식이 확인됩니다. 발표 자료의 Notify 시점 범위 검사는 9월 22일까지의 방식입니다. 적중률은 그래픽 없이 시간을 고정한 자동화 월드에서 적의 AI 이동을 끄고 측정한 값이라 실제 플레이와 다를 수 있으며, Sphere 쪽 로그에 남은 데이터 테이블 오류의 영향은 확인하지 못했습니다. 수색 후 순찰 복귀는 20회 중 16회 확인했지만, 수색 횟수 감소는 관측되지 않았습니다.',
       steps:[['구조 설계','EnemyCharacter와 AIController, Behavior Tree, Blackboard의 책임을 나눴습니다.'],['조건 디버깅','감지 상실·공격 범위·Notify 시점을 분리해 점검했습니다.'],['데이터 연결','GameInstance와 파츠 데이터가 UI로 전달되는 경로를 확인했습니다.']],
-      evidence:'TIL 2026.09.07~09.30 / 팀 발표 및 플레이 기록',record:'20260925-priest-ai'
+      evidence:'TIL 2026.09.07~09.30 / 팀 발표 및 플레이 기록',record:'20260925-priest-ai',measurement:{label:'12월 4일 측정 조건과 결과',doc:'projects'}
     },
     {
       homeStory:{title:'가드를 풀면 방어구 무게에 맞춰 이동 속도를 다시 계산한다',text:'가드를 풀 때 기본 속도로 되돌리면 무거운 방어구의 감속 효과까지 사라질 수 있습니다. 가드 상태가 바뀌는 순간 캐릭터가 알림을 받아, 현재 방어구 무게와 가드 여부로 이동 속도를 다시 계산하도록 바꿨습니다.',record:'20261117-dont-drop'},
-      id:'case-dontdrop',index:'01',title:'Don’t Drop',kind:'팀 멀티플레이 게임 · 5명',status:'발표 완료',
+      id:'case-dontdrop',merged:true,index:'01',title:'Don’t Drop',kind:'팀 멀티플레이 게임 · 5명',status:'발표 완료',
       projectName:'Don’t Drop',
       period:'2026.10~11',engine:'Unreal Engine 5.6 · C++',role:'캐릭터 이동 · 입력 · 전투 연결',
       lead:'방어구 무게와 입력 유지 시간에 따라 달라지는 이동감을 데이터로 제어했습니다.',
@@ -32,7 +32,7 @@
       outcome:'11월 6일에는 출발 속도와 입력 세기를 분리하고 무게에 따른 속도 갱신을 연결했습니다. 11월 9일에는 감속·마찰·중력 설정을 조정하고 병합 후 빌드가 통과했다는 보고를 받았습니다. 11월 11일 같은 맵에서 기준 메시의 본 갱신 설정을 변경한 뒤 흔들림이 사라졌습니다. 2026년 12월 4일 자동화 테스트(조건당 5회)에서 최대 속도는 갑옷 없음 900, 가벼움 825, 무거움 675 cm/s였고, 키를 놓은 뒤 정지까지 0.25·0.38·0.73초가 걸렸습니다.',
       caution:'리슨 서버 외부 접속과 모든 클라이언트의 이동 일치가 검증됐다는 의미는 아닙니다. 출발 속도는 클라이언트 입력 처리에서 Velocity를 직접 바꾸는 방식이라 지연 환경에서 서버 보정이 생길 수 있으며, 이 부분은 측정하지 않았습니다. 관전 기능의 개인 테스트 코드는 동작하지 않아 삭제했고, 엑셀 연동은 구상 단계입니다. 캐릭터 외형 선택과 파츠 적용 코드는 일부 구현했습니다. 3D 모델 제작도 처음부터 Codex만으로 시도했으나 원하는 품질의 에셋을 확보하지 못해 커스터마이징 기능은 완성하지 못했습니다.',
       steps:[['기본 이동 구성','FPlayerDataRow와 이동 보정값으로 입력·Movement 설정을 분리했습니다.'],['상태 연결','방어구 무게 변경 알림을 받아 이동 속도 갱신에 연결했습니다.'],['조작 테스트','출발 속도와 누적 입력의 관계를 관찰하고 조정했습니다.']],
-      evidence:'11월 6~23일 캐릭터 작업·발표 기록',record:'20261119-dont-drop',
+      evidence:'11월 6~23일 캐릭터 작업·발표 기록',record:'20261119-dont-drop',measurement:{label:'12월 4일 측정 조건과 결과',doc:'projects'},
       observation:{title:'숨긴 기준 메시의 본 자세 갱신',text:'외형 파츠를 Set Leader Pose Component로 연결한 뒤 기준 메시를 Hidden in Game으로 숨기자 캐릭터가 위아래로 흔들렸습니다. Visibility Based Anim Tick Option을 Always Tick Pose and Refresh Bones로 바꾸고 같은 테스트 맵에서 다시 실행하니 흔들림이 사라졌습니다.',image:'assets/images/dont-drop-leader-pose-20261111.png',alt:'외형 파츠를 기본 Mesh의 본 자세에 연결한 블루프린트',record:'20261111-dont-drop'}
     },
     {
@@ -97,21 +97,10 @@
   const journalLinks=ids=>(ids||[]).map(id=>window.TIL_INDEX?.records.find(r=>r.id===id)).filter(Boolean).map(r=>'<a class="source" href="#record='+encodeURIComponent(r.id)+'">'+esc(r.title)+' →</a>').join('');
   const paragraph=text=>'<p>'+esc(text)+'</p>';
   const workSection=(title,body,figures,ids)=>'<section class="career-case-section"><h2>'+esc(title)+'</h2>'+body+workFigures(figures)+(ids?.length?'<div class="career-case-journals">'+journalLinks(ids)+'</div>':'')+'</section>';
+  const workBody=w=>paragraph(w.text)+(w.details||[]).map(d=>(d.title?'<h3>'+esc(d.title)+'</h3>':'')+paragraph(d.text)).join('')+(w.note?paragraph(w.note):'');
   function caseWork(item,project){
     if(!project?.work?.length)return workSection('서버 규칙과 메시지 전달',paragraph(item.challenge)+paragraph(item.approach)+item.steps.map(([title,description])=>'<h3>'+esc(title)+'</h3>'+paragraph(description)).join(''),[],[item.record]);
-    return project.work.map(w=>{
-      let body=paragraph(w.text)+(w.note?paragraph(w.note):'');
-      let figures=w.figures;
-      if(item.id==='case-dontdrop'&&w.ids.includes('20261106-dont-drop')){
-        body='<h3>문제</h3>'+paragraph(item.challenge)+'<h3>조정 방법</h3>'+paragraph('StartMoving은 지상에서 거의 멈춘 상태일 때만 입력 방향으로 출발 속도를 적용합니다. 방향을 정규화하고 현재 최대 보행 속도를 넘지 않게 제한했습니다. 입력 유지 시간으로 계산한 Alpha를 제한한 뒤 Alpha × Alpha를 입력 세기에 곱하도록 연결했습니다. 출발 속도, 가속 시간, 최소 Alpha는 설정값에서 읽고 방어구 상태가 바뀌면 이동 속도를 다시 계산하도록 했습니다.')+'<h3>확인된 결과</h3>'+paragraph('11월 6일 직접 테스트에서 출발 속도만 높이면 대시처럼 움직였다가 급하게 느려졌습니다. 이를 바탕으로 출발 속도와 입력 세기를 별도로 조절하는 작업을 진행했습니다. 기존 발판 위 이동 시연 자료가 남아 있으나 최종 가속 수치나 해당 문제의 완전한 해결 여부까지 입증하지는 않습니다.');
-      }
-      if(item.id==='case-priest'&&w.ids.includes('20260910-priest'))body+=paragraph('충돌 Box 높이를 조정했을 때 판정이 더 안정적으로 들어오는 현상을 확인했습니다. 최종 코드에서 범위 검사 방식과 어떻게 결합되었는지는 추가 검증이 필요합니다.');
-      if(item.id==='case-dontdrop'&&w.ids.includes('20261119-dont-drop'))body+=paragraph('ToyHammer 회전 공격은 일반 공격과 달리 전신 회전이 필요합니다. 블렌딩 구성은 수정했지만 이동·공격 동시 실행과 전신 회전이 자연스러운지는 PIE에서 더 확인해야 합니다.');
-      if(item.id==='case-dontdrop'&&w.ids.includes('20261111-dont-drop')&&item.observation)figures=[...(figures||[]),{src:item.observation.image,alt:item.observation.alt,caption:'외형 파츠를 기준 메시의 본 자세에 연결한 블루프린트'}];
-      const section=workSection(w.title,body,figures,w.ids);
-      if(item.id==='case-dontdrop'&&w.ids.includes('20261119-dont-drop'))return section+workSection('무기가 손과 따로 움직일 때',paragraph('HandGrip_R 소켓을 옮긴 뒤에도 무기가 손과 따로 움직여 AI에 보정을 요청했습니다. lowerarm_r을 부착 기준으로 잡고 무기별 Weapon Grip Offsets에서 위치와 회전값을 조정했습니다.')+paragraph('회전 공격 중에도 손잡이가 손에 붙어 있는지는 당시 기록에서 확인되지 않습니다.'),[],['20261119-dont-drop','20261120-dont-drop']);
-      return section;
-    }).join('');
+    return project.work.map(w=>workSection(w.title,workBody(w),w.figures,w.ids)).join('');
   }
   function detail(id){
     const item=cases.find(c=>c.id===id);
@@ -130,5 +119,5 @@
       '<footer class="career-case-footer"><span>근거 · '+esc(item.evidence)+'</span><a href="#record='+encodeURIComponent(item.record)+'">원본 작업 기록 보기 →</a></footer>'+
       '<div class="career-case-next"><span>다음 프로젝트</span><a href="#career='+esc(cases[(cases.indexOf(item)+1)%cases.length].id)+'">'+esc(cases[(cases.indexOf(item)+1)%cases.length].title)+' →</a></div></div>';
   }
-  window.TIL_SHOWCASE={detail,workFigures,has:id=>cases.some(c=>c.id===id),cases:cases.map(({id,index,title,kind,status,period,engine,role,lead,summary,tags,projectName,record,homeStory,observation})=>({id,index,title,kind,status,period,engine,role,lead,summary,tags,projectName,record,homeStory,observation}))};
+  window.TIL_SHOWCASE={detail,workFigures,has:id=>cases.some(c=>c.id===id),cases:cases.map(({id,merged,index,title,kind,status,period,engine,role,lead,summary,tags,projectName,record,homeStory,observation,outcome,caution,evidence,measurement})=>({id,merged:Boolean(merged),index,title,kind,status,period,engine,role,lead,summary,tags,projectName,record,homeStory,observation,outcome,caution,evidence,measurement}))};
 })();

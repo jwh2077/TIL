@@ -30,7 +30,7 @@
   settingsFooter.append(themeMenu);
   const syncThemeMenu=()=>{const current=window.TIL_PORTFOLIO?.theme||'portfolio';themeMenu.querySelector('.pf-theme-current').textContent=themeLabels[current]||themeLabels.portfolio;themeMenu.querySelectorAll('[data-theme-option]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeOption===current)));};
   syncThemeMenu();
-  themeMenu.addEventListener('click',e=>{const button=e.target.closest('[data-theme-option]');if(!button)return;const theme=button.dataset.themeOption;if(!window.TIL_PORTFOLIO?.setTheme(theme))return;syncThemeMenu();themeMenu.open=false;themeMenu.querySelector('summary').focus();if(['home','list'].includes(route().type))navigate();});
+  themeMenu.addEventListener('click',e=>{const button=e.target.closest('[data-theme-option]');if(!button)return;const theme=button.dataset.themeOption;if(!window.TIL_PORTFOLIO?.setTheme(theme))return;syncThemeMenu();themeMenu.open=false;if(['home','list'].includes(route().type))navigate();themeMenu.querySelector('summary').focus();});
   document.addEventListener('click',e=>{if(themeMenu.open&&!themeMenu.contains(e.target))themeMenu.open=false;});
   themeMenu.addEventListener('keydown',e=>{if(e.key==='Escape'){themeMenu.open=false;themeMenu.querySelector('summary').focus();}});
   page.insertAdjacentHTML('afterbegin','<div id="sitePages" hidden></div><header id="listIntro" hidden></header><div id="siteFilters" hidden></div>');
@@ -66,7 +66,7 @@
         (p.role_summary?'<p class="project-index-role">담당 · '+esc(p.role_summary)+'</p>':'')+
         '<p class="project-index-description">'+esc(p.summary)+'</p>'+
         '<div class="project-index-actions"><a href="'+detailLink(p)+'">프로젝트 상세 →</a>'+
-        (item?'<a href="#career='+esc(item.id)+'">기술 사례 →</a>':'')+
+        (item&&!item.merged?'<a href="#career='+esc(item.id)+'">기술 사례 →</a>':'')+
         mediaLink(p.media)+'<span class="caption">'+count+'개 작업 기록</span></div></div>';
       return '<article class="project-index-row'+(representative?' project-index-feature':'')+(p.cover?' has-cover':'')+'">'+media(p)+info+'</article>';
     };
@@ -102,30 +102,33 @@
     const count=projectRecords(p).length;
     return section('project-history','전체 작업 기록','<details class="project-journal"><summary>작업 기록 '+count+'개 보기</summary><div id="projectFilterSlot"></div><div id="projectRows"></div></details>');
   }
+  const caseFor=p=>window.TIL_SHOWCASE?.cases.find(c=>c.projectName===p.title);
   function teamProjectPage(p){
-    const technicalCase=window.TIL_SHOWCASE?.cases.find(c=>c.projectName===p.title);
-    const caseLink=technicalCase?'<a class="source" href="#career='+encodeURIComponent(technicalCase.id)+'">기술 사례 →</a>':'';
-    const facts=[['기간',p.period],['팀',p.team],['기술',p.technology]].filter(([,v])=>v);
+    const story=caseFor(p);
+    const facts=[['기간',p.period],['팀',p.team],['기술',p.technology],['담당',p.role_summary]].filter(([,v])=>v);
     const media=mediaLink(p.media);
-    const intro='<a class="source" href="#projects">← 프로젝트 목록</a><header class="project-intro team-detail-intro"><p class="team-detail-kind">팀 프로젝트'+(p.featured?' · 대표 프로젝트':'')+'</p><h1>'+esc(p.title)+'</h1><p class="intro">'+esc(p.summary)+'</p><dl class="team-detail-facts">'+facts.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>'+(p.role_summary?'<p><b>담당</b> · '+esc(p.role_summary)+'</p>':'')+(media||'<button type="button" class="section-jump" data-scroll="project-result">결과 화면 보기 ↓</button>')+'</header>';
+    const play=media?'<a class="team-hero-play" href="'+esc(p.media.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(p.media.label||'플레이 영상 보기')+' (새 창)"><span aria-hidden="true">▶</span></a>':'';
+    const hero=p.cover?'<figure class="team-hero"><div class="team-hero-frame"><img src="'+esc(p.cover.src)+'" alt="'+esc(p.cover.alt)+'" width="960" height="540">'+play+'</div><figcaption>'+esc(p.cover.alt)+'</figcaption></figure>':'';
+    const intro='<nav class="team-detail-toolbar"><a class="source" href="#projects">← 프로젝트 목록</a><button type="button" class="career-print">PDF로 저장 · 인쇄</button></nav><header class="project-intro team-detail-intro"><p class="team-detail-kind">팀 프로젝트'+(p.featured?' · 대표 프로젝트':'')+'</p><h1>'+esc(p.title)+'</h1><p class="intro">'+esc(p.summary)+'</p>'+(story?.lead?'<p class="team-detail-lead">'+esc(story.lead)+'</p>':'')+'<dl class="team-detail-facts">'+facts.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>'+(media?'<div class="team-detail-actions">'+media+'</div>':'')+'</header>'+hero;
     const roles=section('project-role','내가 맡은 부분','<ul class="team-detail-roles">'+p.roles.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>');
-    const refs=p.links?.length?links(p.links):'';
-    const visual=p.cover?'<figure class="team-detail-cover"><img src="'+esc(p.cover.src)+'" alt="'+esc(p.cover.alt)+'" loading="lazy"><figcaption>'+esc(p.cover.alt)+'</figcaption></figure>':'';
-    const result=section('project-result','결과물','<div class="team-detail-result">'+visual+'<div><p>'+esc(p.result)+'</p>'+(refs||caseLink?'<div class="team-detail-links">'+caseLink+refs+'</div>':'')+(p.result_note?'<p class="caption">'+esc(p.result_note)+'</p>':'')+(p.period_note?'<p class="caption">'+esc(p.period_note)+'</p>':'')+'</div></div>');
+    const outcome=story?.outcome?section('project-outcome','핵심 결과','<div class="team-outcome"><div class="team-outcome-main"><h3>결과</h3><p>'+esc(story.outcome)+'</p></div>'+(story.caution?'<div class="team-outcome-limit"><h3>확인 범위와 남은 문제</h3><p>'+esc(story.caution)+'</p></div>':'')+'</div>'+(story.evidence?'<p class="caption team-outcome-source">근거 · '+esc(story.evidence)+(story.record?' · <a href="'+recordURL(story.record)+'">원본 작업 기록 →</a>':'')+(story.measurement?' · <a href="#career='+encodeURIComponent(story.measurement.doc)+'">'+esc(story.measurement.label)+' →</a>':'')+'</p>':'')):'';
+    const refs=(story&&!story.merged?'<a class="source" href="#career='+encodeURIComponent(story.id)+'">기술 사례 →</a>':'')+(p.links?.length?links(p.links):'');
+    const result=section('project-result','결과물','<p>'+esc(p.result)+'</p>'+(refs?'<div class="team-detail-links">'+refs+'</div>':'')+(p.result_note?'<p class="caption">'+esc(p.result_note)+'</p>':'')+(p.period_note?'<p class="caption">'+esc(p.period_note)+'</p>':''));
     const topics=[...new Set(p.work.map(w=>w.topic))];
-    const work=section('project-work','작업 과정',topics.map((topic,groupIndex)=>{
+    const details=w=>(w.details||[]).map(d=>(d.title?'<h4>'+esc(d.title)+'</h4>':'')+'<p>'+esc(d.text)+'</p>').join('');
+    const work=section('project-work','작업 과정','<div class="team-work-tools"><button type="button" class="team-work-toggle" aria-pressed="false">모두 펼치기</button></div>'+topics.map((topic,groupIndex)=>{
       const group=p.work.filter(w=>w.topic===topic);
       return '<div class="team-work-group"><h3 class="team-work-heading" id="team-work-topic-'+groupIndex+'">'+esc(topic)+'</h3><div class="team-work-entries">'+group.map(w=>{
         const index=p.work.indexOf(w);
         const figures=window.TIL_SHOWCASE.workFigures(w.figures);
         const recordsMarkup=relatedRecords(w.ids);
         const relatedMaterials=materials.filter(m=>m.publication!=='draft'&&(m.related_ids||[]).some(id=>w.ids.includes(id))).map(m=>'<a class="related-button" href="#material='+encodeURIComponent(m.id)+'">'+esc(m.title)+' →</a>').join('');
-        return '<details class="work-entry team-work-entry" id="project-work-'+index+'"><summary>'+esc(w.title)+'</summary><div class="work-entry-body"><p>'+esc(w.text)+'</p>'+figures+(w.note?'<p class="caption">덧붙임<br>'+esc(w.note)+'</p>':'')+(recordsMarkup?'<div class="team-work-records"><h4>관련 작업 기록</h4><div class="related-list">'+recordsMarkup+'</div></div>':'')+(relatedMaterials?'<div class="team-work-records"><h4>관련 자료실</h4><div class="related-list">'+relatedMaterials+'</div></div>':'')+'</div></details>';
+        return '<details class="work-entry team-work-entry" id="project-work-'+index+'"><summary>'+esc(w.title)+'</summary><div class="work-entry-body"><p>'+esc(w.text)+'</p>'+details(w)+figures+(w.note?'<p class="caption">덧붙임<br>'+esc(w.note)+'</p>':'')+(recordsMarkup?'<div class="team-work-records"><h4>관련 작업 기록</h4><div class="related-list">'+recordsMarkup+'</div></div>':'')+(relatedMaterials?'<div class="team-work-records"><h4>관련 자료실</h4><div class="related-list">'+relatedMaterials+'</div></div>':'')+'</div></details>';
       }).join('')+'</div></div>';
     }).join(''));
     const review=p.reflection?section('project-reflection','프로젝트 돌아보기','<p>'+esc(p.reflection.summary)+'</p><a class="source" href="#reflection='+esc(p.id)+'">돌아보기 읽기 →</a>'):'';
     const history=projectHistory(p);
-    return '<div class="team-detail">'+intro+'<div id="projectTocSlot"></div>'+roles+result+work+review+history+'</div>';
+    return '<div class="team-detail">'+intro+'<div id="projectTocSlot"></div>'+roles+outcome+result+work+review+history+'</div>';
   }
   function projectPage(p){
     if(p.activity==='team'&&p.roles?.length&&p.work?.length)return teamProjectPage(p);
@@ -212,6 +215,9 @@
     target.focus({preventScroll:true});
     selectedTocY=window.scrollY;
   });
+  const syncWorkToggle=detail=>{const toggle=detail?.querySelector('.team-work-toggle');if(!toggle)return;const open=[...detail.querySelectorAll('.team-work-entry')].every(d=>d.open);toggle.setAttribute('aria-pressed',String(open));toggle.textContent=open?'모두 접기':'모두 펼치기';};
+  $('#sitePages').addEventListener('click',e=>{const toggle=e.target.closest('.team-work-toggle');if(!toggle)return;const detail=toggle.closest('.team-detail'),open=toggle.getAttribute('aria-pressed')!=='true';detail.querySelectorAll('.team-work-entry').forEach(d=>d.open=open);syncWorkToggle(detail);});
+  $('#sitePages').addEventListener('toggle',e=>{if(e.target.matches?.('.team-work-entry'))syncWorkToggle(e.target.closest('.team-detail'));},true);
   $('#sitePages').addEventListener('click',e=>{const b=e.target.closest('[data-scroll]');if(!b)return;const target=document.getElementById(b.dataset.scroll);if(target?.matches('details'))target.open=true;target?.setAttribute('tabindex','-1');target?.scrollIntoView();target?.focus({preventScroll:true});});
   window.TIL_SITE={articleLoading:clearToc,articleReady(){const hash=location.hash;queueMicrotask(()=>buildToc(hash));}};
   function filterState(){return currentKind==='project'?projectFilter:views[currentKind]?.state;}
@@ -304,6 +310,7 @@
   function navigate(){
     let r;try{r=route();}catch{r={type:'home'};}
     const alias=projects.find(p=>p.aliases?.includes(r.id));if(r.type==='project'&&alias){r.id=alias.id;history.replaceState(null,'','#project='+alias.id);}
+    const mergedCase=r.type==='career'&&window.TIL_SHOWCASE?.cases.find(c=>c.merged&&c.id===r.id);const mergedProject=mergedCase&&projects.find(p=>p.title===mergedCase.projectName);if(mergedProject){r={type:'project',id:mergedProject.id};history.replaceState(history.state,'','#project='+encodeURIComponent(mergedProject.id));}
     clearToc();page.append($('#readingToc'));
     if(dateBox.parentElement!==dateParking)dateParking.append(dateBox);
     $('#siteFilters').innerHTML='';$('#siteFilters').hidden=true;$('#sitePages').hidden=true;$('#sitePages').replaceChildren();$('#listIntro').hidden=true;currentKind='';
@@ -325,8 +332,9 @@
       $('#listPage').prepend(dateBox);
       views.record.update({query:'',tags:[]});
     }else if(custom){for(const id of ['listPage','articlePage','libraryPage','algorithmPage'])$('#'+id).hidden=true;const target=$('#sitePages');target.hidden=false;
-      if(r.type==='home')target.innerHTML=home();else if(r.type==='projects')target.innerHTML=projectList();else if(r.type==='search')target.innerHTML=searchPage(r.id||'');else if(r.type==='career'||r.type==='documents'){target.innerHTML=window.TIL_CAREER.render(r.type==='career'?r.id||'':'');window.TIL_CAREER.attach(target);}else{const p=projects.find(p=>p.id===r.id);if(!p||(r.type==='reflection'&&!p.reflection))target.innerHTML='<h1>글을 찾을 수 없습니다</h1><a href="#projects">프로젝트 목록으로</a>';else{target.innerHTML=r.type==='reflection'?reflection(p):projectPage(p);if(r.type==='project'){if(lastProject!==p.id)projectFilter={query:'',tags:[],from:'',to:'',sort:'asc'};lastProject=p.id;filters('project',$('#projectFilterSlot'));apply({});}}}
+      if(r.type==='home')target.innerHTML=home();else if(r.type==='projects')target.innerHTML=projectList();else if(r.type==='search')target.innerHTML=searchPage(r.id||'');else if(r.type==='career'||r.type==='documents'){target.innerHTML=window.TIL_CAREER.render(r.type==='career'?r.id||'':'');window.TIL_CAREER.attach(target);}else{const p=projects.find(p=>p.id===r.id);if(!p||(r.type==='reflection'&&!p.reflection))target.innerHTML='<h1>글을 찾을 수 없습니다</h1><a href="#projects">프로젝트 목록으로</a>';else{target.innerHTML=r.type==='reflection'?reflection(p):projectPage(p);window.TIL_CAREER?.attach(target);if(r.type==='project'){if(lastProject!==p.id)projectFilter={query:'',tags:[],from:'',to:'',sort:'asc'};lastProject=p.id;filters('project',$('#projectFilterSlot'));apply({});}}}
     }else if(!reading){const kind=menu==='library'?'material':menu==='algorithms'?'algorithm':'record';$('#listIntro').hidden=false;$('#listIntro').innerHTML=`<h1>${kind==='record'?'학습 기록':kind==='material'?'자료실':'알고리즘'}</h1><p class="intro">${kind==='record'?'프로젝트 작업과 공부한 과정을 날짜별로 모았습니다.':kind==='material'?'분야를 선택하거나 함수·개념 이름으로 검색하세요.':'풀이 과정과 제출 결과를 남긴 기록입니다. 미완성 문제도 함께 표시합니다.'}</p>`;$('#siteFilters').hidden=false;filters(kind,$('#siteFilters'));}
+    ($('#sitePages:not([hidden]) .pf-footer-theme')||settingsFooter).append(themeMenu);settingsFooter.hidden=!settingsFooter.contains(themeMenu);
     // Asynchronous readers build the outline when the current article is ready.
     if(reading&&custom)buildToc();
     const recordMeta=r.type==='record'?records.find(x=>x.id===r.id):null;const p=recordMeta&&projects.find(p=>projectNames(p).includes(recordMeta.project));if(p&&!$('#articlePage .project-return'))$('#backToList').insertAdjacentHTML('afterend',`<a class="source project-return" href="#project=${p.id}">${esc(p.title)}로 →</a>`);else if(!p)$('#articlePage .project-return')?.remove();else if(p){const a=$('#articlePage .project-return');a.href='#project='+p.id;a.textContent=p.title+'로 →';}

@@ -29,7 +29,7 @@ C++과 Unreal Engine으로 게임플레이 기능을 만들고 있습니다. 팀
 
 캐릭터 외형 선택과 파츠 적용 코드는 일부 구현했습니다. 3D 모델 제작도 처음부터 Codex만으로 시도했으나 원하는 품질의 에셋을 확보하지 못해 커스터마이징 기능은 완성하지 못했습니다.
 
-[팀 시연 영상](https://www.youtube.com/watch?v=Z17FAkNCGB4) · [프로젝트 돌아보기](../index.html#reflection=chapter-4-team) · [제작 시도와 최종 결과](../index.html#record=20261123-dont-drop) · [기술 사례](../index.html#career=case-dontdrop) · [외형 연결과 테스트](../index.html#record=20261111-dont-drop) · [팀 저장소](https://github.com/NBcampUnrealTrack/10th-Team2-CH4-Project)
+[팀 시연 영상](https://www.youtube.com/watch?v=Z17FAkNCGB4) · [프로젝트 돌아보기](../index.html#reflection=chapter-4-team) · [제작 시도와 최종 결과](../index.html#record=20261123-dont-drop) · [프로젝트 상세와 측정 결과](../index.html#project=chapter-4-team) · [외형 연결과 테스트](../index.html#record=20261111-dont-drop) · [팀 저장소](https://github.com/NBcampUnrealTrack/10th-Team2-CH4-Project)
 
 ## Project Priest — 적 AI와 무기 파츠
 
@@ -43,7 +43,7 @@ Behavior Tree와 Blackboard로 순찰·감지·추적·공격을 연결했습니
 
 **덧붙임** 팀장이 작성한 발표 자료에는 Notify 시점에 범위를 직접 검사하는 방식이 정리되어 있지만, 최종 코드는 Overlap으로 저장한 대상에 피해를 주는 방식입니다. 당시에는 바꾼 뒤에도 Begin Overlap에서 비슷한 누락이 보였는데, 위 측정 조건에서는 Box 쪽 누락이 나오지 않았습니다. 측정은 그래픽 없이 시간을 고정해 진행하는 자동화 월드에서 적의 AI 이동을 끄고 했으므로, 실제 플레이의 적중률과는 다를 수 있습니다. Sphere 쪽 로그에는 기존 데이터 테이블 오류가 남아 있었고, 이 오류가 결과에 준 영향은 확인하지 못했습니다. 대상을 놓친 뒤 순찰로 돌아가는지도 감지 직후 이탈시키는 조건으로 20회 시험했습니다. 16회는 순찰 지점을 다시 골랐지만 수색 횟수 감소는 한 번도 관측되지 않아, 마지막 위치 주변 수색 단계는 아직 확인 중입니다. 영상은 팀 전체 결과물이며, 제 담당은 적 AI와 무기 파츠입니다.
 
-[기술 사례](../index.html#career=case-priest) · [플레이 영상](https://youtu.be/K-JEzHUtySc) · [팀 저장소](https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project) · [팀 발표 자료](https://docs.google.com/presentation/d/1b_W1kbDZu-cMUC6ZDLqhuG17Zhep3hMxRE7rCtPCxQI/edit)
+[프로젝트 상세와 측정 결과](../index.html#project=priest) · [플레이 영상](https://youtu.be/K-JEzHUtySc) · [팀 저장소](https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project) · [팀 발표 자료](https://docs.google.com/presentation/d/1b_W1kbDZu-cMUC6ZDLqhuG17Zhep3hMxRE7rCtPCxQI/edit)
 
 ## 제13 던전 — 상점과 아이템 관리
 
