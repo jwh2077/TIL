@@ -39,7 +39,7 @@
 
 ### Q. 공격 모션은 나오지만 피해가 적용되지 않는다면?
 
-**답변 구성:** 충돌 채널·영역, Overlap 발생 여부, 참조 대상, Anim Notify 호출 시점, 서버 실행 여부를 구분합니다. Project Priest에서는 Box 높이를 조정한 뒤 판정 변화를 관찰했고, 팀 발표에는 Notify 시점 범위 검사 접근이 정리되어 있습니다.
+**답변 구성:** 충돌 채널·영역, Overlap 발생 여부, 참조 대상, Anim Notify 호출 시점, 서버 실행 여부를 구분합니다. Project Priest에서는 양손 Sphere를 Notify 시점에 검사하던 방식을, 루트 Box의 Overlap으로 대상을 저장하고 Notify에서 피해를 주는 방식으로 바꿨습니다. Box 높이를 조정한 뒤의 판정 변화도 관찰했습니다.
 
 ### Q. CharacterMovement의 이동감이 이상하다면?
 
