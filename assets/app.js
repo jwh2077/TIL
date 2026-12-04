@@ -177,7 +177,7 @@
     }
   }
   for (const [selector, key] of [['#tabs','topic'], ['#projects','project'],['#activities','activity']]) {
-    $(selector).addEventListener('click', e => { const b = e.target.closest(`[data-${key}]`); if (b) { state[key] = b.dataset[key]; if (key === 'topic') state.sub = 'all'; if(key==='activity')state.project='all'; if (!document.body.classList.contains('journal-home')) location.hash = 'list'; fromHash(); } });
+    $(selector).addEventListener('click', e => { const b = e.target.closest(`[data-${key}]`); if (b) { state[key] = b.dataset[key]; if (key === 'topic') state.sub = 'all'; if(key==='activity')state.project='all'; if (!document.body?.classList.contains('journal-home')) location.hash = 'list'; fromHash(); } });
   }
   function dateChange() {
     state.from = $('#dateFrom').value;
@@ -221,7 +221,7 @@
   $('#resetDates').addEventListener('click', () => {
     $('#dateFrom').value = ''; $('#dateTo').value = ''; $('#dateKind').value = 'all'; dateChange();
   });
-  $('#subtopics').addEventListener('click', e => { const b = e.target.closest('[data-sub]'); if (b) { state.topic = b.dataset.parent; state.sub = b.dataset.sub; if (!document.body.classList.contains('journal-home')) location.hash = 'list'; fromHash(); } });
+  $('#subtopics').addEventListener('click', e => { const b = e.target.closest('[data-sub]'); if (b) { state.topic = b.dataset.parent; state.sub = b.dataset.sub; if (!document.body?.classList.contains('journal-home')) location.hash = 'list'; fromHash(); } });
   $('#nearby').addEventListener('click', e => { const b = e.target.closest('[data-record-id]'); if (b) navigate(b.dataset.recordId); });
   $('#sections').addEventListener('click', e => { const b = e.target.closest('[data-section]'); if (b) document.getElementById(b.dataset.section)?.scrollIntoView({ behavior: 'smooth' }); });
   $('#sort').addEventListener('change', render);
