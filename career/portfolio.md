@@ -23,11 +23,12 @@ C++과 Unreal Engine으로 게임플레이 기능을 만들고 있습니다. 팀
 
 외형 파츠를 Leader Pose로 연결한 뒤 기준 메시를 숨기자 캐릭터가 위아래로 흔들렸습니다. 처음에는 물리 설정을 의심했지만, 기준 메시의 설정을 Always Tick Pose and Refresh Bones로 바꾼 뒤 같은 테스트 맵에서 흔들림이 사라지는 것을 확인했습니다.
 
-**작업 범위** 이동 조정과 외형 테스트까지의 결과입니다. 모든 클라이언트의 이동 일치를 검증한 것은 아니며, 엑셀 연동은 구상만 했습니다.
+**다음 확인 항목**
 
-**다음 확인 항목** 방어구 무게는 서버와 클라이언트 양쪽에서 같은 함수로 이동값에 반영됩니다. 반면 출발 속도는 클라이언트의 입력 처리에서 `Velocity`를 직접 바꾸는 방식이라, 네트워크 지연이 있으면 서버 보정이 생길 수 있습니다. 지연 환경에서의 측정은 아직 하지 않았습니다.
-
-캐릭터 외형 선택과 파츠 적용 코드는 일부 구현했습니다. 3D 모델 제작도 처음부터 Codex만으로 시도했으나 원하는 품질의 에셋을 확보하지 못해 커스터마이징 기능은 완성하지 못했습니다.
+- 이동 조정과 외형 테스트까지의 결과입니다. 모든 클라이언트의 이동 일치를 검증한 것은 아닙니다.
+- 방어구 무게는 서버와 클라이언트 양쪽에서 같은 함수로 이동값에 반영됩니다. 반면 출발 속도는 클라이언트의 입력 처리에서 `Velocity`를 직접 바꾸는 방식이라, 네트워크 지연이 있으면 서버 보정이 생길 수 있습니다. 지연 환경에서의 측정은 아직 하지 않았습니다.
+- 캐릭터 외형 선택과 파츠 적용 코드는 일부 구현했습니다. 3D 모델 제작도 처음부터 Codex만으로 시도했으나 원하는 품질의 에셋을 확보하지 못해 커스터마이징 기능은 완성하지 못했습니다.
+- 엑셀 연동은 구상만 했습니다.
 
 [팀 시연 영상](https://www.youtube.com/watch?v=Z17FAkNCGB4) · [프로젝트 돌아보기](../index.html#reflection=chapter-4-team) · [제작 시도와 최종 결과](../index.html#record=20261123-dont-drop) · [프로젝트 상세와 측정 결과](../index.html#project=chapter-4-team) · [외형 연결과 테스트](../index.html#record=20261111-dont-drop) · [팀 저장소](https://github.com/NBcampUnrealTrack/10th-Team2-CH4-Project)
 
@@ -39,11 +40,17 @@ Behavior Tree와 Blackboard로 순찰·감지·추적·공격을 연결했습니
 
 공격 모션은 나오는데 피해가 적용되지 않는 문제가 있었습니다. 처음에는 양손 본에 붙인 Sphere를 공격 Notify 시점에 `GetOverlappingActors`로 검사했습니다. Notify 순간에 충돌 처리가 반영되지 않아 검사 결과가 비는 경우가 잦다고 판단해, 피격 전에 사거리 안에 들어와 있는지를 기억해 두는 방식으로 바꿨습니다. 9월 23일에는 루트에 붙인 Box의 Begin·End Overlap으로 범위 안의 플레이어를 저장하고, Notify에서 저장한 대상에게 `ApplyDamage`를 호출하도록 바꿨습니다. 팀 저장소의 최종 dev 브랜치에도 이 방식이 남아 있습니다. Box 높이를 조정했을 때 판정이 더 안정적으로 들어오는 것도 관찰했습니다.
 
+![피해 적용 흐름 — 9월 22일까지는 공격 Notify 순간에 손 Sphere로 검사했고, 9월 23일부터는 루트 Box Overlap으로 저장한 플레이어에게 Notify에서 ApplyDamage를 호출합니다.](../assets/images/priest-damage-flow.svg)
+
 **측정** 2026.12.04에 바꾸기 전과 후의 코드에 같은 자동화 테스트를 넣어 다시 비교했습니다. 플레이어를 적 앞 95 cm에 세우고 고정 120·60·30·15 Hz에서 공격 Notify를 조건마다 약 50회 발생시켰습니다. 손 Sphere 방식은 피해가 48~76%만 들어갔고, 루트 Box 방식은 네 조건 모두 50회 중 50회 들어갔습니다. 공격 중에 범위로 걸어 들어오는 조건(60 Hz)에서는 Sphere가 46회 중 30회(65%), Box가 40회 중 40회였습니다.
 
-**측정 범위** 고정 시뮬레이션 시간으로 그래픽과 적 AI 이동을 끈 자동화 월드의 결과입니다. 실제 플레이에서는 변경 후에도 Begin Overlap 누락을 관찰했습니다. 이전 Sphere 버전에는 데이터 테이블 오류도 남아 있어 판정 방식만의 효과로 단정하기 어렵습니다. 팀 발표 자료는 중간 방식까지 설명하며 최종 구현에서는 루트 Box로 대상을 기억합니다. [최종 피해 처리](https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project/blob/2f2007e220d566062dbc21e603525809fa27b267/Source/ProjectPriest/Private/MeleeEnemyCharacter.cpp#L81) · [파츠 저장 구조](https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project/blob/2f2007e220d566062dbc21e603525809fa27b267/Source/ProjectPriest/Public/Attachment/PartSubsystem.h#L37)
+팀 발표 자료는 중간 방식까지 설명하며 최종 구현에서는 루트 Box로 대상을 기억합니다. [최종 피해 처리](https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project/blob/2f2007e220d566062dbc21e603525809fa27b267/Source/ProjectPriest/Private/MeleeEnemyCharacter.cpp#L81) · [파츠 저장 구조](https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project/blob/2f2007e220d566062dbc21e603525809fa27b267/Source/ProjectPriest/Public/Attachment/PartSubsystem.h#L37)
 
-**AI 행동 검증** 감지 직후 플레이어를 이탈시킨 20회 중 16회에서 다음 순찰 지점 선택을 관측했습니다. 수색 횟수가 줄어든 사례는 0회였습니다. 이 결과로는 마지막 위치를 세 번 수색한 뒤 복귀하는 전체 경로를 확인할 수 없습니다.
+**다음 확인 항목**
+
+- 판정 측정은 고정 시뮬레이션 시간으로 그래픽과 적 AI 이동을 끈 자동화 월드의 결과입니다. 실제 플레이에서는 변경 후에도 Begin Overlap 누락을 관찰했습니다.
+- 이전 Sphere 버전에는 데이터 테이블 오류도 남아 있어 판정 방식만의 효과로 단정하기 어렵습니다.
+- AI 행동은 감지 직후 플레이어를 이탈시킨 20회 중 16회에서 다음 순찰 지점 선택을 관측했습니다. 수색 횟수가 줄어든 사례는 0회여서, 마지막 위치를 세 번 수색한 뒤 복귀하는 전체 경로는 확인하지 못했습니다.
 
 [프로젝트 상세와 측정 결과](../index.html#project=priest) · [플레이 영상](https://youtu.be/K-JEzHUtySc) · [팀 저장소](https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project) · [팀 발표 자료](https://docs.google.com/presentation/d/1b_W1kbDZu-cMUC6ZDLqhuG17Zhep3hMxRE7rCtPCxQI/edit)
 

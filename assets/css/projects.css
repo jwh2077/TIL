@@ -166,8 +166,14 @@
 .team-detail .team-detail-actions{margin-top:14px}
 .team-detail .team-detail-actions .project-video{margin:0}
 .team-hero{margin:4px 0 26px}
-.team-hero-frame{position:relative;border-radius:8px;overflow:hidden;background:#252627;aspect-ratio:16/9}
-.team-hero img{display:block;width:100%;height:100%;object-fit:contain}
+/* A wide crop keeps the hero short, so title, role and measured results share the first screen. */
+.team-hero-frame{position:relative;border-radius:8px;overflow:hidden;background:#252627;aspect-ratio:21/9}
+.team-hero img{display:block;width:100%;height:100%;object-fit:cover}
+.team-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.team-metrics li{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--pf-line);border-left:3px solid var(--pf-accent);border-radius:6px;background:var(--pf-paper)}
+.team-metrics strong{font-size:22px;line-height:1.25;color:var(--pf-accent);letter-spacing:-.02em}
+.team-metrics span{font-size:14px;font-weight:650;color:var(--pf-ink)}
+.team-metrics small{font-size:12.5px;line-height:1.5;color:var(--pf-dim)}
 .team-hero-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:rgba(20,30,48,.82);color:#fff;font-size:24px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .team-hero-play:hover,.team-hero-play:focus-visible{background:var(--pf-accent);color:#fff}
 .team-hero-play span{margin-left:4px}
@@ -179,6 +185,8 @@
 .team-outcome h3{margin:0 0 8px;font-size:15px;color:var(--pf-accent)}
 .team-outcome-limit h3{color:var(--pf-dim)}
 .team-outcome p{margin:0;line-height:1.8;font-size:15px;word-break:keep-all}
+.team-outcome-limit ul{margin:0;padding-left:1.2em;font-size:14.5px;line-height:1.7;color:var(--pf-ink);word-break:keep-all}
+.team-outcome-limit li+li{margin-top:4px}
 .team-outcome-source{margin-top:10px}
 .team-outcome-source a{color:var(--pf-accent)}
 .team-work-tools{display:flex;justify-content:flex-end;margin:-4px 0 6px}
@@ -187,12 +195,13 @@
 .team-detail .work-entry-body h4{margin:14px 0 4px;font-size:15px;color:var(--pf-ink)}
 @media(max-width:760px){
  .team-hero-play{width:56px;height:56px;font-size:20px}
+ .team-hero-frame{aspect-ratio:16/9}
  .team-outcome>div{padding:14px 15px}
 }
 @media print{
  .team-detail-toolbar,.team-work-tools,.team-hero-play,.folio-intro-links{display:none}
  .team-detail #project-history:not(:has(.project-journal[open])),.team-detail #projectFilterSlot{display:none}
  .team-hero-frame{background:none}
- .team-outcome>div{break-inside:avoid}
+ .team-outcome>div,.team-metrics li{break-inside:avoid}
 }
 }

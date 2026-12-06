@@ -35,6 +35,8 @@ function markdown(doc){
     if(line.startsWith('\x60\x60\x60')){if(fenced){out.push('<pre><code>'+esc(code.join('\n'))+'</code></pre>');code=[];fenced=false;}else{flush();fenced=true;}continue;}
     if(fenced){code.push(line);continue;}
     if(!line.trim()){flush();continue;}
+    const image=line.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+    if(image){flush();const src=new URL(image[2],'https://local.invalid/'+doc.path).pathname.slice(1);if(/^assets\/images\/[\w.-]+$/.test(src))out.push('<figure class="career-figure"><img src="'+esc(src)+'" alt="'+esc(image[1])+'" loading="lazy"><figcaption>'+esc(image[1])+'</figcaption></figure>');continue;}
     if(line.startsWith('|')){if(paragraph.length||items.length)flush();table.push(line);continue;}
     if(table.length)flush();
     const heading=line.match(/^(#{1,6})\s+(.+)$/);

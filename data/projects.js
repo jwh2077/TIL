@@ -18,6 +18,7 @@ window.TIL_PROJECTS = [{
     {topic:'적 AI',title:'순찰에서 추적, 공격으로 넘어가기',text:'Behavior Tree와 Blackboard로 적의 행동을 나눴다. 플레이어를 놓치면 마지막 위치 주변을 최대 세 번 수색한 뒤 순찰로 돌아가도록 설계했다. 12월 4일 감지 직후 이탈 테스트에서는 20회 중 16회에서 다음 순찰 지점 선택을 관측했다. 수색 횟수 감소는 0회여서 중간 수색 단계는 확인되지 않았다.',ids:['20260907-priest','20260908-priest','20260909-priest','20260925-priest-ai']},
     {topic:'전투와 판정',title:'공격 모션은 나오는데 피해가 들어가지 않았다',text:'손에 붙인 Sphere로 시작해 Box로 바꾸고, Overlap에서 플레이어를 저장하는 방식도 시도했다. 프레임이 낮아지면 판정이 빠지는 문제가 있었다.',note:'발표 자료 12–15쪽에는 ApplyAttack Notify 시점에 공격 범위를 직접 검사하는 방식으로 해결한 내용을 담았다. 당시 수정하면서 적어 둔 내용이라, 마지막 범위 설정은 이 메모에 없다. 팀 저장소 최종 dev 브랜치에는 9월 23일에 바꾼 방식, 루트 Box의 Overlap으로 플레이어를 저장하고 Notify에서 ApplyDamage를 호출하는 코드가 남아 있다.',
       figures:[
+        {src:'assets/images/priest-damage-flow.svg',alt:'바꾸기 전에는 공격 Notify 시점에 손 Sphere로 GetOverlappingActors를 검사했고, 바꾼 뒤에는 루트 Box Overlap으로 저장한 플레이어에게 Notify에서 ApplyDamage를 호출하는 흐름도',caption:'피해 적용 흐름. 9월 22일까지는 Notify 순간에 손 Sphere로 검사했고, 9월 23일부터는 루트 Box Overlap으로 저장한 대상에게 피해를 준다. 수치는 12월 4일 같은 자동화 테스트 결과.'},
         {src:'assets/images/priest-melee-10fps.png',alt:'10 FPS에서 몬스터가 팔을 휘두르기 전과 후의 손 위치',caption:'손의 충돌체가 두 프레임 사이에 대상을 지나쳐 판정이 누락됐다. 팀 발표 PDF 14쪽.'},
         {src:'assets/images/priest-melee-notify.png',alt:'몬스터 전방의 공격 판정 범위를 표시한 에디터 화면',caption:'ApplyAttack Notify가 발생하면 몬스터 앞의 범위 안에 플레이어가 있는지 검사했다. 팀 발표 PDF 15쪽.'}
       ],details:[{text:'Box 높이를 조정했을 때 판정이 더 안정적으로 들어오는 것을 관찰했다. 12월 4일 적 전방 95 cm, 고정 30 Hz 조건에서 손 Sphere는 Notify 50회 중 24회, 루트 Box는 50회 모두 피해가 적용됐다. 적의 AI 이동은 끈 상태였다.'}],ids:['20260910-priest','20260921-priest']},
@@ -38,7 +39,8 @@ window.TIL_PROJECTS.push(...[
     id: 'chapter-4-team',
     cardRole: '캐릭터 이동 · 방어구 무게 연동',
     gameplay: '좁아지는 링에서 상대를 밀어내고 마지막까지 살아남는 멀티플레이 액션 게임입니다.',
-    cover: {src: 'assets/images/dont-drop-demo.webp', alt: '짙은 남색과 청록색 배경에 노란 Don’t Drop 로고가 놓인 타이틀 화면'},
+    cover: {src: 'assets/images/dont-drop-play.webp', alt: '떠 있는 잔디 발판 위에서 라운드를 이긴 우주복 캐릭터와 "가젤 우승!" 문구가 보이는 시연 영상 장면'},
+    title_image: {src: 'assets/images/dont-drop-demo.webp', alt: '짙은 남색과 청록색 배경에 노란 Don’t Drop 로고가 놓인 타이틀 화면'},
     media: {label: 'Don’t Drop 팀 시연 영상', url: 'https://www.youtube.com/watch?v=Z17FAkNCGB4'},
     links: [{label: '팀 프로젝트 저장소', url: 'https://github.com/NBcampUnrealTrack/10th-Team2-CH4-Project'},{label: '방어구 무게에 따른 이동 계산 코드', url: 'https://github.com/NBcampUnrealTrack/10th-Team2-CH4-Project/blob/0a34fcafc489f5a5d15aceee710ba990c4198c65/Source/DontDrop/Character/DontDropCharacter.cpp#L379'}],
     record_project: 'Don’t Drop',

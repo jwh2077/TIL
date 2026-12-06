@@ -71,9 +71,17 @@
 .folio{max-width:1100px;padding-top:26px}
 .folio h1{font-size:clamp(26px,3vw,38px);margin:0 0 12px}
 .folio-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.folio-card{display:flex;flex-direction:column;border:1px solid var(--pf-line);border-radius:6px;overflow:hidden;background:var(--pf-paper);text-decoration:none}
-.folio-card:hover,.folio-card:focus-visible{border-color:var(--pf-accent)}
-.folio-card:hover h2,.folio-card:focus-visible h2{text-decoration:underline;text-underline-offset:.15em}
+.folio-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--pf-line);border-radius:6px;overflow:hidden;background:var(--pf-paper);text-decoration:none}
+.folio-card:hover,.folio-card:focus-within{border-color:var(--pf-accent)}
+.folio-card:hover h2,.folio-card:focus-within h2{text-decoration:underline;text-underline-offset:.15em}
+.folio-card h2 a{color:inherit;text-decoration:none}
+.folio-card h2 a::after{content:"";position:absolute;inset:0}
+.folio-metric{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:14px 0 0!important;padding:10px 12px;border-left:3px solid var(--pf-accent);background:var(--pf-soft);border-radius:0 6px 6px 0}
+.folio-metric strong{font-size:20px;line-height:1.25;color:var(--pf-accent);letter-spacing:-.02em;white-space:nowrap}
+.folio-metric span{font-size:14px;color:var(--pf-ink)}
+.folio-copy .folio-problem{position:relative;z-index:1;margin-top:8px;font-size:14px}
+.folio-problem b{margin-right:4px}
+.folio-problem a{color:var(--pf-accent);text-decoration:underline;text-underline-offset:3px}
 .folio-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#252627}
 .folio-copy{display:flex;flex-direction:column;flex:1;padding:18px}
 .folio-copy h2{margin:0 0 8px;font-size:clamp(22px,2vw,30px);line-height:1.2;letter-spacing:-.035em}
@@ -158,9 +166,19 @@
 .pf-button:hover,.pf-button:focus-visible,.pf-site .pf-button:hover,.pf-site .pf-button:focus-visible{background:var(--pf-accent-hover);border-color:var(--pf-accent-hover);color:#fff}
 .pf-button-secondary,.pf-site .pf-button-secondary{background:var(--pf-paper);color:var(--pf-accent);border-color:var(--pf-line)}
 .pf-button-secondary:hover,.pf-button-secondary:focus-visible{background:var(--pf-soft);border-color:var(--pf-accent)}
-.folio .folio-intro{padding:clamp(26px,5vw,56px) 0 clamp(24px,4vw,40px);border-bottom:1px solid var(--pf-line);margin-bottom:28px}
+.folio .folio-intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);align-items:start;gap:clamp(22px,4vw,48px);padding:clamp(26px,5vw,56px) 0 clamp(24px,4vw,40px);border-bottom:1px solid var(--pf-line);margin-bottom:28px}
+.folio .folio-intro:not(:has(.folio-metrics)){grid-template-columns:1fr}
+.folio-metrics{padding:18px 20px;border:1px solid var(--pf-line);border-radius:6px;background:var(--pf-paper)}
+.folio .folio-metrics h2{margin:0 0 6px;font-size:14px;color:var(--pf-dim);letter-spacing:0}
+.folio-metrics ul{margin:0;padding:0;list-style:none}
+.folio-metrics li+li{border-top:1px solid var(--pf-line)}
+.folio-metrics a{display:grid;gap:2px;padding:11px 0;color:var(--pf-ink);text-decoration:none}
+.folio-metrics a:hover strong,.folio-metrics a:focus-visible strong{text-decoration:underline;text-underline-offset:3px}
+.folio-metrics strong{font-size:22px;line-height:1.25;color:var(--pf-accent);letter-spacing:-.02em}
+.folio-metrics span{font-size:14px;font-weight:650}
+.folio-metrics small{font-size:12.5px;color:var(--pf-dim);line-height:1.5}
 .folio .folio-intro h1{margin:0 0 14px;font-size:var(--pf-fs-h1);line-height:1.2;letter-spacing:-.04em;word-break:keep-all}
-.folio-intro p{max-width:62ch;margin:0;font-size:17px;line-height:1.8;color:var(--pf-dim);word-break:keep-all}
+.folio-intro p{max-width:72ch;margin:0;font-size:17px;line-height:1.8;color:var(--pf-dim);word-break:keep-all}
 .folio-intro-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .folio .pf-index-heading h2,.folio .pf-index-section>h2{margin:0 0 12px;font-size:var(--pf-fs-h2);line-height:1.35;letter-spacing:-.03em}
 .folio-projects .pf-index-heading{margin-bottom:14px}
@@ -187,6 +205,7 @@
  .folio-feature-media img{aspect-ratio:16/9;height:auto}
  .folio-feature+.folio-cards{grid-template-columns:minmax(0,1fr)}
  .folio-intro p{font-size:16px}
+ .folio .folio-intro{grid-template-columns:minmax(0,1fr)}
  .pf-footer-theme{margin-top:16px}
 }
 }

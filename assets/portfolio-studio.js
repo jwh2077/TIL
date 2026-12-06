@@ -43,47 +43,46 @@ const docList=()=>section('documents','문서','#documents','<ul class="pf-index
 const contact='jwh2077@gmail.com';
 // The intro reuses the first paragraph of the career documents instead of new copy.
 const docParagraph=(id,index)=>(window.TIL_CAREER_DOCUMENTS||[]).find(d=>d.id===id)?.markdown.split(/\n\n+/)[index]?.trim()||'';
+// Measured values come from data/showcase.js `metrics`; the panel only links them to their project.
+const metricPanel=()=>{
+  const rows=projects.filter(item=>item.metrics?.length).flatMap(item=>item.metrics.map(m=>({item,m})));
+  if(!rows.length)return '';
+  return '<aside class="folio-metrics" aria-labelledby="folio-metrics-title"><h2 id="folio-metrics-title">측정으로 확인한 결과</h2><ul>'+rows.map(({item,m})=>
+    '<li><a href="'+route('project',projectFor(item).id)+'"><strong>'+esc(m.value)+'</strong><span>'+esc(m.label)+'</span><small>'+esc(item.title)+' · '+esc(m.note)+'</small></a></li>').join('')+'</ul></aside>';
+};
 function intro(){
   const title=docParagraph('resume',1),text=docParagraph('portfolio',1);
   if(!title&&!text)return '';
-  return '<section class="folio-intro" aria-labelledby="folio-intro-title"><h1 id="folio-intro-title">'+esc(title||'게임 클라이언트 포트폴리오')+'</h1>'+(text?'<p>'+esc(text)+'</p>':'')+
+  return '<section class="folio-intro" aria-labelledby="folio-intro-title"><div class="folio-intro-text"><h1 id="folio-intro-title">'+esc(title||'게임 클라이언트 포트폴리오')+'</h1>'+(text?'<p>'+esc(text)+'</p>':'')+
     '<nav class="folio-intro-links" aria-label="주요 문서와 연락처">'+link(route('career','portfolio'),'포트폴리오 문서','pf-button')+link(route('career','resume'),'기술 이력서','pf-button-secondary')+
-    '<a class="pf-button-secondary" href="https://github.com/jwh2077" target="_blank" rel="noopener noreferrer">GitHub ↗</a>'+link('mailto:'+contact,'연락하기','pf-button-secondary')+'</nav></section>';
+    '<a class="pf-button-secondary" href="https://github.com/jwh2077" target="_blank" rel="noopener noreferrer">GitHub ↗</a>'+link('mailto:'+contact,'연락하기','pf-button-secondary')+'</nav></div>'+metricPanel()+'</section>';
 }
 function portfolioHome(){
-  const cover=project=>{
-    const figure=project.featured&&project.work?.find(work=>work.figures?.length)?.figures[0];
-    return figure?.still?{src:figure.still,alt:figure.caption}:project.cover;
+  // One metric and the problem each project solved sit on the card, so the home has no separate case list.
+  const metric=item=>{const m=item.metrics?.[0];return m?'<p class="folio-metric"><strong>'+esc(m.value)+'</strong> <span>'+esc(m.label)+'</span></p>':'';};
+  const problem=(item,project)=>{
+    const story=item.homeStory;if(!story)return '';
+    const target=story.record?route('record',story.record):route('project',project.id);
+    return '<p class="folio-problem"><b>해결한 문제</b> '+link(target,story.title)+'</p>';
   };
   const card=item=>{
     const project=projectFor(item);
-    return '<a class="folio-card" href="'+route('project',project.id)+'">'+photo(cover(project))+
-      '<div class="folio-copy"><h2>'+esc(item.title)+'</h2><p>'+esc(project.gameplay||project.summary)+'</p>'+
-      '<p class="folio-role"><b>담당</b> '+esc(project.cardRole||item.role)+'</p></div></a>';
+    return '<article class="folio-card">'+photo(project.cover)+
+      '<div class="folio-copy"><h2><a href="'+route('project',project.id)+'">'+esc(item.title)+'</a></h2><p>'+esc(project.gameplay||project.summary)+'</p>'+
+      metric(item)+'<p class="folio-role"><b>담당</b> '+esc(project.cardRole||item.role)+'</p>'+problem(item,project)+'</div></article>';
   };
   const feature=item=>{
     const project=projectFor(item);
     const video=project.media?.url?'<a class="pf-button-secondary" href="'+esc(project.media.url)+'" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> '+esc(project.media.label||'플레이 영상')+' ↗</a>':'';
-    return '<article class="folio-card folio-feature"><div class="folio-feature-media">'+photo(cover(project))+'</div>'+
+    return '<article class="folio-card folio-feature"><div class="folio-feature-media">'+photo(project.cover)+'</div>'+
       '<div class="folio-copy"><p class="folio-context">대표 프로젝트 · '+esc(project.period||item.period)+' · '+esc(project.team||item.kind)+'</p><h2><a href="'+route('project',project.id)+'">'+esc(item.title)+'</a></h2><p>'+esc(project.gameplay||project.summary)+'</p>'+
-      '<p class="folio-role"><b>담당</b> '+esc(project.cardRole||item.role)+'</p><div class="folio-actions">'+link(route('project',project.id),'프로젝트 상세 →','pf-button')+video+'</div></div></article>';
+      metric(item)+'<p class="folio-role"><b>담당</b> '+esc(project.cardRole||item.role)+'</p>'+problem(item,project)+'<div class="folio-actions">'+link(route('project',project.id),'프로젝트 상세 →','pf-button')+video+'</div></div></article>';
   };
   const lead=projects.find(item=>projectFor(item)?.featured);
   const cards=(lead?feature(lead):'')+'<div class="folio-cards">'+projects.filter(item=>item!==lead).map(card).join('')+'</div>';
-  const stories=projects.filter(item=>item.homeStory).map(item=>{
-    const project=projectFor(item);
-    const storyRecord=item.homeStory.record;
-    const figure=storyRecord?project.work?.find(work=>work.ids?.includes(storyRecord))?.figures?.[0]:
-      project.work?.flatMap(work=>work.figures||[])[0]||project.cover;
-    const detail=item.merged?route('project',project.id):route('career',item.id);
-    return '<article class="folio-story"><div><p class="folio-context">'+esc(item.title)+' · '+esc(item.period)+' · '+esc(item.engine)+'</p>'+
-      '<h3>'+esc(item.homeStory.title)+'</h3><p>'+esc(item.homeStory.text)+'</p><nav aria-label="'+esc(item.title)+' 관련 자료">'+
-      (storyRecord?link(route('record',storyRecord),(item.homeStory.linkLabel||'작업 기록')+' →'):link(detail,(item.homeStory.linkLabel||'기술 사례')+' →'))+(project.media?link(project.media.url,'팀 플레이 영상 ↗'):'')+'</nav></div>'+photo(figure)+'</article>';
-  }).join('');
   const practice=cases.find(item=>item.id==='case-chatx');
   const personal=practice?'<section class="pf-index-section folio-practice" aria-labelledby="pf-practice"><h2 id="pf-practice">개인 실습</h2><article class="folio-story"><div><p class="folio-context">'+esc(practice.title)+' · '+esc(practice.period)+' · '+esc(practice.kind)+'</p><p>'+esc(practice.practiceText)+'</p><nav aria-label="'+esc(practice.title)+' 관련 자료">'+link(route('career',practice.id),practice.title+' 기술 사례 →')+'</nav></div></article></section>':'';
-  const highlights='<section class="pf-index-section" aria-labelledby="pf-stories"><h2 id="pf-stories">구현 사례</h2>'+stories+'</section>';
-  return '<div class="pf-site pf-index folio">'+intro()+'<section class="folio-projects" aria-labelledby="pf-projects"><div class="pf-index-heading"><h2 id="pf-projects">프로젝트</h2>'+link('#projects','전체 보기 →','pf-index-all')+'</div>'+cards+'</section>'+highlights+personal+docList()+footer()+'</div>';
+  return '<div class="pf-site pf-index folio">'+intro()+'<section class="folio-projects" aria-labelledby="pf-projects"><div class="pf-index-heading"><h2 id="pf-projects">프로젝트</h2>'+link('#projects','전체 보기 →','pf-index-all')+'</div>'+cards+'</section>'+personal+docList()+footer()+'</div>';
 }
 function home(){
   if(theme!=='archive')return portfolioHome();

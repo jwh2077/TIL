@@ -236,4 +236,7 @@ body:has(.career-case){background:var(--pf-back)}
 }
 .team-detail-toolbar .career-print{min-height:39px;background:var(--pf-accent);border-color:var(--pf-accent);color:#fff}
 .team-detail-toolbar .career-print:hover,.team-detail-toolbar .career-print:focus-visible{background:var(--pf-accent-hover);border-color:var(--pf-accent-hover);color:#fff}
+.career-figure{margin:18px 0}
+.career-figure img{display:block;max-width:100%;height:auto;border:1px solid var(--pf-line);border-radius:6px}
+.career-figure figcaption{margin-top:6px;font-size:var(--pf-fs-caption);color:var(--pf-dim);word-break:keep-all}
 }

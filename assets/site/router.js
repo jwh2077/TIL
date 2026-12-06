@@ -22,6 +22,8 @@
     let r;try{r=kit.route();}catch{r={type:'home'};}
     const alias=projects.find(p=>p.aliases?.includes(r.id));if(r.type==='project'&&alias){r.id=alias.id;history.replaceState(null,'','#project='+alias.id);}
     const mergedCase=r.type==='career'&&window.TIL_SHOWCASE?.cases.find(c=>c.merged&&c.id===r.id);const mergedProject=mergedCase&&projects.find(p=>p.title===mergedCase.projectName);if(mergedProject){r={type:'project',id:mergedProject.id};history.replaceState(history.state,'','#project='+encodeURIComponent(mergedProject.id));}
+    // Documents moved out of the public site (e.g. application drafts) fall back to the document list.
+    if(r.type==='career'&&r.id&&!window.TIL_SHOWCASE?.has(r.id)&&!(window.TIL_CAREER_DOCUMENTS||[]).some(d=>d.id===r.id)){r={type:'documents'};history.replaceState(history.state,'','#documents');}
     kit.toc.clear();page.append($('#readingToc'));
     kit.filterBar.parkDates();kit.menu.park();
     $('#siteFilters').innerHTML='';$('#siteFilters').hidden=true;$('#sitePages').hidden=true;$('#sitePages').replaceChildren();$('#listIntro').hidden=true;S.currentKind='';
