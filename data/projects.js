@@ -11,16 +11,16 @@ window.TIL_PROJECTS = [{
   highlights:[{label:'적 AI',summary:'순찰 → 감지 → 추적 → 공격',work:0},{label:'공격 판정',summary:'프레임에 따라 누락되던 판정 수정 과정',work:1},{label:'무기 파츠',summary:'슬롯별 장착과 능력치·UI 데이터 연결',work:2}],
   tags:['적 AI','공격 판정','무기 파츠'],
   media:{url:'https://youtu.be/K-JEzHUtySc',label:'Project Priest 플레이 영상'},
-  links:[{label:'프로젝트 저장소',url:'https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project'},{label:'팀 발표 자료',url:'https://docs.google.com/presentation/d/1b_W1kbDZu-cMUC6ZDLqhuG17Zhep3hMxRE7rCtPCxQI/edit'}],
+  links:[{label:'프로젝트 저장소',url:'https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project'},{label:'근접 적 공격 Notify 코드',url:'https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project/blob/2f2007e220d566062dbc21e603525809fa27b267/Source/ProjectPriest/Private/MeleeEnemyCharacter.cpp#L81'},{label:'팀 발표 자료',url:'https://docs.google.com/presentation/d/1b_W1kbDZu-cMUC6ZDLqhuG17Zhep3hMxRE7rCtPCxQI/edit'}],
   result:'일반 전투와 인벤토리, 구역 이동, 보스전이 플레이 영상에 담겨 있다. 발표는 9월 29일에 마쳤다.',
   result_note:'플레이 영상 원본: Project (1).mp4 · 로컬 보관. 영상은 YouTube 일부 공개로 연결했습니다. 발표 자료는 팀이 함께 준비한 자료입니다.',
   work:[
-    {topic:'적 AI',title:'순찰에서 추적, 공격으로 넘어가기',text:'Behavior Tree와 Blackboard로 적의 행동을 나눴다. 플레이어를 놓치면 마지막으로 알고 있던 위치 주변을 최대 세 번 수색하고, 찾지 못하면 순찰로 돌아가도록 했다.',ids:['20260907-priest','20260908-priest','20260909-priest','20260925-priest-ai']},
+    {topic:'적 AI',title:'순찰에서 추적, 공격으로 넘어가기',text:'Behavior Tree와 Blackboard로 적의 행동을 나눴다. 플레이어를 놓치면 마지막 위치 주변을 최대 세 번 수색한 뒤 순찰로 돌아가도록 설계했다. 12월 4일 감지 직후 이탈 테스트에서는 20회 중 16회에서 다음 순찰 지점 선택을 관측했다. 수색 횟수 감소는 0회여서 중간 수색 단계는 확인되지 않았다.',ids:['20260907-priest','20260908-priest','20260909-priest','20260925-priest-ai']},
     {topic:'전투와 판정',title:'공격 모션은 나오는데 피해가 들어가지 않았다',text:'손에 붙인 Sphere로 시작해 Box로 바꾸고, Overlap에서 플레이어를 저장하는 방식도 시도했다. 프레임이 낮아지면 판정이 빠지는 문제가 있었다.',note:'발표 자료 12–15쪽에는 ApplyAttack Notify 시점에 공격 범위를 직접 검사하는 방식으로 해결한 내용을 담았다. 당시 수정하면서 적어 둔 내용이라, 마지막 범위 설정은 이 메모에 없다. 팀 저장소 최종 dev 브랜치에는 9월 23일에 바꾼 방식, 루트 Box의 Overlap으로 플레이어를 저장하고 Notify에서 ApplyDamage를 호출하는 코드가 남아 있다.',
       figures:[
         {src:'assets/images/priest-melee-10fps.png',alt:'10 FPS에서 몬스터가 팔을 휘두르기 전과 후의 손 위치',caption:'손의 충돌체가 두 프레임 사이에 대상을 지나쳐 판정이 누락됐다. 팀 발표 PDF 14쪽.'},
         {src:'assets/images/priest-melee-notify.png',alt:'몬스터 전방의 공격 판정 범위를 표시한 에디터 화면',caption:'ApplyAttack Notify가 발생하면 몬스터 앞의 범위 안에 플레이어가 있는지 검사했다. 팀 발표 PDF 15쪽.'}
-      ],details:[{text:'충돌 Box 높이를 조정했을 때 판정이 더 안정적으로 들어오는 현상을 확인했다. 최종 코드에서 범위 검사 방식과 어떻게 결합되었는지는 추가 검증이 필요하다.'}],ids:['20260910-priest','20260921-priest']},
+      ],details:[{text:'Box 높이를 조정했을 때 판정이 더 안정적으로 들어오는 것을 관찰했다. 12월 4일 적 전방 95 cm, 고정 30 Hz 조건에서 손 Sphere는 Notify 50회 중 24회, 루트 Box는 50회 모두 피해가 적용됐다. 적의 AI 이동은 끈 상태였다.'}],ids:['20260910-priest','20260921-priest']},
     {topic:'무기 파츠와 UI',title:'파츠 데이터를 무기 능력치와 화면에 연결하기',text:'스테이지 클리어 보상으로 받은 파츠를 다음 스테이지 시작 전 UI에서 장착해 무기 능력치를 바꾸도록 했다. 파츠는 슬롯별로 장착·교체할 수 있다. DataTable과 GameInstance에서 파츠 정보를 다뤘고, UI 담당 팀원과 화면에 필요한 값과 연결할 부분을 맞췄다.',note:'PartSubsystem으로 옮기는 과정도 적어 뒀다. 팀 저장소 커밋 기준으로 9월 22일에 UPartSubsystem으로 옮겼고, 최종 dev 브랜치에도 이 구조가 남아 있다.',ids:['20260917-priest','20260921-priest']},
     {topic:'전투와 판정',title:'숨기려던 Mesh와 실제 보이는 Mesh가 달랐다',text:'GetMesh()로 숨기려던 컴포넌트와 BP의 Real Mesh가 달랐다. OnDeath()를 통해 BP에서 실제 Mesh를 숨기도록 바꿨다. Particle을 바로 제거하면 효과가 끊겨서 정리 시점도 따로 다뤘다.',note:'당시 수정하면서 적어 둔 내용이라, 마지막 코드와는 조금 다를 수 있다. 정확한 작업일과 마지막 Particle 설정은 기록에 없다.',ids:['20260914-priest','20260915-priest']}
   ],
@@ -40,7 +40,7 @@ window.TIL_PROJECTS.push(...[
     gameplay: '좁아지는 링에서 상대를 밀어내고 마지막까지 살아남는 멀티플레이 액션 게임입니다.',
     cover: {src: 'assets/images/dont-drop-demo.webp', alt: '짙은 남색과 청록색 배경에 노란 Don’t Drop 로고가 놓인 타이틀 화면'},
     media: {label: 'Don’t Drop 팀 시연 영상', url: 'https://www.youtube.com/watch?v=Z17FAkNCGB4'},
-    links: [{label: '팀 프로젝트 저장소', url: 'https://github.com/NBcampUnrealTrack/10th-Team2-CH4-Project'}],
+    links: [{label: '팀 프로젝트 저장소', url: 'https://github.com/NBcampUnrealTrack/10th-Team2-CH4-Project'},{label: '방어구 무게에 따른 이동 계산 코드', url: 'https://github.com/NBcampUnrealTrack/10th-Team2-CH4-Project/blob/0a34fcafc489f5a5d15aceee710ba990c4198c65/Source/DontDrop/Character/DontDropCharacter.cpp#L379'}],
     record_project: 'Don’t Drop',
     roles: [
       '캐릭터의 이동·점프 설정을 DataTable에서 읽고 방어구 무게가 바뀔 때 이동 속도를 갱신했다.',
@@ -52,11 +52,14 @@ window.TIL_PROJECTS.push(...[
         topic: '이동과 입력',
         title: '출발 속도와 키를 누르는 동안의 가속을 분리했다',
         text: '출발 속도만 높였더니 캐릭터가 대시하듯 튀어나갔다가 급하게 느려졌다. 입력을 처음 받았을 때의 속도와 키를 누르고 있는 동안 커지는 이동 세기를 나눠 조절했다. 방어구 무게가 바뀌면 이동 설정도 다시 적용하도록 연결했다.',
-        figures: [{src:'assets/images/dont-drop-movement.webp', still:'assets/images/dont-drop-movement-preview.webp', alt:'발판을 따라 이동하는 캐릭터의 시연. 원본 크기로 열기', caption:'발판 위 캐릭터 이동'}],
+        figures: [
+          {src:'assets/images/dont-drop-movement.webp', still:'assets/images/dont-drop-movement-preview.webp', alt:'발판을 따라 이동하는 캐릭터의 시연. 원본 크기로 열기', caption:'발판 위 캐릭터 이동'},
+          {src:'assets/images/dont-drop-armor-speed.png', alt:'갑옷 없음·가벼움·무거움의 최고 속도는 각각 900·825·675 cm/s이고, 3초에 키를 놓으면 무거운 갑옷이 가장 늦게 멈춘다.', caption:'12월 4일 단일 월드 측정. 갑옷 무게별 5회 평균이며 세로축은 이동 속도, 가로축은 입력 시작 후 경과 시간이다.'}
+        ],
         details: [
           {title: '문제', text: '출발 속도를 높였더니 처음 빠르게 움직인 뒤 급격히 느려져 대시처럼 보였다. 테이블에 있는 값이 실제 이동 컴포넌트에 적용되지 않는 구간도 확인했다.'},
           {title: '조정 방법', text: 'StartMoving은 지상에서 거의 멈춘 상태일 때만 입력 방향으로 출발 속도를 적용한다. 방향을 정규화하고 현재 최대 보행 속도를 넘지 않게 제한했다. 입력 유지 시간으로 계산한 Alpha를 제한한 뒤 Alpha × Alpha를 입력 세기에 곱하도록 연결했다. 출발 속도, 가속 시간, 최소 Alpha는 설정값에서 읽고 방어구 상태가 바뀌면 이동 속도를 다시 계산하도록 했다.'},
-          {title: '확인된 결과', text: '11월 6일 직접 테스트에서 출발 속도만 높이면 대시처럼 움직였다가 급하게 느려졌다. 이를 바탕으로 출발 속도와 입력 세기를 별도로 조절하는 작업을 진행했다. 기존 발판 위 이동 시연 자료가 남아 있으나 최종 가속 수치나 해당 문제의 완전한 해결 여부까지 입증하지는 않는다.'}
+          {title: '무게가 바꾼 구간', text: '최종 코드로 3초간 전방 입력을 넣었다가 놓았다. 무거운 갑옷은 맨몸보다 최고 속도가 25% 낮고 정지까지 약 2.9배 걸렸다. 각 조건의 최고 속도 90%에 도달하는 시간은 1.70~1.80초로 비슷했다. 무게 차이는 출발보다 최고 속도와 제동에서 더 분명했다.'}
         ],
         ids: ['20261106-dont-drop', '20261109-dont-drop']
       },
@@ -69,7 +72,7 @@ window.TIL_PROJECTS.push(...[
       {
         topic: '애니메이션',
         title: '일반 공격 중에도 걷도록 상체와 하체 포즈를 나눴다',
-        text: '이동 중에 일반 공격을 하면 다리까지 공격 포즈를 따라가서 발이 멈춰 보였다. AI에 블렌딩 수정을 요청하고, spine_01을 기준으로 상체에는 공격 포즈가, 하체에는 이동 포즈가 들어가는 구성을 살펴봤다.',
+        text: '이동 중에 일반 공격을 하면 다리까지 공격 포즈를 따라가서 발이 멈춰 보였다. AI에 보정을 요청했고, 직접 Layered Blend per Bone의 좌우 다리 본을 기준으로 나눠 보기도 했다. 원하는 동작이 나오지 않아 허리(spine_01)를 기준으로 상체 공격과 하체 이동을 나눴다.',
         details: [{text: 'ToyHammer 회전 공격은 일반 공격과 달리 전신 회전이 필요하다. 블렌딩 구성은 수정했지만 이동·공격 동시 실행과 전신 회전이 자연스러운지는 PIE에서 더 확인해야 한다.'}],
         ids: ['20261119-dont-drop', '20261120-dont-drop']
       },

@@ -4,10 +4,10 @@ C++과 Unreal Engine으로 게임플레이 기능을 만들고 있습니다. 팀
 
 ## 대표 작업
 
-| 프로젝트 | 내 담당 | 살펴볼 내용 |
+| 프로젝트 | 내 담당 | 확인한 결과 |
 | --- | --- | --- |
-| Don’t Drop · 5인 팀 · 발표 완료 | 캐릭터 이동 · 입력 | 이동 데이터 적용, 무게 연동, 외형 흔들림 수정 |
-| Project Priest · 4인 팀 | 적 AI · 무기 파츠 | 행동 전환, 공격 판정 조사, 파츠와 UI 연결 |
+| Don’t Drop · 5인 팀 | 캐릭터 이동 · 입력 | 3초 이동 후 정지까지 갑옷 없음 0.25초, 무거운 갑옷 0.73초 (단일 월드, 조건당 5회) |
+| Project Priest · 4인 팀 | 적 AI · 무기 파츠 | 고정 30 Hz에서 공격 Notify당 피해 적용이 손 Sphere 24/50회, 루트 Box 50/50회 (적 전방 95 cm) |
 | 제13 던전 | 상점 · 아이템 · Logger | 구매·판매, 책임 분리, 데이터 집계 |
 | ChatX · 개인 실습 | 숫자 야구 · 채팅 | 서버 규칙, RPC와 플레이어 상태 복제 |
 
@@ -15,7 +15,7 @@ C++과 Unreal Engine으로 게임플레이 기능을 만들고 있습니다. 팀
 
 **기간** 2026.10.29–11.23 · 발표 완료 · **기술** Unreal Engine 5.6 / C++ / Blueprint
 
-이동·점프 설정을 DataTable에서 읽어 CharacterMovementComponent에 적용했습니다. 방어구 무게가 바뀌면 이동 속도를 다시 계산하도록 연결하고, 공격·가드 입력을 팀원의 전투 컴포넌트로 전달했습니다. 목표는 갑옷이 무거울수록 더 밀리고 둔하게, 가벼울수록 가볍게 움직이는 느낌이었습니다. 이동 수치는 밸런스 조정 중에 계속 바뀔 값이라 테이블로 뺐고, 무게는 매 Tick 확인하지 않고 상태 변경 이벤트로 받았습니다.
+**담당과 설계** 팀원의 전투 컴포넌트가 가드 상태를, 방어구 컴포넌트가 무게를 관리했습니다. 저는 캐릭터 쪽 이동 계산을 맡았습니다. 가드를 풀 때 기본 속도를 복원하면 방어구의 감속 효과까지 사라집니다. 그래서 상태 변경 알림을 받으면 현재 무게로 최고 속도를 구하고 가드 배율을 적용하도록 했습니다. 밸런스를 조정할 때 코드를 고칠 필요가 없도록 기본 이동값과 무게 계수는 DataTable로 분리했습니다. [방어구 상태 복제](https://github.com/NBcampUnrealTrack/10th-Team2-CH4-Project/blob/0a34fcafc489f5a5d15aceee710ba990c4198c65/Source/DontDrop/Combat/ArmorComponent.cpp#L281) · [캐릭터 이동 계산](https://github.com/NBcampUnrealTrack/10th-Team2-CH4-Project/blob/0a34fcafc489f5a5d15aceee710ba990c4198c65/Source/DontDrop/Character/DontDropCharacter.cpp#L379)
 
 출발 속도만 높이면 처음에 빠르게 움직이다 급격히 느려지는 문제가 있었습니다. 시작 순간의 속도와 입력을 유지하는 동안의 이동 세기를 구분하며 조정했습니다.
 
@@ -41,7 +41,9 @@ Behavior Tree와 Blackboard로 순찰·감지·추적·공격을 연결했습니
 
 **측정** 2026.12.04에 바꾸기 전과 후의 코드에 같은 자동화 테스트를 넣어 다시 비교했습니다. 플레이어를 적 앞 95 cm에 세우고 고정 120·60·30·15 Hz에서 공격 Notify를 조건마다 약 50회 발생시켰습니다. 손 Sphere 방식은 피해가 48~76%만 들어갔고, 루트 Box 방식은 네 조건 모두 50회 중 50회 들어갔습니다. 공격 중에 범위로 걸어 들어오는 조건(60 Hz)에서는 Sphere가 46회 중 30회(65%), Box가 40회 중 40회였습니다.
 
-**덧붙임** 팀장이 작성한 발표 자료에는 Notify 시점에 범위를 직접 검사하는 방식이 정리되어 있지만, 최종 코드는 Overlap으로 저장한 대상에 피해를 주는 방식입니다. 당시에는 바꾼 뒤에도 Begin Overlap에서 비슷한 누락이 보였는데, 위 측정 조건에서는 Box 쪽 누락이 나오지 않았습니다. 측정은 그래픽 없이 시간을 고정해 진행하는 자동화 월드에서 적의 AI 이동을 끄고 했으므로, 실제 플레이의 적중률과는 다를 수 있습니다. Sphere 쪽 로그에는 기존 데이터 테이블 오류가 남아 있었고, 이 오류가 결과에 준 영향은 확인하지 못했습니다. 대상을 놓친 뒤 순찰로 돌아가는지도 감지 직후 이탈시키는 조건으로 20회 시험했습니다. 16회는 순찰 지점을 다시 골랐지만 수색 횟수 감소는 한 번도 관측되지 않아, 마지막 위치 주변 수색 단계는 아직 확인 중입니다. 영상은 팀 전체 결과물이며, 제 담당은 적 AI와 무기 파츠입니다.
+**측정 범위** 고정 시뮬레이션 시간으로 그래픽과 적 AI 이동을 끈 자동화 월드의 결과입니다. 실제 플레이에서는 변경 후에도 Begin Overlap 누락을 관찰했습니다. 이전 Sphere 버전에는 데이터 테이블 오류도 남아 있어 판정 방식만의 효과로 단정하기 어렵습니다. 팀 발표 자료는 중간 방식까지 설명하며 최종 구현에서는 루트 Box로 대상을 기억합니다. [최종 피해 처리](https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project/blob/2f2007e220d566062dbc21e603525809fa27b267/Source/ProjectPriest/Private/MeleeEnemyCharacter.cpp#L81) · [파츠 저장 구조](https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project/blob/2f2007e220d566062dbc21e603525809fa27b267/Source/ProjectPriest/Public/Attachment/PartSubsystem.h#L37)
+
+**AI 행동 검증** 감지 직후 플레이어를 이탈시킨 20회 중 16회에서 다음 순찰 지점 선택을 관측했습니다. 수색 횟수가 줄어든 사례는 0회였습니다. 이 결과로는 마지막 위치를 세 번 수색한 뒤 복귀하는 전체 경로를 확인할 수 없습니다.
 
 [프로젝트 상세와 측정 결과](../index.html#project=priest) · [플레이 영상](https://youtu.be/K-JEzHUtySc) · [팀 저장소](https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project) · [팀 발표 자료](https://docs.google.com/presentation/d/1b_W1kbDZu-cMUC6ZDLqhuG17Zhep3hMxRE7rCtPCxQI/edit)
 
