@@ -1,0 +1,45 @@
+/* 알고리즘 목록과 풀이 본문. */
+@layer base{
+.algorithm-review{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}
+.algorithm-review button{padding:9px 14px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.algorithm-review button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.algorithm-review .caption{margin:0 0 0 5px}
+@media(max-width:600px){
+ .algorithm-review .caption{flex-basis:100%;margin:2px 0}
+}
+.algorithm-tag-popover{width:460px;max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain}
+.algorithm-tag-group{margin:0;padding:10px 0;border:0;border-top:1px solid var(--line)}
+.algorithm-tag-group h3,.filter-option .algorithm-tag-group>summary{font-size:14px;font-weight:650;margin:0 0 7px;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink)}
+.filter-option .algorithm-tag-group>summary{margin:0;min-height:30px;display:flex;align-items:center;gap:8px}
+.filter-option .algorithm-tag-group>summary span{font-size:12px;color:var(--muted);font-weight:400}
+.filter-option .algorithm-tag-group[open]>summary{margin-bottom:7px}
+.algorithm-tag-group .tag-options{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;overflow:visible;font-size:14px;gap:3px 12px}
+.algorithm-tag-group .tag-options label{min-height:32px;line-height:1.45;overflow-wrap:anywhere}
+.algorithm-tag-group .tag-options input{flex-shrink:0}
+.algorithm-tag-group[hidden],.algorithm-tag-group label[hidden]{display:none}
+@media(max-width:600px){
+ .algorithm-tag-popover{max-height:65vh;padding:14px}
+ .algorithm-tag-group .tag-options{grid-template-columns:1fr}
+ .algorithm-tag-group .tag-options label{min-height:40px}
+}
+#algorithmPage .algorithm-code code{font-family:Consolas,"Cascadia Mono",monospace;font-size:15px;line-height:1.7;background:transparent;padding:0;color:inherit}
+.algorithm-code .cpp-keyword{color:#7041a0}
+.algorithm-code .cpp-string{color:#9b411b}
+.algorithm-code .cpp-number{color:#125c9b}
+.algorithm-code .cpp-comment{color:var(--pf-dim);font-style:italic}
+@media(max-width:600px){
+ #algorithmPage .algorithm-code code{font-size:14px}
+}
+}
+@layer theme{
+/* C++ submission text stays intact; only the algorithm code presentation changes. */
+#algorithmPage .algorithm-code{background:#f3f5f8;color:var(--pf-ink);border:1px solid var(--line);border-radius:8px;padding:18px;overflow:auto;white-space:pre;overflow-wrap:normal;tab-size:4}
+@media(max-width:600px){
+ #algorithmPage .algorithm-code{padding:14px}
+}
+@media screen{
+ #algorithmPage .algorithm-review button{background:var(--pf-paper);border-color:var(--pf-line);color:var(--pf-ink);border-radius:3px;min-height:40px}
+ #algorithmPage .algorithm-review button[aria-pressed=true]{background:var(--pf-accent);color:var(--pf-back);border-color:var(--pf-accent)}
+ #algorithmPage .algorithm-code{background:var(--pf-back);color:var(--pf-ink);border-radius:3px;border-color:var(--pf-line)}
+}
+}

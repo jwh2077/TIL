@@ -15,17 +15,16 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 
 const records=window.TIL_INDEX?.records||[];
-const materials=window.TIL_LIBRARY_INDEX||[];
-const algorithms=window.TIL_ALGORITHMS||[];
+// The library and algorithm indexes load on demand (assets/loader.js), so read them when a list is drawn.
 const route=(kind,id)=>'#'+kind+'='+encodeURIComponent(id);
 const projectFor=item=>current.find(p=>p.title===item.projectName);
 const featured=projects.find(p=>projectFor(p)?.featured)||projects[0];
 const dateSort=(a,b)=>b.date.localeCompare(a.date);
 const dated=items=>items.filter(x=>x.date).slice().sort(dateSort);
 const recent=dated(records).slice(0,3);
-const problems=dated(algorithms).slice(0,2);
-const references=['stl-foundation','unreal-multiplayer-basics','cpp-smart-pointers']
-  .map(id=>materials.find(m=>m.id===id&&m.publication==='reference')).filter(Boolean);
+const problems=()=>dated(window.TIL_ALGORITHMS||[]).slice(0,2);
+const references=()=>['stl-foundation','unreal-multiplayer-basics','cpp-smart-pointers']
+  .map(id=>(window.TIL_LIBRARY_INDEX||[]).find(m=>m.id===id&&m.publication==='reference')).filter(Boolean);
 const link=(url,label,cls='')=>'<a'+(cls?' class="'+cls+'"':'')+' href="'+url+'">'+esc(label)+'</a>';
 const photo=(asset)=>{if(!asset?.src)return '';const img='<img src="'+esc(asset.src)+'" alt="'+esc(asset.alt||'프로젝트 화면')+'" loading="lazy">';return asset.still?'<picture><source media="(prefers-reduced-motion: reduce)" srcset="'+esc(asset.still)+'">'+img+'</picture>':img;};
 const section=(id,title,all,rows)=>'<section class="pf-index-section" aria-labelledby="pf-'+id+'"><div class="pf-index-heading"><h2 id="pf-'+id+'">'+title+'</h2>'+link(all,'전체 보기 →','pf-index-all')+'</div>'+rows+'</section>';
@@ -38,8 +37,8 @@ const projectRow=item=>{
 };
 const projectList=()=>section('projects','팀 프로젝트','#projects','<ul class="pf-index-projects">'+projects.map(projectRow).join('')+'</ul>');
 const recordList=()=>section('recent','최근 학습 기록','#list','<ul class="pf-index-entries">'+recent.map((r,i)=>'<li><a href="'+route('record',r.id)+'"><time datetime="'+esc(r.date)+'">'+esc(r.date_label||r.date)+'</time><strong>'+esc(r.title)+'</strong>'+(i===0&&r.summary?'<span>'+esc(r.summary)+'</span>':'')+'</a></li>').join('')+'</ul>');
-const libraryList=()=>section('library','자료실','#library','<ul class="pf-index-simple">'+references.map(r=>'<li>'+link(route('material',r.id),r.title)+'</li>').join('')+'</ul>');
-const algorithmList=()=>section('algorithms','알고리즘','#algorithms','<ul class="pf-index-simple">'+problems.map(r=>'<li><a href="'+route('algorithm',r.id)+'"><strong>'+esc(r.title)+'</strong><small>'+esc(r.date)+' · '+esc(r.status)+'</small></a></li>').join('')+'</ul>');
+const libraryList=()=>section('library','자료실','#library','<ul class="pf-index-simple">'+references().map(r=>'<li>'+link(route('material',r.id),r.title)+'</li>').join('')+'</ul>');
+const algorithmList=()=>section('algorithms','알고리즘','#algorithms','<ul class="pf-index-simple">'+problems().map(r=>'<li><a href="'+route('algorithm',r.id)+'"><strong>'+esc(r.title)+'</strong><small>'+esc(r.date)+' · '+esc(r.status)+'</small></a></li>').join('')+'</ul>');
 const docList=()=>section('documents','문서','#documents','<ul class="pf-index-simple">'+(window.TIL_CAREER?.primaryDocuments()||[]).slice(0,3).map(d=>'<li>'+link(route('career',d.id),d.title)+'</li>').join('')+'</ul>');
 const contact='jwh2077@gmail.com';
 // The intro reuses the first paragraph of the career documents instead of new copy.

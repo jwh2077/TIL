@@ -1,3 +1,5 @@
+/* Component defaults: see the layer order in site.css. */
+@layer base{
 .learning-demo-picture svg {display:block;width:100%;max-height:210px}
 .learning-demo-picture svg line {stroke:var(--muted);stroke-width:2}
 .learning-demo-picture svg circle {fill:var(--paper,#fff);stroke:var(--line);stroke-width:2}
@@ -30,3 +32,4 @@
 .learning-demo-board-row .learning-demo-row-label {width:32px;margin:0}
 .learning-demo-board-row .learning-demo-values {display:grid;grid-template-columns:repeat(4,34px);gap:3px}
 .learning-demo-board-row .learning-demo-value {text-align:center;padding:5px}
+}

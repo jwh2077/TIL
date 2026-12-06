@@ -15,11 +15,6 @@
   const fields = r => r.topics || [r.topic];
   const classification = r => fields(r).map(id=>topics[id]||id).join(' · ');
   const pending=new Map(); let token = 0, requestedSection = null;
-  $('aside .brand').insertAdjacentHTML('afterend', `<div class="side-title">보기 방식</div><div id="archiveModes" class="project-list"><a class="project" href="#list">날짜별 기록</a><a class="project" href="#library">정리 자료</a></div>`);
-  $('main').insertAdjacentHTML('beforeend', '<div id="libraryPage" hidden></div>');
-  const style = document.createElement('style');
-  style.textContent = '#archiveModes a {display:block;text-decoration:none} #archiveModes a[aria-current="page"] {background:var(--soft);color:var(--blue);font-weight:800} #libraryPage {max-width:920px} .library-search {width:min(100%,480px);padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;margin:20px 0 5px} .library-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:15px;margin-top:22px} .library-grid .record {margin:0} .library-grid .record:before {display:none} .material-section {margin-top:30px;scroll-margin-top:24px} .material-section h2 {font-size:1.3rem} .material-section h3 {font-size:1rem} .material-section pre {overflow:auto;padding:16px;background:#edf2f8;border-radius:8px;white-space:pre;font-family:Consolas,monospace;font-size:.87rem} .material-section code {font-family:Consolas,monospace;background:#edf2f8} .material-section table {display:block;overflow:auto;max-width:100%;border-collapse:collapse;font-size:.88rem} .material-section td,.material-section th {border:1px solid var(--line);padding:8px 10px;text-align:left} .material-section blockquote {border-left:3px solid var(--blue);padding:10px 16px;margin:16px 0;background:var(--soft)} .library-notice {color:var(--muted);font-size:.86rem} .material-links {display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}';
-  document.head.append(style);
   function active() { return location.hash === '#library' || location.hash.startsWith('#material='); }
   const searchText = window.TIL_FILTERS?.searchText ?? (value => String(value).trim().toLocaleLowerCase());
   const queryTerms = query => searchText(query).split(/\s+/).filter(Boolean);
@@ -79,6 +74,16 @@
     }));
     return pending.get(file);
   }
+  // The interactive demos are only used inside library notes, so the home page does not wait for them.
+  const demoScripts=["assets/learning-demo-data.js","assets/learning-demos.js","assets/vector-demo.js","assets/binary-demo.js"];
+  let demos;
+  function loadDemos() {
+    const one=src=>new Promise(resolve=>{const s=document.createElement("script");s.src=src;s.onload=resolve;s.onerror=()=>{s.remove();resolve();};document.head.append(s);});
+    // A failed demo must not keep the note itself from opening.
+    // The demos only read each other when a note mounts them, so they can load in parallel.
+    demos??=Promise.all(demoScripts.map(one));
+    return demos;
+  }
   function referenceGroups(r) {
     const internal=[], external=[], seen=new Set();
     const refs=window.TIL_LINKS.references(r);
@@ -108,7 +113,7 @@
     if(!meta) {location.hash='library';return;}
     $('#libraryPage').innerHTML='<p>정리 자료를 여는 중…</p>';
     try {
-      const r=(await load(meta.file)).find(r=>r.id===id);if(stamp!==token||!active())return;if(!r)throw new Error('자료를 찾을 수 없습니다.');
+      const r=(await Promise.all([load(meta.file),loadDemos()]))[0].find(r=>r.id===id);if(stamp!==token||!active())return;if(!r)throw new Error('자료를 찾을 수 없습니다.');
       $('#libraryPage').innerHTML=`<button type="button" class="related-button" data-library-back>← 자료 목록으로</button><header><div class="record-meta">${esc(classification(r))}</div><h1 id="materialTitle" style="font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.3">${esc(r.title)}</h1><p class="intro">${esc(r.summary)}</p></header>${r.sections.map((s,i)=>`<section id="material-section-${i}" class="material-section"><h2>${esc(s.title)}</h2>${s.html||''}${s.text?`<p style="white-space:pre-line">${esc(s.text)}</p>`:''}${s.code?`<pre><code>${esc(s.code)}</code></pre>`:''}${s.items?`<ul>${s.items.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:''}</section>`).join('')}${referenceGroups(r)}<section class="related"><h3>관련 학습 기록</h3><div class="related-list">${(r.related_ids||[]).map(id=>window.TIL_INDEX.records.find(x=>x.id===id)).filter(Boolean).slice(0,6).map(x=>`<a class="related-button" href="#record=${encodeURIComponent(x.id)}">${esc(x.title)}</a>`).join('')}</div></section>`;
       const vectorIndex=r.id==='stl-foundation'?r.sections.findIndex(s=>s.title.startsWith('vector —')):-1;
       window.TIL_VECTOR_DEMO?.mount(vectorIndex>=0?document.getElementById('material-section-'+vectorIndex):null);
@@ -124,10 +129,8 @@
     }
   }
   function route() {
-    const library=active(), algorithms=location.hash==='#algorithms'||location.hash.startsWith('#algorithm=');$('#libraryPage').hidden=!library;
-    for(const selector of ['#tabs','#projects','#activities']) {$(selector).hidden=library||algorithms;$(selector).previousElementSibling.hidden=library||algorithms;}
-    $('#sidebarFilters > summary').textContent = library ? '자료 필터·목차' : algorithms ? '문제 필터·목차' : location.hash.startsWith('#record=') ? '주제·프로젝트 필터·목차' : '주제·프로젝트 필터';
-    for(const a of $('#archiveModes').querySelectorAll('a')) {const selected=library?'#library':algorithms?'#algorithms':'#list';if(a.getAttribute('href')===selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
+    // Sidebar state for this page is kept by assets/shell.js.
+    const library=active();$('#libraryPage').hidden=!library;
     if(!library) {++token;return;}
     $('#listPage').hidden=true;$('#articlePage').hidden=true;$('#subnav').hidden=true;$('#articleNav').hidden=true;
     if(location.hash.startsWith('#material=')) {try {open(decodeURIComponent(location.hash.slice(10)));}catch {location.hash='library';}}

@@ -1,3 +1,5 @@
+/* Component defaults: see the layer order in site.css. */
+@layer base{
 .vector-demo {margin:12px 0 20px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
 .vector-demo-heading {display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
 .vector-demo-heading h2 {margin:0}
@@ -28,3 +30,4 @@
 .vector-demo-cost strong {color:var(--blue)}
 .vector-demo-cost p {margin:4px 0 6px;line-height:1.65}
 .vector-demo-cost small {color:var(--muted);line-height:1.5}
+}

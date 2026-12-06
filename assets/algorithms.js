@@ -6,11 +6,6 @@
   const groups = {array:'배열 · 좌표 변환',tree:'트리 · 경로 탐색',queue:'큐 · 우선순위',string:'문자열 · 빈도',simulation:'상태 · 시뮬레이션',math:'수학 · 완전 탐색',greedy:'가격 · 역방향 탐색',dp:'동적 계획법',bruteforce:'완전 탐색',implementation:'구현'};
   const state = {group:'all', status:'all', reviewOnly:false, query:'',tags:[],from:'',to:'',sort:'desc'};
   const dateLabel = r => r.date ? `풀이 기록: ${r.date}` : '풀이 날짜 미확인';
-  const style = document.createElement('style');
-  style.textContent = '#algorithmCards .record{overflow:hidden;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease} #algorithmCards .record-button{border-radius:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}';
-  document.head.append(style);
-  $('#archiveModes').insertAdjacentHTML('beforeend','<a class="project" href="#algorithms">알고리즘 · 코드카타</a>');
-  $('main').insertAdjacentHTML('beforeend','<div id="algorithmPage" hidden style="max-width:920px"></div>');
   const active = () => location.hash === '#algorithms' || location.hash.startsWith('#algorithm=');
   const link = r => `<a class="source" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">문제 원문 ↗</a>`;
   function results() {
@@ -76,7 +71,6 @@
     const enabled=active();$('#algorithmPage').hidden=!enabled;
     if(!enabled)return;
     for(const selector of ['#listPage','#articlePage','#libraryPage','#subnav','#articleNav'])$(selector).hidden=true;
-    for(const a of $('#archiveModes').querySelectorAll('a')){if(a.getAttribute('href')==='#algorithms')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
     if(location.hash.startsWith('#algorithm=')){try{open(decodeURIComponent(location.hash.slice(11)));}catch{location.hash='algorithms';}}else list();
   }
   $('#algorithmPage').addEventListener('click',e=>{const scope=e.target.closest('[data-review]');if(scope?.dataset.review){state.reviewOnly=scope.dataset.review==='pending';state.status='all';cards();return;}const item=e.target.closest('[data-algorithm]');if(item){const hash='#algorithm='+encodeURIComponent(item.dataset.algorithm);if(location.hash===hash)open(item.dataset.algorithm);else location.hash=hash;}});

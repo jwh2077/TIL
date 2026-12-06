@@ -3,65 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Hide the skeleton until the router has drawn the page for this address and theme. -->
+  <script>document.documentElement.classList.add("site-loading");setTimeout(function(){document.documentElement.classList.remove("site-loading")},4000);</script>
+  <style>.site-loading .layout{visibility:hidden}</style>
   <title>게임 클라이언트 포트폴리오</title>
-  <style>
-    :root { --ink:var(--pf-ink); --muted:var(--pf-dim); --line:var(--pf-line); --paper:var(--pf-back); --card:#fff; --blue:var(--pf-accent); --soft:var(--pf-soft); --shadow:0 12px 28px rgba(25,47,80,.07); }
-    * { box-sizing:border-box; } html { scroll-behavior:smooth; } body { margin:0; background:var(--paper); color:var(--ink); font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif; line-height:1.65; }
-    .layout { display:grid; grid-template-columns:294px minmax(0,1fr); max-width:1480px; min-height:100vh; margin:auto; } aside { position:sticky; top:0; height:100vh; padding:30px 20px; overflow:auto; background:#fff; border-right:1px solid var(--line); }
-    .brand { display:block; color:var(--ink); text-decoration:none; font-size:1.35rem; font-weight:850; letter-spacing:-.04em; } .brand small { display:block; margin-top:3px; color:var(--muted); font-size:.75rem; font-weight:600; letter-spacing:0; }
-    .side-title { margin:32px 8px 9px; color:var(--muted); font-size:.72rem; font-weight:850; letter-spacing:.09em; text-transform:uppercase; } .tab-list,.project-list { display:grid; gap:4px; }
-    .tab,.project { width:100%; padding:10px 11px; border:0; border-radius:9px; background:transparent; color:var(--pf-dim); text-align:left; font:inherit; font-size:.9rem; cursor:pointer; } .tab:hover,.project:hover { background:var(--pf-soft); color:var(--blue); } .tab[aria-selected="true"],.project[aria-pressed="true"] { background:var(--soft); color:var(--pf-accent); font-weight:800; } .tab-count { float:right; color:var(--pf-dim); font-size:.78rem; font-weight:700; }
-    main { min-width:0; padding:52px clamp(22px,5vw,78px) 80px; } header { max-width:920px; padding:15px 0 35px; } .eyebrow { color:var(--blue); font-size:.82rem; font-weight:850; letter-spacing:.07em; text-transform:uppercase; } h1 { margin:7px 0 9px; font-size:clamp(2.25rem,5vw,4rem); letter-spacing:-.065em; line-height:1.04; } .intro { max-width:720px; margin:0; color:var(--muted); }
-    .stats { display:flex; flex-wrap:wrap; gap:9px; margin-top:21px; } .stat { padding:6px 10px; border:1px solid var(--line); border-radius:7px; background:#fff; color:var(--muted); font-size:.82rem; } .stat strong { color:var(--ink); }
-    .topic-head { max-width:920px; padding:20px 23px; border:1px solid var(--pf-line); border-radius:14px; background:linear-gradient(105deg,var(--pf-soft),#fff); } .topic-head h2 { margin:0; font-size:1.22rem; letter-spacing:-.035em; } .topic-head p { margin:5px 0 0; color:var(--pf-dim); font-size:.93rem; }
-    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:920px; margin-top:28px; padding:12px 0; border-bottom:1px solid var(--line); } .toolbar label,.count { color:var(--muted); font-size:.88rem; } select { margin-left:6px; padding:6px 25px 6px 8px; border:1px solid var(--line); border-radius:7px; background:#fff; font:inherit; font-size:.87rem; }
-    .timeline { position:relative; max-width:920px; margin:25px 0 0; padding-left:27px; } .timeline:before { content:""; position:absolute; top:8px; bottom:8px; left:5px; width:2px; background:var(--pf-line); } .record { position:relative; margin-bottom:16px; border:1px solid var(--line); border-radius:13px; background:var(--card); box-shadow:var(--shadow); transition:border-color .15s,box-shadow .15s; } .record:hover,.record:focus-within { border-color:#9fb0c8; background:var(--pf-back); box-shadow:0 0 0 3px #9fb0c8,var(--shadow); } .record:before { content:""; position:absolute; top:29px; left:-28px; width:10px; height:10px; border:3px solid var(--blue); border-radius:50%; background:var(--paper); }
-    .record-button { display:block; width:100%; height:100%; padding:21px 23px; border:0; border-radius:13px; background:transparent; color:inherit; text-align:left; font:inherit; cursor:pointer; } .record-button:hover,.record-button:focus-visible { outline:0; outline-offset:2px; background:transparent; } .record-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px; color:var(--muted); font-size:.8rem; font-weight:700; } .topic-badge { padding:2px 7px; border-radius:5px; background:var(--soft); color:var(--pf-accent); font-size:.72rem; } h3 { margin:7px 0 6px; font-size:1.18rem; letter-spacing:-.035em; line-height:1.35; } .summary { max-width:760px; margin:0; color:var(--pf-dim); font-size:.92rem; } .more { display:inline-block; margin-top:12px; color:var(--blue); font-size:.84rem; font-weight:850; }.empty { padding:30px; border:1px dashed var(--pf-line); border-radius:11px; color:var(--muted); text-align:center; }
-    dialog { width:min(790px,calc(100% - 28px)); max-height:calc(100vh - 40px); padding:0; border:0; border-radius:16px; color:var(--ink); box-shadow:0 22px 70px rgba(17,32,52,.35); } dialog::backdrop { background:rgba(15,28,45,.58); } .detail-page { padding:31px; } .detail-top { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; } .detail-title { margin:4px 0 0; font-size:1.7rem; } #detailTitle:focus,#materialTitle:focus,#algorithmTitle:focus { outline:none; } .close { flex:0 0 auto; width:36px; height:36px; border:1px solid var(--line); border-radius:50%; background:#fff; color:var(--muted); font-size:1.2rem; cursor:pointer; } .detail-label { margin:9px 0 22px; color:var(--muted); font-size:.86rem; }
-    .core { padding:17px 19px; border-left:4px solid var(--blue); border-radius:0 9px 9px 0; background:var(--pf-soft); } .core h3,.section h3 { margin:0 0 5px; font-size:.92rem; } .core p,.section p { margin:0; color:var(--pf-dim); font-size:.94rem; white-space:pre-line; } .section { margin-top:22px; }.til-gallery { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr)); margin-top:12px; }.til-shot { margin:0; overflow:hidden; border:1px solid var(--line); border-radius:10px; background:var(--pf-back); }.til-shot a { display:block; }.til-shot img { display:block; width:100%; height:auto; max-height:520px; object-fit:contain; background:var(--pf-ink); }.til-shot figcaption { padding:10px 12px; color:var(--pf-dim); font-size:.84rem; line-height:1.5; }.extra { margin-top:25px; border-top:1px solid var(--line); } .extra summary { padding:16px 0; color:var(--pf-dim); font-size:.9rem; font-weight:800; cursor:pointer; }.extra-body { display:grid; gap:16px; padding:0 0 18px; }.extra ul { margin:5px 0 0; padding-left:21px; color:var(--pf-dim); font-size:.92rem; }.source { color:var(--blue); font-size:.88rem; font-weight:800; text-decoration:none; }.source:hover { text-decoration:underline; }
-    .note-body { max-width:760px; margin-top:28px; }.note-body p { margin:0 0 18px; color:var(--pf-ink); font-size:1rem; white-space:pre-line; }.note-sources { display:flex; flex-wrap:wrap; gap:14px; margin-top:26px; padding-top:16px; border-top:1px solid var(--line); }
-    .related { margin-top:28px; padding-top:20px; border-top:1px solid var(--line); }.related h3 { margin:0 0 9px; font-size:.96rem; }.related-list { display:flex; flex-wrap:wrap; gap:7px; }.related-button { padding:6px 9px; border:1px solid var(--pf-line); border-radius:7px; background:#fff; color:var(--pf-accent); font:inherit; font-size:.8rem; cursor:pointer; }.related-button:hover { background:var(--soft); }
-    @media (max-width:850px) { .layout { display:block; } aside { position:static; height:auto; padding:21px; border-right:0; border-bottom:1px solid var(--line); }.tab-list,.project-list { display:flex; flex-wrap:wrap; }.tab,.project { width:auto; padding:7px 9px; font-size:.82rem; }.side-title { margin-top:20px; } main { padding-top:30px; } }
-    @media (max-width:500px) { main { padding:25px 17px 58px; }.timeline { padding-left:20px; }.record:before { left:-21px; }.record-button { padding:18px; }.detail-page { padding:22px; }.toolbar { align-items:flex-start; flex-direction:column; }.detail-title { font-size:1.4rem; } }
-    [hidden] { display:none !important; } #articlePage { max-width:920px; } #articlePage .detail-page { padding:28px 0; } #articlePage .detail-title { font-size:clamp(1.6rem,3vw,2.5rem); } .section,.core,.extra { scroll-margin-top:24px; } #nearby .project { font-size:.8rem; } #nearby [aria-current="page"] { background:var(--soft); color:var(--blue); font-weight:800; }
-  .date-range {max-width:920px;margin:0 0 24px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:#fff}.date-range legend{font-weight:700;font-size:.9rem}.date-range p{margin:0 0 10px;font-size:.8rem;color:var(--muted)}.date-range #dateMessage:empty{display:none}.date-range #dateMessage{margin:12px 0 0}.date-inputs{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.date-inputs label{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}.date-inputs input,.date-inputs select{min-width:0;max-width:100%;margin:0;padding:8px;border:1px solid var(--line);border-radius:7px;font:inherit;color:var(--ink);background:white}.date-inputs>span{align-self:center}.date-inputs select[aria-invalid=true]{border-color:#a93030}.source,.project,.note-body,.material-section{overflow-wrap:anywhere}.article-notice{font-size:.82rem;color:var(--muted);margin:20px 0}.note-body pre{white-space:pre;overflow:auto}@media(max-width:500px){.date-range{padding:14px}.date-inputs{gap:8px}.date-inputs label{flex:1 1 110px}.date-inputs>span{display:none}.date-inputs button{width:100%}}
-#sidebarFilters>summary{display:none} @media(max-width:850px){#sidebarFilters{margin-top:18px}#sidebarFilters>summary{display:list-item;cursor:pointer;font-size:.88rem;color:var(--blue);font-weight:700;padding:8px 0}#sidebarFilters .side-title{margin-top:14px}.tab-count{margin-left:5px}aside{padding:18px 20px}}
-.library-grid .record{display:flex;flex-direction:column}.library-grid .record-button{height:auto;flex:1}.date-inputs input:disabled{background:var(--paper);color:var(--muted)}
-.date-inputs select{min-height:44px;font-size:16px}.date-inputs label{min-width:150px}.date-inputs select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.date-part-group{flex:1 1 280px;min-width:0;font-size:.8rem;color:var(--muted)}.date-parts{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:6px;margin-top:4px}.date-parts select{width:100%;padding:8px 4px}.date-parts select:disabled{background:var(--paper);color:var(--muted)}
-</style>
-  <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/portfolio-studio.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/records.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/projects.css">
+  <link rel="stylesheet" href="assets/css/career.css">
+  <link rel="stylesheet" href="assets/css/library.css">
+  <link rel="stylesheet" href="assets/css/algorithms.css">
   <link rel="stylesheet" href="assets/vector-demo.css">
   <link rel="stylesheet" href="assets/binary-demo.css">
   <link rel="stylesheet" href="assets/learning-demos.css">
 </head>
 <body>
-  <div class="layout">
-    <aside><a class="brand" href="#top">게임 클라이언트 포트폴리오</a><a class="journal-brand" href="#home">TIL <small>C++ / Unreal 학습 기록</small></a><details id="sidebarFilters" open><summary>주제·프로젝트 필터</summary><div class="side-title">학습 주제</div><div id="tabs" class="tab-list" role="tablist" aria-label="학습 주제"></div><div id="subnav" hidden><div class="side-title">세부 분류</div><div id="subtopics" class="project-list"></div></div><div id="articleNav" hidden><div class="side-title">이 글의 목차</div><div id="sections" class="project-list"></div><div class="side-title">같은 분류의 기록</div><div id="nearby" class="project-list"></div></div><div class="side-title">프로젝트로 좁히기</div><div id="projects" class="project-list"></div></details></aside>
-    <main id="top"><div id="listPage"><div hidden aria-hidden="true"><span id="total"></span><span id="topicTotal"></span></div><fieldset class="date-range"><legend>날짜로 찾아보기</legend><p id="dateCoverage" class="library-notice"></p><div class="date-inputs"><div class="date-part-group" role="group" aria-label="시작일"><span>시작일</span><div class="date-parts"><select id="dateFromYear" aria-label="시작 연도" aria-describedby="dateMessage"></select><select id="dateFromMonth" aria-label="시작 월" aria-describedby="dateMessage"></select><select id="dateFrom" aria-label="시작 일" aria-describedby="dateMessage"></select></div></div><span aria-hidden="true">~</span><div class="date-part-group" role="group" aria-label="종료일"><span>종료일</span><div class="date-parts"><select id="dateToYear" aria-label="종료 연도" aria-describedby="dateMessage"></select><select id="dateToMonth" aria-label="종료 월" aria-describedby="dateMessage"></select><select id="dateTo" aria-label="종료 일" aria-describedby="dateMessage"></select></div></div><label for="dateKind">날짜 구분<select id="dateKind" aria-label="날짜 구분"><option value="all">전체 기록</option><option value="project-period">기간으로 묶은 기록</option></select></label><button id="resetDates" type="button" class="related-button">날짜 초기화</button></div><p id="dateMessage" role="status"></p></fieldset><section class="topic-head" hidden><h2 id="topicTitle">전체 기록</h2><p id="topicDescription"></p></section><section><div class="toolbar"><label>정렬 <select id="sort"><option value="desc">최신순</option><option value="asc">과거순</option></select></label><span id="count" class="count"></span></div><div id="records" class="timeline"></div></section></div><article id="articlePage" hidden aria-labelledby="detailTitle"><button id="backToList" class="related-button" type="button">← 목록으로</button><div id="detailContent" class="detail-page"></div></article></main>
-  </div>
+  <div class="layout"></div>
   <script src="data/manifest.js"></script>
-  <script src="data/library-index.js"></script>
-  <script src="data/library-navigation.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="data/career-docs.js"></script>
+  <script src="assets/loader.js"></script>
+  <script src="assets/shell.js"></script>
   <script src="assets/filters.js"></script>
   <script src="assets/links.js"></script>
   <script src="assets/app.js"></script>
-  <script src="assets/vector-demo.js"></script>
-  <script src="assets/binary-demo.js"></script>
-  <script src="assets/learning-demo-data.js"></script>
-  <script src="assets/learning-demos.js"></script>
-  <script src="assets/library.js"></script>
-  <script src="data/algorithms.js"></script>
-  <script src="assets/cpp-highlight.js"></script>
-  <script src="assets/algorithms.js"></script>
-  <script src="data/projects.js"></script>
-  <script src="data/career-docs.js"></script>
   <script src="assets/career.js"></script>
   <script src="assets/career-showcase.js"></script>
   <script src="assets/portfolio-theme.js"></script>
   <script src="assets/portfolio-studio.js"></script>
-  <script src="assets/site.js"></script>
-  <script src="assets/activity.js"></script>
+  <script src="assets/site/kit.js"></script>
+  <script src="assets/site/menu.js"></script>
+  <script src="assets/site/projects.js"></script>
+  <script src="assets/site/toc.js"></script>
+  <script src="assets/site/filter-bar.js"></script>
+  <script src="assets/site/search.js"></script>
+  <script src="assets/site/router.js"></script>
+  <script>document.documentElement.classList.remove("site-loading");</script>
 </body>
 </html>

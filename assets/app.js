@@ -24,7 +24,6 @@
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const name = id => topics.find(t => t[0] === id)?.[1] || '기타';
   const page = $('#articlePage');
-  $('#projects').previousElementSibling.insertAdjacentHTML('beforebegin','<div class="side-title">활동 구분</div><div id="activities" class="project-list"></div>');
   const activities={study:'기초 학습',personal:'개인 프로젝트',team:'팀 프로젝트'};
   const projects=[...new Set(records.map(r=>r.project).filter(Boolean))].sort((a,b)=>{
     const start=p=>records.filter(r=>r.project===p&&r.date).map(r=>r.date).sort()[0]||'9999';
@@ -151,7 +150,9 @@
     $('#listPage').hidden = true; page.hidden = false; sidebar(meta);
     
     try {
-      const r = (await load(meta.file)).find(x => x.id === id);
+      // Related library notes come from the library index, which loads on demand (assets/loader.js).
+      const [rows] = await Promise.all([load(meta.file), window.TIL_LOAD?.need(['library']).catch(() => {})]);
+      const r = rows.find(x => x.id === id);
       if (!r) throw new Error('기록을 찾을 수 없습니다.');
       if (token !== request || page.hidden) return;
       let sequence = visible(); if (!sequence.some(x => x.id === id)) sequence = records;
@@ -237,6 +238,7 @@
       try { const id = decodeURIComponent(location.hash.slice(8)); if (records.some(r => r.id === id)) { open(id); return; } } catch {}
       // 없는 글은 주소도 목록으로 맞춰 다른 화면 모듈과 같은 상태를 사용한다.
       history.replaceState(null, '', '#list');
+      window.TIL_SHELL?.sync(); // replaceState fires no hashchange, so refresh the sidebar for the new address.
     }
     ++request; page.hidden = true; $('#listPage').hidden = false; $('#articleNav').hidden = true; render();
   }
