@@ -78,10 +78,10 @@ function portfolioHome(){
     const detail=item.merged?route('project',project.id):route('career',item.id);
     return '<article class="folio-story"><div><p class="folio-context">'+esc(item.title)+' · '+esc(item.period)+' · '+esc(item.engine)+'</p>'+
       '<h3>'+esc(item.homeStory.title)+'</h3><p>'+esc(item.homeStory.text)+'</p><nav aria-label="'+esc(item.title)+' 관련 자료">'+
-      (storyRecord?link(route('record',storyRecord),'가드 이동 작업 기록 →'):link(detail,(item.homeStory.linkLabel||'기술 사례')+' →'))+(project.media?link(project.media.url,'팀 플레이 영상 ↗'):'')+'</nav></div>'+photo(figure)+'</article>';
+      (storyRecord?link(route('record',storyRecord),(item.homeStory.linkLabel||'작업 기록')+' →'):link(detail,(item.homeStory.linkLabel||'기술 사례')+' →'))+(project.media?link(project.media.url,'팀 플레이 영상 ↗'):'')+'</nav></div>'+photo(figure)+'</article>';
   }).join('');
   const practice=cases.find(item=>item.id==='case-chatx');
-  const personal=practice?'<section class="pf-index-section folio-practice" aria-labelledby="pf-practice"><h2 id="pf-practice">개인 실습</h2><article class="folio-story"><div><p class="folio-context">'+esc(practice.title)+' · '+esc(practice.period)+' · '+esc(practice.kind)+'</p><p>숫자 야구의 정답 판정은 서버의 GameMode에 두고, 이름과 시도 횟수는 PlayerState에 저장했습니다. 채팅은 서버가 각 플레이어의 Client RPC를 호출해 전달하도록 코드를 작성했습니다.</p><nav aria-label="'+esc(practice.title)+' 관련 자료">'+link(route('career',practice.id),practice.title+' 기술 사례 →')+'</nav></div></article></section>':'';
+  const personal=practice?'<section class="pf-index-section folio-practice" aria-labelledby="pf-practice"><h2 id="pf-practice">개인 실습</h2><article class="folio-story"><div><p class="folio-context">'+esc(practice.title)+' · '+esc(practice.period)+' · '+esc(practice.kind)+'</p><p>'+esc(practice.practiceText)+'</p><nav aria-label="'+esc(practice.title)+' 관련 자료">'+link(route('career',practice.id),practice.title+' 기술 사례 →')+'</nav></div></article></section>':'';
   const highlights='<section class="pf-index-section" aria-labelledby="pf-stories"><h2 id="pf-stories">구현 사례</h2>'+stories+'</section>';
   return '<div class="pf-site pf-index folio">'+intro()+'<section class="folio-projects" aria-labelledby="pf-projects"><div class="pf-index-heading"><h2 id="pf-projects">프로젝트</h2>'+link('#projects','전체 보기 →','pf-index-all')+'</div>'+cards+'</section>'+highlights+personal+docList()+footer()+'</div>';
 }
