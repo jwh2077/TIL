@@ -17,7 +17,7 @@ window.TIL_FILES["data/2026/09/2026-09-29.js"] = [
       "팀 프로젝트",
       "발표"
     ],
-    "summary": "Project Priest 발표를 마쳤다. 적 AI와 무기 파츠를 맡았던 팀 프로젝트를 마무리했다.",
+    "summary": "적 AI와 근접·원거리 몬스터, 무기 파츠를 맡았던 Project Priest 발표를 마쳤다.",
     "study_content": "Project Priest 발표를 마쳤다. 이번 프로젝트에서는 적 AI와 근접·원거리 몬스터, 무기 파츠 장착과 능력치 적용을 맡았다. 파츠 데이터는 UI 담당 팀원과 연결했다.",
     "repository": "https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project",
     "references": [

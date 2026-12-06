@@ -32,7 +32,7 @@ window.TIL_FILES["data/2026/08/2026-08-03.js"] = [
       "팀 작업 기록"
     ],
     "primary_topic": "project",
-    "summary": "상점과 아이템을 나눠 Item 클래스를 따로 두고 std::unique_ptr<Item>으로 관리했다.",
+    "summary": "Item 클래스를 상점에서 떼어 std::unique_ptr<Item>으로 관리하고, 판매 기능을 이어서 고쳤다.",
     "date_start": "2026-08-03",
     "date_label": "2026-08-03",
     "activity": "team"

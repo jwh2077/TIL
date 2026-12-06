@@ -12,7 +12,7 @@ window.TIL_FILES["data/2026/06/2026-06-12.js"] = [
       "변수",
       "개념정리"
     ],
-    "study_content": "변수는 값을 담는 공간이고 자료형은 어떤 값을 담을지 정한다. Boolean, Integer, Float, Vector를 처음 봤다.",
+    "study_content": "OT를 듣고 Unreal 5.5.4를 설치했다. 변수는 특정 값을 저장하는 것이라고 적고, Boolean(1, 0), Integer(정수), Float(소수점을 포함한 수), Vector(X, Y, Z)를 처음 봤다.",
     "code_reference": null,
     "related_topics": [
       "데이터",
@@ -26,7 +26,7 @@ window.TIL_FILES["data/2026/06/2026-06-12.js"] = [
       "Velog"
     ],
     "primary_topic": "cpp",
-    "summary": "변수는 값을 담는 공간이고 자료형은 어떤 값을 담을지 정한다.",
+    "summary": "OT를 듣고 Unreal 5.5.4를 설치한 뒤 변수와 기본 자료형을 처음 봤다.",
     "date_start": "2026-06-12",
     "date_label": "2026-06-12",
     "activity": "study"

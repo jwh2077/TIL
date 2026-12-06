@@ -5,7 +5,7 @@ window.TIL_FILES["data/2026/08/2026-08-02.js"] = [
     "date": "2026-08-02",
     "date_basis": "Git 커밋 작성일",
     "title": "아이템 판매 기능 추가",
-    "summary": "구매만 있던 상점에 아이템 판매를 추가했다.",
+    "summary": "상점에 판매를 추가하고 구매·판매 화면과 인벤토리 표시를 나눴다. 판매 수정은 다음 날까지 이어졌다.",
     "project": "팀 TextRPG",
     "primary_topic": "project",
     "tags": [

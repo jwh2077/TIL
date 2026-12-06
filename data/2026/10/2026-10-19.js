@@ -18,7 +18,7 @@ window.TIL_FILES["data/2026/10/2026-10-19.js"] = [
       "머티리얼"
     ],
     "summary": "Base·Default와 플랫폼별 설정을 보고, Development·DebugGame·Shipping 및 Editor가 붙는 경우를 나눠 적었다. 머티리얼과 HLSL도 참고로 메모했다.",
-    "study_content": "Config 설정을 봤다. 엔진 폴더에 있는 Base 설정을 바탕으로 프로젝트의 Default 설정을 덮어쓰거나 추가하는 흐름으로 적었다. Android처럼 플랫폼에 따라 설정 파일을 나누는 내용도 함께 봤다.\n\n빌드 구성은 Development, DebugGame, Shipping으로 나눠 적었다. Development는 개발 중 사용하는 구성, DebugGame은 내가 만든 프로젝트 코드를 따라가며 디버깅할 때 쓰는 구성, Shipping은 배포와 최적화에 맞춘 구성으로 구분했다. Development Editor와 DebugGame Editor처럼 Editor가 붙는 경우도 같이 봤다.\n\n머티리얼은 노드로 보이지만 내부 코드로 변환된다는 설명을 들었다. 머티리얼 창에서 볼 수 있는 HLSL과 코드를 넣는 내용도 참고로 적어 뒀다.",
+    "study_content": "Config 설정을 봤다. 엔진 폴더에 있는 Base 설정을 바탕으로 프로젝트의 Default 설정을 덮어쓰거나 추가하는 흐름으로 적었다. Android처럼 플랫폼에 따라 설정 파일을 나누는 내용도 함께 봤다.\n\n빌드 구성은 Development, DebugGame, Shipping으로 나눠 적었다. Development는 C++의 릴리즈 빌드에 가깝고, DebugGame은 내가 만든 프로젝트를 한 줄씩 따라가게 빌드한다. Shipping은 일부 속성을 끄고 모든 최적화가 켜진, 좀 더 릴리즈에 가까운 구성이다. 프로젝트 파일을 설치하기 전에 알아 두면 좋은 팁으로 적었다. Development Editor와 DebugGame Editor처럼 Editor가 붙는 경우도 같이 봤다.\n\n머티리얼은 노드로 보이지만 내부 코드로 변환된다는 설명을 들었다. 머티리얼 창에서 볼 수 있는 HLSL과 코드를 넣는 내용도 적었는데, 그래픽 쪽이 아니면 크게 만질 일은 없어서 참고로만 남겼다. WinMerge도 키워드로 적어 뒀다.",
     "references": [
       {
         "label": "C++·Unreal 빌드 과정과 빌드 구성",

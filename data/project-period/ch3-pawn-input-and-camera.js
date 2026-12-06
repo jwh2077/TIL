@@ -4,7 +4,7 @@ window.TIL_FILES["data/project-period/ch3-pawn-input-and-camera.js"] = [
     "id": "project-ch3-2",
     "project": "챕터 3 개인 프로젝트",
     "title": "CH3_2 · Pawn 입력과 드론·카메라 분리",
-    "summary": "직접 움직이는 Pawn에서 시작해 카메라 Yaw를 기준으로 이동하는 Drone으로 확장했다.",
+    "summary": "Pawn 이동에서 시작해 카메라 Yaw 기준으로 움직이고 FInterpTo로 기울어지는 Drone까지 만들었다.",
     "study_content": "직접 움직이는 Pawn에서 시작해 카메라 Yaw를 기준으로 이동하는 Drone으로 확장했다. 기체의 Pitch·Roll과 카메라 시점을 따로 다루는 구조도 같이 만들었다.",
     "learning_process": "PlayerController에서 InputMappingContext를 등록하고 Pawn에서 Move와 Look을 바인딩했다. Drone은 입력값과 카메라 Yaw로 전방·우측 방향을 구하고 수직 입력을 더했다. Tick에서는 목표 Pitch와 Roll을 계산한 뒤 FInterpTo로 부드럽게 보간했다.",
     "mistakes_or_difficulties": [

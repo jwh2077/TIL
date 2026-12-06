@@ -6,9 +6,9 @@ window.TIL_FILES["data/undated/unreal-build-and-macros.js"] = [
     "project": null,
     "topic": "Unreal·C++ 기초",
     "title": "Unreal 빌드와 매크로 수업 메모",
-    "summary": "Unreal 수업에서 Build.cs, UBT와 UHT, 매크로, 리플렉션, GC를 봤다.",
-    "study_content": "Unreal 수업에서 Build.cs, UBT와 UHT, 매크로, 리플렉션, GC를 봤다.",
-    "learning_process": "매크로와 함수가 언제 처리되는지, UPROPERTY와 GC는 어떻게 연결되는지 헷갈렸다. IsValid로 어디까지 확인할 수 있는지와 스마트 포인터 설명도 아직 정리되지 않았다.",
+    "summary": "Unreal 분반 수업에서 리플렉션, UBT·UHT, GC를 보고 UCLASS·UPROPERTY의 역할을 적었다.",
+    "study_content": "Unreal 분반 수업에서 리플렉션, UBT, UHT, GC, CDO를 봤다. UCLASS()는 클래스를, UPROPERTY()는 멤버 변수를 리플렉션 시스템에 등록한다. UPROPERTY는 GC가 참조를 추적하게 하고, 블루프린트와 디테일 패널에 노출할 때도 필요하다. UHT는 매크로를 분석해 실제 리플렉션 코드를 만든다.",
+    "learning_process": "리플렉션으로 데이터나 함수를 조회·호출할 수 있고, Cast, IsA, GetClass로 실제 타입을 확인한다. 기존 C++은 생성과 삭제를 직접 관리해야 한다. 리플렉션에 등록하지 않은 포인터는 이미 정리된 객체여도 IsValid가 true를 줄 수 있다고 적었다. UBT에 빌드할 툴을 넣을 수 있는지는 물음표로 남겼고, Unreal 스마트 포인터와 IsValid·GC의 관계도 적었지만 설명이 정리되지 않은 상태다.",
     "status": "당시 질문·이해 수준을 보존할 개념 글 후보",
     "source": [
       "CH3 첫 라이브 정리.txt",

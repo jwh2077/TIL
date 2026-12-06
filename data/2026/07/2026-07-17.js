@@ -29,7 +29,7 @@ window.TIL_FILES["data/2026/07/2026-07-17.js"] = [
       "Velog"
     ],
     "primary_topic": "stl",
-    "summary": "vector에 값을 넣고 push_back, pop_back, size, erase를 써봤다.",
+    "summary": "STL 구성과 vector의 추가·삭제·크기 확인을 처음 써보고, 2차원 vector와 map을 이어서 봤다.",
     "date_start": "2026-07-17",
     "date_label": "2026-07-17",
     "activity": "personal"

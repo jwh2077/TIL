@@ -13,7 +13,7 @@ window.TIL_FILES["data/2026/07/2026-07-09.js"] = [
       "개념정리"
     ],
     "study_content": "class 안에 변수와 함수를 묶고 객체를 만들어봤다. public, private, protected로 어디서 접근할 수 있는지 나누고 getter와 setter도 써봤다.",
-    "learning_process": "생성자는 객체를 만들 때 필요한 값을 준비하는 함수로 정리했다. 문법은 따라 썼지만 왜 클래스로 나눠야 하는지는 아직 잘 모르겠었다.",
+    "learning_process": "생성자는 객체를 만들 때 자동으로 호출되는 함수로, 클래스와 같은 이름으로 만들고 멤버 변수를 초기화한다. 접근 지정을 하지 않으면 기본은 private이고, setter와 getter는 private 값을 직접 고치지 못하게 막는 데 썼다. 문법은 따라 썼지만 객체지향이 왜 필요한지는 아직 이해하지 못했다.",
     "code_reference": null,
     "related_topics": [
       "접근 제어자",
@@ -28,7 +28,7 @@ window.TIL_FILES["data/2026/07/2026-07-09.js"] = [
       "Velog"
     ],
     "primary_topic": "oop",
-    "summary": "class 안에 변수와 함수를 묶고 객체를 만들어봤다.",
+    "summary": "class로 데이터와 함수를 묶고 접근 제어, getter·setter, 생성자를 써봤다.",
     "date_start": "2026-07-09",
     "date_label": "2026-07-09",
     "activity": "study"

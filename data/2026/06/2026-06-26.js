@@ -12,8 +12,8 @@ window.TIL_FILES["data/2026/06/2026-06-26.js"] = [
       "개념정리",
       "실습"
     ],
-    "study_content": "C 수업에서는 소스 코드가 컴파일러를 거쳐 실행 파일이 되는 흐름과 char, int를 봤다. 언리얼에서는 새 Level을 만들고 Actor와 Fab Content Pack을 직접 배치해봤다.",
-    "learning_process": "에디터를 켰을 때 열리는 Startup Map과 실제 플레이할 때 쓰는 Game Default Map을 따로 지정했다. 기본 Pawn과 Game Mode도 연결해보고, Level 안에 Actor를 놓으면서 에디터의 기본 구조를 익혔다.",
+    "study_content": "C 수업에서는 컴퓨터가 기계어만 실행할 수 있어서, C·C++·C# 같은 고급 언어로 쓴 소스 코드는 컴파일러를 거쳐 바꿔야 한다는 흐름과 char, int를 봤다. 언리얼에서는 새 Level을 만들고 Actor와 Fab Content Pack을 직접 배치해봤다.",
+    "learning_process": "에디터를 켰을 때 열리는 Editor Startup Map과 게임을 시작할 때 쓰는 Game Default Map을 따로 지정했다. 프로젝트를 만든 뒤 콘텐츠 팩을 받는 방법과 기본으로 조종할 Pawn·Game Mode 연결도 해봤다. Pawn을 지정할 때 파일 탐색 옆 화살표를 누르면 이전에 선택한 파일로 바로 지정된다는 것도 적어 뒀다.",
     "questions": [],
     "mistakes_or_difficulties": [],
     "code_reference": null,
@@ -41,7 +41,7 @@ window.TIL_FILES["data/2026/06/2026-06-26.js"] = [
       "Velog"
     ],
     "primary_topic": "unreal",
-    "summary": "C 수업에서는 소스 코드가 컴파일러를 거쳐 실행 파일이 되는 흐름과 char, int를 봤다.",
+    "summary": "C 컴파일 흐름과 자료형을 보고, 언리얼에서 시작 맵과 기본 Pawn을 지정한 뒤 Fab 에셋을 배치했다.",
     "date_start": "2026-06-26",
     "date_label": "2026-06-26",
     "activity": "personal"

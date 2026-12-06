@@ -13,7 +13,7 @@ window.TIL_FILES["data/2026/06/2026-06-23.js"] = [
       "시행착오"
     ],
     "study_content": "Fab 맵과 조명을 배치하고 E키로 문을 열어보려고 했다.",
-    "learning_process": "전에 만든 플랫폼처럼 문을 없앴다가 다시 나타나게 해봤다. 그런데 캐릭터에서 E키 입력을 어떻게 받아야 할지 몰라 문을 여는 기능은 못 끝냈다.",
+    "learning_process": "전에 만든 플랫폼 스폰 발판을 바꿔서, 문이 사라졌다가 3초 뒤 자동으로 다시 생기게 해봤다. 그런데 캐릭터가 E키 입력을 받는 방법은 아직 알아가는 중이라 문을 여는 기능은 못 끝냈다.",
     "code_reference": null,
     "related_topics": [
       "Input",
@@ -29,7 +29,7 @@ window.TIL_FILES["data/2026/06/2026-06-23.js"] = [
       "Velog"
     ],
     "primary_topic": "unreal",
-    "summary": "Fab 맵과 조명을 배치하고 E키로 문을 열어보려고 했다.",
+    "summary": "발판 스폰을 바꿔 3초 뒤 다시 생기는 문을 만들었다. E키로 문을 여는 기능은 못 끝냈다.",
     "date_start": "2026-06-23",
     "date_label": "2026-06-23",
     "references": [],

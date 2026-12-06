@@ -4,7 +4,7 @@ window.TIL_FILES["data/2026/08/2026-08-18_2026-08-23.js"] = [
     "date": "2026-08-18",
     "date_end": "2026-08-23",
     "title": "CH3 개인 프로젝트 · 입력과 아이템 구조",
-    "summary": "캐릭터 이동과 카메라, 움직이는 Item 액터를 만든 뒤 코인·회복·지뢰 아이템까지 늘렸다.",
+    "summary": "이동·카메라와 코인·회복·지뢰 아이템을 만들고, 공통 부분을 BaseItem과 ItemInterface로 묶었다.",
     "commits": [
       "2d1d7fb",
       "c40977c"

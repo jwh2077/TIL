@@ -18,11 +18,7 @@ window.TIL_FILES["data/2026/10/2026-10-11.js"] = [
       "Possess"
     ],
     "summary": "Pawn에 로그를 남겨 빙의 전후의 역할을 비교했다. 서버의 LocalRole은 그대로이고 RemoteRole이 바뀌었다.",
-    "study_content": "로그를 출력할 Pawn을 만들고 GameMode에서 지정해 봤다. BeginPlay에서는 Authority / SimulatedProxy, PossessedBy에서는 Authority / AutonomousProxy가 찍혔다. 서버의 LocalRole은 계속 Authority였고 RemoteRole만 바뀌었다.\n\nHasAuthority 안에서 GetLocalRole을 Authority와 비교하는 코드도 봤다. 입력과 UI 쪽은 IsLocalController와 IsLocallyControlled를 함께 적어 뒀다.\n\nController에서 Pawn, 무기, 파츠로 소유 관계가 이어지는 것도 다시 봤다. Ownership을 맺는 것과 AutonomousProxy가 되는 것은 같은 개념이 아니라고 적었는데, 소유 관계를 따라 통신하는 부분과 역할을 설명하는 부분은 아직 섞여 있다.",
-    "questions": [
-      "무기와 파츠가 소유 관계에 들어가는 것과 AutonomousProxy 역할은 어떻게 구분할까?",
-      "LocalRole과 RemoteRole만으로 플레이어가 조종하는 Pawn인지 구분할 수 있을까?"
-    ],
+    "study_content": "로그를 출력할 Pawn을 만들고 GameMode에서 지정해 봤다. 필요 없어지면 다시 지정해 두는 것도 잊지 않도록 메모했다. BeginPlay에서는 Authority / SimulatedProxy, PossessedBy에서는 Authority / AutonomousProxy가 찍혔다. Pawn이 생성될 때는 아직 Controller가 Owner가 아니어서 SimulatedProxy였고, 빙의하면서 AutonomousProxy가 됐다. 서버의 LocalRole은 계속 Authority였고 RemoteRole만 바뀌었다. 이렇게 직접 패밀리가 형성되는 건 일반적으로는 볼 일이 없는 일인가 싶었다.\n\n입력 관련 로직은 AutonomousProxy에서 실행되어야 한다. 그래서 데미지와 스폰에는 HasAuthority(), 입력과 UI에는 IsLocalController()와 IsLocallyControlled()를 쓴다. HasAuthority()는 GetLocalRole()을 Authority와 비교하는 함수인데, 리슨 서버나 Standalone에서 서버인지를 완벽하게 보여주지는 못한다. GameMode는 서버에만 있어서 HasAuthority()를 부를 필요가 없다.\n\nController → Pawn → 무기로 이어지는 패밀리 관계가 있어서 AutonomousProxy로서 서버에 데이터를 보낼 수 있다. 무기가 검 손잡이 같은 파츠 액터를 소유하면 그 파츠도 패밀리가 된다. 다만 Ownership을 맺는 것과 AutonomousProxy가 되는 것은 같은 개념이 아니라고 적었다.\n\nLocalRole과 RemoteRole을 나눈 이유도 봤다. 서버에 접속한 플레이어 A와 그냥 스폰된 캐릭터 B는 서버에서 둘 다 Authority라 LocalRole만으로는 구분이 안 된다. RemoteRole까지 보면 접속 중인 캐릭터는 Autonomous Proxy, 그냥 스폰된 캐릭터는 None이라 구분할 수 있다.",
     "repository": "https://github.com/jwh2077/ChatX",
     "references": [
       {

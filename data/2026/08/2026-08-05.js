@@ -14,8 +14,8 @@ window.TIL_FILES["data/2026/08/2026-08-05.js"] = [
       "시행착오",
       "복습"
     ],
-    "study_content": "첫 팀 프로젝트를 마쳤다. GitHub에서 branch, PR, merge와 충돌 해결을 처음 해보느라 시행착오가 많았다.",
-    "learning_process": "매일 각자 한 일과 남은 일을 공유한 점은 좋았다. 다만 업무량이 고르게 나뉘지 않아 기다리는 시간이 생겼다. UI 모양과 만들 아이템·몬스터의 범위를 초반에 더 구체적으로 정할 필요를 느꼈다.",
+    "study_content": "첫 팀 프로젝트를 마쳤다. Velog에는 7월 29일부터 작업일별 메모와 KPT 회고를 함께 남겼다. 마지막 작업일의 상점 가격·엔딩 작업은 8월 1일 기록에 있다.",
+    "learning_process": "회고에서는 맡은 일이 끝나면 스스로 할 일을 찾아 진행한 것과, 매일 모여 할 일과 부족한 점을 공유한 것을 좋았던 점으로 적었다. 분업은 됐지만 업무량과 수행 능력이 고려되지 않아 기다리는 시간이 생각보다 많았다. 다음에는 UI를 처음부터 정해 통일하고, 아이템이나 몬스터를 무엇을 얼마나 만들지 미리 기획하고 싶다.\n\n다 같이 만드는 경험이 처음이라 걱정했는데 조원들과 합이 잘 맞아 다행이었다. 오랜만에 사람들 앞에서 발표하는 건 어려웠다.\n\n팀 저장소에는 내가 올린 PR 21개가 남아 있고 그중 17개가 병합됐다. 7월 31일에는 dev를 내 refactor/Log 브랜치로 여러 번 병합했고, 병합하지 않고 닫은 Log PR을 다시 올리기도 했다.",
     "code_reference": "Git branch / Pull Request / Merge / Conflict Resolution / Google C++ Style Guide",
     "related_topics": [
       "Git",
@@ -36,7 +36,7 @@ window.TIL_FILES["data/2026/08/2026-08-05.js"] = [
       "GitHub"
     ],
     "primary_topic": "project",
-    "summary": "첫 팀 프로젝트를 마쳤다.",
+    "summary": "첫 팀 프로젝트를 마치고 KPT 회고를 남겼다.",
     "date_start": "2026-08-05",
     "date_label": "2026-08-05",
     "activity": "team"

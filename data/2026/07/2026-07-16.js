@@ -31,7 +31,7 @@ window.TIL_FILES["data/2026/07/2026-07-16.js"] = [
       "개인 학습 코드"
     ],
     "primary_topic": "oop",
-    "summary": "template <typename T>로 배열 출력 함수와 값 교환 함수를 써봤다.",
+    "summary": "함수 템플릿으로 배열 출력·값 교환 함수를 만들고, Array 템플릿 클래스의 객체 생성 문법에서 실수했다.",
     "date_start": "2026-07-16",
     "date_label": "2026-07-16",
     "activity": "personal"

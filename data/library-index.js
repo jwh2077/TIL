@@ -120,11 +120,11 @@ window.TIL_LIBRARY_INDEX = [
       },
       {
         "title": "list — 위치를 찾아 삽입·삭제",
-        "text": "list — 위치를 찾아 삽입·삭제 1. 개념 / 구조 list 는 일반적으로 양방향 연결 리스트 이다. [10] ⇄ [20] ⇄ [30] 노드가 메모리상 연속되어 있을 필요가 없다. 각 노드는 앞/뒤 노드와 연결된다. 인덱스 임의 접근이 불가능하다. 위치를 가리키는 iterator를 이미 가지고 있다면 삽입/삭제가 효율적이다. 2. 주요 명령어 + Big-O 명령어 기능 Big-O push_back() 뒤 추가 O(1) push_front() 앞 추가 O(1) pop_back() 뒤 삭제 O(1) pop_front() 앞 삭제 O(1) insert(it) iterator 위치에 삽입 O(1)* erase(it) iterator 위치 삭제 O(1)* remove(value) 값을 찾아 삭제 O(n) find() 순차 탐색 O(n) reverse() 뒤집기 O(n) sort() 리스트 자체 정렬 O(n log n) * 해당 위치의 iterator를 이미 알고 있는 경우. 위치를 찾는 과정은 별도로 O(n)이 걸릴 수 있다. 3. 사용하기 좋은 때 중간 삽입/삭제가 많고 해당 위치를 iterator로 관리할 수 있으며 인덱스 접근이 중요하지 않을 때 연산 예시와 주의사항 list<int> a{4, 8, 12, 16}; a.insert(next(a.begin(), 1), 7); a.erase(next(a.begin(), 1)); for (int x : a) cout << x << ' '; iterator를 이미 알고 있을 때 삽입·삭제는 O(1)입니다. next(begin, n)처럼 위치를 찾는 비용은 O(n)일 수 있습니다."
+        "text": "list — 위치를 찾아 삽입·삭제 1. 개념 / 구조 list 는 일반적으로 양방향 연결 리스트 이다. [10] ⇄ [20] ⇄ [30] 노드가 메모리상 연속되어 있을 필요가 없다. 각 노드는 앞/뒤 노드와 연결된다. 인덱스 임의 접근이 불가능하다. 위치를 가리키는 iterator를 이미 가지고 있다면 삽입/삭제가 효율적이다. 2. 주요 명령어 + Big-O 명령어 기능 Big-O push_back() 뒤 추가 O(1) push_front() 앞 추가 O(1) pop_back() 뒤 삭제 O(1) pop_front() 앞 삭제 O(1) insert(it) iterator 위치에 삽입 O(1)* erase(it) iterator 위치 삭제 O(1)* remove(value) 값을 찾아 삭제 O(n) find() 순차 탐색 O(n) reverse() 뒤집기 O(n) sort() 리스트 자체 정렬 O(n log n) * 해당 위치의 iterator를 이미 알고 있는 경우. 위치를 찾는 과정은 별도로 O(n)이 걸릴 수 있다. 3. 사용하기 좋은 때 중간 삽입/삭제가 많고 해당 위치를 iterator로 관리할 수 있으며 인덱스 접근이 중요하지 않을 때 연산 예시와 주의사항 list<int> a{4, 8, 12, 16}; a.insert(next(a.begin(), 1), 7); a.erase(next(a.begin(), 1)); for (int x : a) cout << x << ' '; iterator를 이미 알고 있을 때 삽입·삭제는 O(1)이다. next(begin, n)처럼 위치를 찾는 비용은 O(n)일 수 있다."
       },
       {
         "title": "forward_list — 단방향 연결 리스트",
-        "text": "forward_list — 단방향 연결 리스트 1. 개념 / 구조 forward_list 는 단방향 연결 리스트 이다. [10] → [20] → [30] 다음 노드 방향으로만 이동한다. list 보다 구조가 단순하다. 인덱스 접근이 불가능하다. 2. 주요 명령어 + Big-O 명령어 기능 Big-O push_front() 앞 추가 O(1) pop_front() 앞 삭제 O(1) insert_after() iterator 뒤에 삽입 O(1)* erase_after() iterator 뒤 원소 삭제 O(1)* remove() 값으로 삭제 O(n) reverse() 뒤집기 O(n) 3. 사용하기 좋은 때 양방향 이동이 필요 없고 앞쪽 또는 특정 노드 뒤에서 삽입/삭제하는 경우 연산 예시와 주의사항 forward_list<int> a{4, 8, 12, 16}; a.insert_after(a.begin(), 7); a.erase_after(a.begin()); for (int x : a) cout << x << ' '; forward_list에는 size()가 없습니다. 인덱스로 직접 접근할 수도 없습니다."
+        "text": "forward_list — 단방향 연결 리스트 1. 개념 / 구조 forward_list 는 단방향 연결 리스트 이다. [10] → [20] → [30] 다음 노드 방향으로만 이동한다. list 보다 구조가 단순하다. 인덱스 접근이 불가능하다. 2. 주요 명령어 + Big-O 명령어 기능 Big-O push_front() 앞 추가 O(1) pop_front() 앞 삭제 O(1) insert_after() iterator 뒤에 삽입 O(1)* erase_after() iterator 뒤 원소 삭제 O(1)* remove() 값으로 삭제 O(n) reverse() 뒤집기 O(n) 3. 사용하기 좋은 때 양방향 이동이 필요 없고 앞쪽 또는 특정 노드 뒤에서 삽입/삭제하는 경우 연산 예시와 주의사항 forward_list<int> a{4, 8, 12, 16}; a.insert_after(a.begin(), 7); a.erase_after(a.begin()); for (int x : a) cout << x << ' '; forward_list에는 size()가 없다. 인덱스로 직접 접근할 수도 없다."
       },
       {
         "title": "set — 중복 없이 정렬",
@@ -140,11 +140,11 @@ window.TIL_LIBRARY_INDEX = [
       },
       {
         "title": "map — 키와 값 저장",
-        "text": "map — 키와 값 저장 1. 개념 / 구조 map 은 Key - Value 쌍을 저장하고 Key 기준으로 정렬한다. Key 중복 X Key 기준 정렬 Key로 Value 접근 균형 트리 계열로 구현된다. 2. 주요 명령어 + Big-O 명령어 기능 Big-O map[key] Key 접근. 없으면 새 원소를 삽입할 수 있음 O(log n) at(key) Key 접근. 없으면 예외 O(log n) insert() 삽입 O(log n) emplace() 생성 후 삽입 O(log n) erase(key) Key 삭제 O(log n) find() Key 탐색 O(log n) contains() Key 존재 확인 O(log n) 3. 사용하기 좋은 때 Key와 Value를 묶어 관리하고 Key 기준 정렬이나 탐색이 필요할 때 map<string, int> data; data[\"HP\"] = 100; 연산 예시와 주의사항 set<int> s{4, 8, 12}; s.insert(7); s.insert(8); // 중복 원소는 추가되지 않음 map<int, string> m{{4,\"A\"},{8,\"B\"}}; m[8] = \"C\"; // 기존 키의 값 갱신 s.erase(4); C++ 표준은 균형 트리의 구체적인 종류를 지정하지 않습니다. 구현에 따라 레드-블랙 트리를 흔히 사용합니다."
+        "text": "map — 키와 값 저장 1. 개념 / 구조 map 은 Key - Value 쌍을 저장하고 Key 기준으로 정렬한다. Key 중복 X Key 기준 정렬 Key로 Value 접근 균형 트리 계열로 구현된다. 2. 주요 명령어 + Big-O 명령어 기능 Big-O map[key] Key 접근. 없으면 새 원소를 삽입할 수 있음 O(log n) at(key) Key 접근. 없으면 예외 O(log n) insert() 삽입 O(log n) emplace() 생성 후 삽입 O(log n) erase(key) Key 삭제 O(log n) find() Key 탐색 O(log n) contains() Key 존재 확인 O(log n) 3. 사용하기 좋은 때 Key와 Value를 묶어 관리하고 Key 기준 정렬이나 탐색이 필요할 때 map<string, int> data; data[\"HP\"] = 100; 연산 예시와 주의사항 set<int> s{4, 8, 12}; s.insert(7); s.insert(8); // 중복 원소는 추가되지 않음 map<int, string> m{{4,\"A\"},{8,\"B\"}}; m[8] = \"C\"; // 기존 키의 값 갱신 s.erase(4); C++ 표준은 균형 트리의 구체적인 종류를 지정하지 않는다. 구현에 따라 레드-블랙 트리를 흔히 사용한다."
       },
       {
         "title": "unordered_map — 정렬 없이 키 검색",
-        "text": "unordered_map — 정렬 없이 키 검색 1. 개념 / 구조 unordered_map 은 Hash Table 기반의 Key - Value 자료구조이다. Key 중복 X 정렬 X 평균적으로 빠른 Key 검색 2. 주요 명령어 + Big-O 명령어 기능 평균 / 최악 data[key] Key 접근 / 없으면 삽입 O(1) / O(n) insert() 삽입 O(1) / O(n) erase(key) 삭제 O(1) / O(n) find() Key 탐색 O(1) / O(n) contains() 존재 확인 O(1) / O(n) 3. 사용하기 좋은 때 정렬이 필요하지 않고 Key 검색을 많이 하는 경우 연산 예시와 주의사항 unordered_map<int, string> m; m[4] = \"A\"; m[9] = \"B\"; auto it = m.find(9); if (it != m.end()) cout << it->second; m.erase(9); 반복 순서는 정렬되지 않으며 일정한 순서를 기대할 수 없습니다. 평균 O(1)이지만 최악의 경우 O(n)이 될 수 있습니다."
+        "text": "unordered_map — 정렬 없이 키 검색 1. 개념 / 구조 unordered_map 은 Hash Table 기반의 Key - Value 자료구조이다. Key 중복 X 정렬 X 평균적으로 빠른 Key 검색 2. 주요 명령어 + Big-O 명령어 기능 평균 / 최악 data[key] Key 접근 / 없으면 삽입 O(1) / O(n) insert() 삽입 O(1) / O(n) erase(key) 삭제 O(1) / O(n) find() Key 탐색 O(1) / O(n) contains() 존재 확인 O(1) / O(n) 3. 사용하기 좋은 때 정렬이 필요하지 않고 Key 검색을 많이 하는 경우 연산 예시와 주의사항 unordered_map<int, string> m; m[4] = \"A\"; m[9] = \"B\"; auto it = m.find(9); if (it != m.end()) cout << it->second; m.erase(9); 반복 순서는 정렬되지 않으며 일정한 순서를 기대할 수 없다. 평균 O(1)이지만 최악의 경우 O(n)이 될 수 있다."
       },
       {
         "title": "multimap — 같은 키 여러 개 저장",
@@ -152,19 +152,19 @@ window.TIL_LIBRARY_INDEX = [
       },
       {
         "title": "stack — 마지막에 넣은 값 꺼내기",
-        "text": "stack — 마지막에 넣은 값 꺼내기 1. 개념 / 구조 LIFO(Last In, First Out) — 후입선출 TOP ↓ [30] [20] [10] 2. 주요 명령어 + Big-O 명령어 기능 Big-O push() 맨 위에 추가 O(1) emplace() 맨 위에서 생성/추가 O(1) pop() 맨 위 삭제 O(1) top() 맨 위 확인 O(1) empty() 비었는지 확인 O(1) 3. 사용하기 좋은 때 괄호 짝 검사 계산기 DFS 되돌리기 / Undo 연산 예시와 주의사항 stack<int> s; s.push(4); s.push(8); s.push(12); int x = s.top(); s.pop(); stack은 컨테이너 어댑터입니다. 실제 저장소로는 기본적으로 deque 등을 사용합니다."
+        "text": "stack — 마지막에 넣은 값 꺼내기 1. 개념 / 구조 LIFO(Last In, First Out) — 후입선출 TOP ↓ [30] [20] [10] 2. 주요 명령어 + Big-O 명령어 기능 Big-O push() 맨 위에 추가 O(1) emplace() 맨 위에서 생성/추가 O(1) pop() 맨 위 삭제 O(1) top() 맨 위 확인 O(1) empty() 비었는지 확인 O(1) 3. 사용하기 좋은 때 괄호 짝 검사 계산기 DFS 되돌리기 / Undo 연산 예시와 주의사항 stack<int> s; s.push(4); s.push(8); s.push(12); int x = s.top(); s.pop(); stack은 컨테이너 어댑터다. 실제 저장소로는 기본적으로 deque 등을 사용한다."
       },
       {
         "title": "queue — 먼저 넣은 값 꺼내기",
-        "text": "queue — 먼저 넣은 값 꺼내기 1. 개념 / 구조 FIFO(First In, First Out) — 선입선출 front → [10][20][30] ← back 2. 주요 명령어 + Big-O 명령어 기능 Big-O push() 뒤에 추가 O(1) emplace() 뒤에서 생성/추가 O(1) pop() 앞 삭제 O(1) front() 앞 확인 O(1) back() 뒤 확인 O(1) empty() 비었는지 확인 O(1) 3. 사용하기 좋은 때 BFS 대기열 먼저 들어온 작업부터 처리해야 하는 경우 연산 예시와 주의사항 queue<int> q; q.push(4); q.push(8); q.push(12); int x = q.front(); q.pop(); queue도 컨테이너 어댑터이며 기본적으로 deque를 사용합니다. 인덱스 접근은 제공하지 않습니다."
+        "text": "queue — 먼저 넣은 값 꺼내기 1. 개념 / 구조 FIFO(First In, First Out) — 선입선출 front → [10][20][30] ← back 2. 주요 명령어 + Big-O 명령어 기능 Big-O push() 뒤에 추가 O(1) emplace() 뒤에서 생성/추가 O(1) pop() 앞 삭제 O(1) front() 앞 확인 O(1) back() 뒤 확인 O(1) empty() 비었는지 확인 O(1) 3. 사용하기 좋은 때 BFS 대기열 먼저 들어온 작업부터 처리해야 하는 경우 연산 예시와 주의사항 queue<int> q; q.push(4); q.push(8); q.push(12); int x = q.front(); q.pop(); queue도 컨테이너 어댑터이며 기본적으로 deque를 사용한다. 인덱스 접근은 제공하지 않는다."
       },
       {
         "title": "deque — 양쪽 끝에 추가·삭제",
-        "text": "deque — 양쪽 끝에 추가·삭제 1. 개념 / 구조 Double Ended Queue — 양쪽 끝에서 삽입/삭제할 수 있다. 앞 ↔ [10][20][30][40] ↔ 뒤 2. 주요 명령어 + Big-O 명령어 기능 Big-O push_front() 앞 추가 O(1) push_back() 뒤 추가 O(1) pop_front() 앞 삭제 O(1) pop_back() 뒤 삭제 O(1) front() / back() 양 끝 확인 O(1) operator[] 인덱스 접근 O(1) 3. 장점 / 단점 / 사용하기 좋은 때 장점: 양쪽 끝의 삽입/삭제가 빠르고 인덱스 접근도 가능 단점: vector처럼 하나의 연속된 메모리 블록에 저장된다는 보장은 없음 좋은 경우: 양쪽에서 데이터를 넣고 빼는 경우, 슬라이딩 윈도우 연산 예시와 주의사항 deque<int> d{4, 8, 12}; d.push_front(7); d.push_back(7); d.pop_front(); cout << d[0]; deque는 인덱스 접근이 가능하지만 vector처럼 단일 연속 메모리 블록에 저장된다고 보장하지 않습니다."
+        "text": "deque — 양쪽 끝에 추가·삭제 1. 개념 / 구조 Double Ended Queue — 양쪽 끝에서 삽입/삭제할 수 있다. 앞 ↔ [10][20][30][40] ↔ 뒤 2. 주요 명령어 + Big-O 명령어 기능 Big-O push_front() 앞 추가 O(1) push_back() 뒤 추가 O(1) pop_front() 앞 삭제 O(1) pop_back() 뒤 삭제 O(1) front() / back() 양 끝 확인 O(1) operator[] 인덱스 접근 O(1) 3. 장점 / 단점 / 사용하기 좋은 때 장점: 양쪽 끝의 삽입/삭제가 빠르고 인덱스 접근도 가능 단점: vector처럼 하나의 연속된 메모리 블록에 저장된다는 보장은 없음 좋은 경우: 양쪽에서 데이터를 넣고 빼는 경우, 슬라이딩 윈도우 연산 예시와 주의사항 deque<int> d{4, 8, 12}; d.push_front(7); d.push_back(7); d.pop_front(); cout << d[0]; deque는 인덱스 접근이 가능하지만 vector처럼 단일 연속 메모리 블록에 저장된다고 보장하지 않는다."
       },
       {
         "title": "priority_queue — 우선순위에 따라 꺼내기",
-        "text": "priority_queue — 우선순위에 따라 꺼내기 1. 개념 / 구조 우선순위가 높은 원소를 먼저 꺼내는 자료구조이다. priority_queue 는 Heap을 사용한다. Heap은 완전 이진 트리 형태를 유지한다. 배열 형태로 효율적으로 표현할 수 있다. 전체 원소가 정렬되어 있는 것은 아니다. priority_queue<int> maxPQ; // 기본: 큰 값 우선 priority_queue<int, vector<int>, greater<int>> minPQ; // 작은 값 우선 2. 주요 명령어 + Big-O 명령어 기능 Big-O push() 삽입 O(log n) emplace() 생성 후 삽입 O(log n) pop() 최상위 우선순위 삭제 O(log n) top() 최상위 우선순위 확인 O(1) empty() 비었는지 확인 O(1) 3. 사용하기 좋은 때 최소/최대값을 반복해서 꺼낼 때 Dijkstra 우선순위가 있는 작업 처리 연산 예시와 주의사항 priority_queue<int> pq; for (int x : {24,18,15,8,12,10}) pq.push(x); pq.push(32); // 입력값 예시 int greatest = pq.top(); pq.pop(); // 최소 힙: priority_queue<int, vector<int>, greater<int>> minPQ; priority_queue는 힙 기반으로 동작하며, 전체 원소를 순회하거나 정렬된 전체 내용을 얻는 인터페이스는 제공하지 않습니다."
+        "text": "priority_queue — 우선순위에 따라 꺼내기 1. 개념 / 구조 우선순위가 높은 원소를 먼저 꺼내는 자료구조이다. priority_queue 는 Heap을 사용한다. Heap은 완전 이진 트리 형태를 유지한다. 배열 형태로 효율적으로 표현할 수 있다. 전체 원소가 정렬되어 있는 것은 아니다. priority_queue<int> maxPQ; // 기본: 큰 값 우선 priority_queue<int, vector<int>, greater<int>> minPQ; // 작은 값 우선 2. 주요 명령어 + Big-O 명령어 기능 Big-O push() 삽입 O(log n) emplace() 생성 후 삽입 O(log n) pop() 최상위 우선순위 삭제 O(log n) top() 최상위 우선순위 확인 O(1) empty() 비었는지 확인 O(1) 3. 사용하기 좋은 때 최소/최대값을 반복해서 꺼낼 때 Dijkstra 우선순위가 있는 작업 처리 연산 예시와 주의사항 priority_queue<int> pq; for (int x : {24,18,15,8,12,10}) pq.push(x); pq.push(32); // 입력값 예시 int greatest = pq.top(); pq.pop(); // 최소 힙: priority_queue<int, vector<int>, greater<int>> minPQ; priority_queue는 힙 기반으로 동작하며, 전체 원소를 순회하거나 정렬된 전체 내용을 얻는 인터페이스는 제공하지 않는다."
       },
       {
         "title": "string — 문자열 다루기",
@@ -172,7 +172,7 @@ window.TIL_LIBRARY_INDEX = [
       },
       {
         "title": "STL 알고리즘 — sort·find·reverse와 컨테이너별 정렬",
-        "text": "STL 알고리즘 — sort·find·reverse와 컨테이너별 정렬 1. sort sort(vec.begin(), vec.end()); // 기본 오름차순 sort(vec.begin(), vec.end(), greater<>()); // 내림차순 일반적으로 O(n log n)이다. 2. find / reverse find(vec.begin(), vec.end(), value); // O(n) reverse(vec.begin(), vec.end()); // O(n) 3. 컨테이너별 정렬 sort(vec.begin(), vec.end()); // vector 등 Random Access Iterator가 필요한 경우 lst.sort(); // list는 자체 sort 사용 list 는 임의 접근(Random Access)이 불가능하기 때문에 일반적인 std::sort() 를 사용할 수 없고, 멤버 함수 list::sort() 를 사용한다. 연산 예시와 주의사항 vector<int> v{8, 4, 12, 7}; sort(v.begin(), v.end()); auto it = find(v.begin(), v.end(), 7); reverse(v.begin(), v.end()); sort에는 임의 접근 반복자가 필요하므로 list에서는 list.sort()를 사용해야 합니다."
+        "text": "STL 알고리즘 — sort·find·reverse와 컨테이너별 정렬 1. sort sort(vec.begin(), vec.end()); // 기본 오름차순 sort(vec.begin(), vec.end(), greater<>()); // 내림차순 일반적으로 O(n log n)이다. 2. find / reverse find(vec.begin(), vec.end(), value); // O(n) reverse(vec.begin(), vec.end()); // O(n) 3. 컨테이너별 정렬 sort(vec.begin(), vec.end()); // vector 등 Random Access Iterator가 필요한 경우 lst.sort(); // list는 자체 sort 사용 list 는 임의 접근(Random Access)이 불가능하기 때문에 일반적인 std::sort() 를 사용할 수 없고, 멤버 함수 list::sort() 를 사용한다. 연산 예시와 주의사항 vector<int> v{8, 4, 12, 7}; sort(v.begin(), v.end()); auto it = find(v.begin(), v.end(), 7); reverse(v.begin(), v.end()); sort에는 임의 접근 반복자가 필요하므로 list에서는 list.sort()를 사용해야 한다."
       },
       {
         "title": "STL이란?",
@@ -1322,39 +1322,39 @@ window.TIL_LIBRARY_INDEX = [
     "outline": [
       {
         "title": "선형 탐색 (Linear Search)",
-        "text": "선형 탐색 (Linear Search) 배열의 각 원소를 앞에서부터 방문하며 조건을 검사합니다. 목표값 이상인 첫 인덱스에 도달하면 반환합니다. 앞에서부터 확인 → 조건 만족 시 반환 → 끝까지 없으면 배열 길이 반환 사용 조건 정렬 여부에 관계없이 처음부터 순서대로 확인 대상이 앞에 있으면 빨리 끝나지만 뒤에 있으면 모두 살펴봄 작은 비정렬 목록에서 ID·이름 검색 정렬된 배열의 첫 조건 충족 위치 확인 C++ 참고 예제 int searchInsert(vector<int>& nums, int target) { for (int i = 0; i < nums.size(); ++i) { if (nums[i] >= target) return i; } return nums.size(); } 비용과 주의사항 구분 비용 조건 최선 O(1) 첫 원소가 조건에 맞는 경우 최악 O(n) 마지막 원소까지 확인 추가 공간 O(1) 인덱스만 유지 여기서는 정렬된 배열의 삽입 위치를 찾는 예시입니다. 일반적인 선형 탐색은 배열 정렬이 필수는 아닙니다."
+        "text": "선형 탐색 (Linear Search) 배열의 각 원소를 앞에서부터 방문하며 조건을 검사한다. 목표값 이상인 첫 인덱스에 도달하면 반환한다. 앞에서부터 확인 → 조건 만족 시 반환 → 끝까지 없으면 배열 길이 반환 사용 조건 정렬 여부에 관계없이 처음부터 순서대로 확인 대상이 앞에 있으면 빨리 끝나지만 뒤에 있으면 모두 살펴봄 작은 비정렬 목록에서 ID·이름 검색 정렬된 배열의 첫 조건 충족 위치 확인 C++ 참고 예제 int searchInsert(vector<int>& nums, int target) { for (int i = 0; i < nums.size(); ++i) { if (nums[i] >= target) return i; } return nums.size(); } 비용과 주의사항 구분 비용 조건 최선 O(1) 첫 원소가 조건에 맞는 경우 최악 O(n) 마지막 원소까지 확인 추가 공간 O(1) 인덱스만 유지 여기서는 정렬된 배열의 삽입 위치를 찾는 예시다. 일반적인 선형 탐색은 배열 정렬이 필수는 아니다."
       },
       {
         "title": "이진 탐색 (Binary Search)",
-        "text": "이진 탐색 (Binary Search) 현재 탐색 범위의 가운데 값을 비교하고, 목표값이 있을 수 없는 절반을 제외합니다. 찾지 못한 경우 lower_bound 형태로 삽입 위치를 얻을 수도 있습니다. 정렬된 배열 → 중간값 비교 → 가능한 절반만 남김 → 삽입 위치 반환 사용 조건 정렬 또는 단조성 조건이 있어야 함 매번 가능한 범위의 절반가량을 버림 정렬된 점수표에서 기준값 이상인 첫 위치 찾기 정렬된 상품 가격 목록에서 검색 범위 좁히기 C++ 참고 예제 int low = 0, high = nums.size(); while (low < high) { int mid = low + (high-low)/2; if (nums[mid] < target) low = mid+1; else high = mid; } return low; // 삽입 위치 비용과 주의사항 구분 비용 조건 일반적인 탐색 O(log n) 범위를 반복해서 절반으로 줄임 추가 공간 O(1) 반복문 구현 기준 사전 정렬 O(n log n) 입력이 정렬돼 있지 않다면 별도 비용 배열이 정렬되어 있어야 합니다. 이 예시는 목표값 이상인 첫 위치를 찾는 lower_bound 방식입니다."
+        "text": "이진 탐색 (Binary Search) 현재 탐색 범위의 가운데 값을 비교하고, 목표값이 있을 수 없는 절반을 제외한다. 찾지 못한 경우 lower_bound 형태로 삽입 위치를 얻을 수도 있다. 정렬된 배열 → 중간값 비교 → 가능한 절반만 남김 → 삽입 위치 반환 사용 조건 정렬 또는 단조성 조건이 있어야 함 매번 가능한 범위의 절반가량을 버림 정렬된 점수표에서 기준값 이상인 첫 위치 찾기 정렬된 상품 가격 목록에서 검색 범위 좁히기 C++ 참고 예제 int low = 0, high = nums.size(); while (low < high) { int mid = low + (high-low)/2; if (nums[mid] < target) low = mid+1; else high = mid; } return low; // 삽입 위치 비용과 주의사항 구분 비용 조건 일반적인 탐색 O(log n) 범위를 반복해서 절반으로 줄임 추가 공간 O(1) 반복문 구현 기준 사전 정렬 O(n log n) 입력이 정렬돼 있지 않다면 별도 비용 배열이 정렬되어 있어야 한다. 이 예시는 목표값 이상인 첫 위치를 찾는 lower_bound 방식이다."
       },
       {
         "title": "깊이 우선 탐색 (DFS)",
-        "text": "깊이 우선 탐색 (DFS) 한 정점을 방문한 뒤 방문하지 않은 인접 정점으로 내려갑니다. 더 갈 곳이 없으면 호출 스택을 따라 돌아옵니다. 방문 표시 → 미방문 이웃으로 재귀 → 갈 곳이 없으면 이전 호출로 반환 사용 조건 현재 갈래를 끝까지 들어간 뒤 돌아옴 그래프의 순환을 만나면 방문 기록이 필요 연결된 섬·영역의 크기 계산 트리 노드를 재귀로 전체 순회 C++ 참고 예제 void dfs(int u) { visited[u] = true; for (int v : graph[u]) { if (!visited[v]) dfs(v); } } 비용과 주의사항 구분 비용 조건 그래프 전체 탐색 O(V+E) 정점 V개·간선 E개 (인접 리스트) 방문 기록 O(V) 방문 배열 재귀 스택 최대 O(V) 최악 깊이 V인 경우 그래프에 순환이 있다면 visited 검사로 무한 재방문을 막아야 합니다. 방문 순서는 인접 정점의 나열 순서에 따라 달라집니다."
+        "text": "깊이 우선 탐색 (DFS) 한 정점을 방문한 뒤 방문하지 않은 인접 정점으로 내려간다. 더 갈 곳이 없으면 호출 스택을 따라 돌아온다. 방문 표시 → 미방문 이웃으로 재귀 → 갈 곳이 없으면 이전 호출로 반환 사용 조건 현재 갈래를 끝까지 들어간 뒤 돌아옴 그래프의 순환을 만나면 방문 기록이 필요 연결된 섬·영역의 크기 계산 트리 노드를 재귀로 전체 순회 C++ 참고 예제 void dfs(int u) { visited[u] = true; for (int v : graph[u]) { if (!visited[v]) dfs(v); } } 비용과 주의사항 구분 비용 조건 그래프 전체 탐색 O(V+E) 정점 V개·간선 E개 (인접 리스트) 방문 기록 O(V) 방문 배열 재귀 스택 최대 O(V) 최악 깊이 V인 경우 그래프에 순환이 있다면 visited 검사로 무한 재방문을 막아야 한다. 방문 순서는 인접 정점의 나열 순서에 따라 달라진다."
       },
       {
         "title": "너비 우선 탐색 (BFS)",
-        "text": "너비 우선 탐색 (BFS) 시작점을 큐에 넣고, 꺼낸 정점에서 새로 발견한 이웃을 큐 뒤에 추가합니다. 선입선출(FIFO)이므로 가까운 단계부터 처리됩니다. 시작점 방문 표시·큐 등록 → 앞에서 꺼냄 → 미방문 이웃 표시·등록 → 반복 사용 조건 큐를 이용해 먼저 발견한 정점부터 처리 간선 비용이 같을 때 단계 수가 최단 거리 격자에서 최소 이동 횟수 구하기 감염·불·물 같은 확산 현상의 단계별 처리 C++ 참고 예제 queue<int> q; q.push(start); visited[start] = true; while (!q.empty()) { int u = q.front(); q.pop(); for (int v : graph[u]) { if (!visited[v]) { visited[v] = true; q.push(v); } } } 비용과 주의사항 구분 비용 조건 그래프 전체 탐색 O(V+E) 정점 V개·간선 E개 (인접 리스트) 큐·방문 기록 O(V) 최악 V개 정점 보관 격자 예제 O(R×C) 행 R·열 C의 각 칸을 최대 한 번 방문 이 예시는 정점을 큐에 넣을 때 방문 표시를 하여 중복 등록을 방지합니다. 최단 거리 성질은 간선 비용이 동일할 때 적용됩니다."
+        "text": "너비 우선 탐색 (BFS) 시작점을 큐에 넣고, 꺼낸 정점에서 새로 발견한 이웃을 큐 뒤에 추가한다. 선입선출(FIFO)이므로 가까운 단계부터 처리된다. 시작점 방문 표시·큐 등록 → 앞에서 꺼냄 → 미방문 이웃 표시·등록 → 반복 사용 조건 큐를 이용해 먼저 발견한 정점부터 처리 간선 비용이 같을 때 단계 수가 최단 거리 격자에서 최소 이동 횟수 구하기 감염·불·물 같은 확산 현상의 단계별 처리 C++ 참고 예제 queue<int> q; q.push(start); visited[start] = true; while (!q.empty()) { int u = q.front(); q.pop(); for (int v : graph[u]) { if (!visited[v]) { visited[v] = true; q.push(v); } } } 비용과 주의사항 구분 비용 조건 그래프 전체 탐색 O(V+E) 정점 V개·간선 E개 (인접 리스트) 큐·방문 기록 O(V) 최악 V개 정점 보관 격자 예제 O(R×C) 행 R·열 C의 각 칸을 최대 한 번 방문 이 예시는 정점을 큐에 넣을 때 방문 표시를 하여 중복 등록을 방지한다. 최단 거리 성질은 간선 비용이 동일할 때 적용된다."
       },
       {
         "title": "완전 탐색 (Brute Force)",
-        "text": "완전 탐색 (Brute Force) 가능한 모든 후보를 차례로 만들어 조건을 검사합니다. 이 예시는 3개 스위치 중 정확히 2개가 켜진 경우를 찾습니다. 후보 생성 → 조건 검사 → 결과 기록 → 다음 후보 사용 조건 가능한 후보를 모두 생성해 검사 정답을 놓치지 않지만 후보 수가 매우 많아질 수 있음 작은 입력에서 정답 기준 구현 만들기 스위치 n개의 모든 ON/OFF 패턴 검사 C++ 참고 예제 for (int mask = 0; mask < (1<<3); ++mask) { int cnt = 0; for (int i = 0; i < 3; ++i) if (mask & (1<<i)) ++cnt; if (cnt == 2) { // 조건 만족 } } 비용과 주의사항 구분 비용 조건 이진 선택 n개 O(n·2ⁿ) 2ⁿ개의 후보마다 n칸 검사 반복 열거의 추가 공간 O(1) 마스크만 유지할 경우 후보 저장 O(2ⁿ) 모든 후보를 보관한다면 별도 비용 후보 수뿐 아니라 후보 하나를 검사하는 비용도 함께 센다. n개의 스위치를 모두 확인하는 아래 방식은 O(n·2ⁿ)이다."
+        "text": "완전 탐색 (Brute Force) 가능한 모든 후보를 차례로 만들어 조건을 검사한다. 이 예시는 3개 스위치 중 정확히 2개가 켜진 경우를 찾는다. 후보 생성 → 조건 검사 → 결과 기록 → 다음 후보 사용 조건 가능한 후보를 모두 생성해 검사 정답을 놓치지 않지만 후보 수가 매우 많아질 수 있음 작은 입력에서 정답 기준 구현 만들기 스위치 n개의 모든 ON/OFF 패턴 검사 C++ 참고 예제 for (int mask = 0; mask < (1<<3); ++mask) { int cnt = 0; for (int i = 0; i < 3; ++i) if (mask & (1<<i)) ++cnt; if (cnt == 2) { // 조건 만족 } } 비용과 주의사항 구분 비용 조건 이진 선택 n개 O(n·2ⁿ) 2ⁿ개의 후보마다 n칸 검사 반복 열거의 추가 공간 O(1) 마스크만 유지할 경우 후보 저장 O(2ⁿ) 모든 후보를 보관한다면 별도 비용 후보 수뿐 아니라 후보 하나를 검사하는 비용도 함께 센다. n개의 스위치를 모두 확인하는 아래 방식은 O(n·2ⁿ)이다."
       },
       {
         "title": "동적 계획법 (DP)",
-        "text": "동적 계획법 (DP) 큰 문제의 답이 작은 문제의 답에 의존할 때, 이미 구한 값을 저장해 반복 계산을 줄입니다. 아래는 F(n)=F(n−1)+F(n−2)를 아래에서부터 계산하는 Bottom-Up 방식입니다. 기저값 저장 → 작은 문제부터 계산 → 이전 답 재사용 → 결과 반환 사용 조건 작은 문제의 답을 저장해 반복 계산 감소 메모이제이션(Top-Down) 또는 테이블(Bottom-Up)로 구현 피보나치·계단 오르기 계산 게임 승패·최소 비용·경우의 수 상태 계산 C++ 참고 예제 vector<int> dp(n+1); dp[0] = 0; dp[1] = 1; for (int i = 2; i <= n; ++i) { dp[i] = dp[i-1] + dp[i-2]; } return dp[n]; 비용과 주의사항 구분 비용 조건 피보나치 Bottom-Up O(n) F(0)부터 F(n)까지 계산 테이블 공간 O(n) n+1개 결과 저장 공간 최적화 O(1) 직전 두 값만 필요하다면 가능 문제를 쪼개는 것만으로 DP는 아닙니다. 작은 문제의 정답을 저장해 재사용하는 구조가 중요합니다. 이 코드는 피보나치에 대한 예시입니다. 예제는 n ≥ 1을 전제로 하며, 큰 값에서는 자료형의 범위도 확인해야 한다."
+        "text": "동적 계획법 (DP) 큰 문제의 답이 작은 문제의 답에 의존할 때, 이미 구한 값을 저장해 반복 계산을 줄인다. 아래는 F(n)=F(n−1)+F(n−2)를 아래에서부터 계산하는 Bottom-Up 방식이다. 기저값 저장 → 작은 문제부터 계산 → 이전 답 재사용 → 결과 반환 사용 조건 작은 문제의 답을 저장해 반복 계산 감소 메모이제이션(Top-Down) 또는 테이블(Bottom-Up)로 구현 피보나치·계단 오르기 계산 게임 승패·최소 비용·경우의 수 상태 계산 C++ 참고 예제 vector<int> dp(n+1); dp[0] = 0; dp[1] = 1; for (int i = 2; i <= n; ++i) { dp[i] = dp[i-1] + dp[i-2]; } return dp[n]; 비용과 주의사항 구분 비용 조건 피보나치 Bottom-Up O(n) F(0)부터 F(n)까지 계산 테이블 공간 O(n) n+1개 결과 저장 공간 최적화 O(1) 직전 두 값만 필요하다면 가능 문제를 쪼개는 것만으로 DP는 아니다. 작은 문제의 정답을 저장해 재사용하는 구조가 중요하다. 이 코드는 피보나치에 대한 예시다. 예제는 n ≥ 1을 전제로 하며, 큰 값에서는 자료형의 범위도 확인해야 한다."
       },
       {
         "title": "그리디 (Greedy)",
-        "text": "그리디 (Greedy) 매 단계에서 현재 기준으로 가장 좋아 보이는 선택을 합니다. 여기서는 4·3·1원 동전으로 목표 금액을 만들 때 가능한 가장 큰 동전을 선택합니다. 현재 최선 선택 → 남은 문제 갱신 → 반복 4·3·1원으로 6원: 4+1+1 (3개) / 최적: 3+3 (2개) 사용 조건 매 순간 가장 유리해 보이는 선택을 즉시 확정 국소 최적이 전체 최적을 보장하는 조건을 검증해야 함 활동 선택(끝나는 시간이 빠른 일정부터) 특정 동전 체계에서 거스름돈 최소 개수 계산 C++ 참고 예제 vector<int> coins = {4,3,1}; for (int c : coins) { while (amount >= c) { amount -= c; chosen.push_back(c); } } 비용과 주의사항 구분 비용 조건 단순 동전 예제 O(k+m) 동전 종류 k와 선택된 동전 수 m 선택 결과 저장 O(m) 선택한 동전을 모두 담을 때 동전 정렬 포함 O(k log k) 필요 시 내림차순 정렬 추가 항상 전체 최적해를 보장하지는 않습니다. 예를 들어 6원에서 그리디는 4+1+1(3개), 최적해는 3+3(2개)입니다. 동전 종류와 구현 방식에 따라 복잡도는 달라집니다."
+        "text": "그리디 (Greedy) 매 단계에서 현재 기준으로 가장 좋아 보이는 선택을 한다. 여기서는 4·3·1원 동전으로 목표 금액을 만들 때 가능한 가장 큰 동전을 선택한다. 현재 최선 선택 → 남은 문제 갱신 → 반복 4·3·1원으로 6원: 4+1+1 (3개) / 최적: 3+3 (2개) 사용 조건 매 순간 가장 유리해 보이는 선택을 즉시 확정 국소 최적이 전체 최적을 보장하는 조건을 검증해야 함 활동 선택(끝나는 시간이 빠른 일정부터) 특정 동전 체계에서 거스름돈 최소 개수 계산 C++ 참고 예제 vector<int> coins = {4,3,1}; for (int c : coins) { while (amount >= c) { amount -= c; chosen.push_back(c); } } 비용과 주의사항 구분 비용 조건 단순 동전 예제 O(k+m) 동전 종류 k와 선택된 동전 수 m 선택 결과 저장 O(m) 선택한 동전을 모두 담을 때 동전 정렬 포함 O(k log k) 필요 시 내림차순 정렬 추가 항상 전체 최적해를 보장하지는 않는다. 예를 들어 6원에서 그리디는 4+1+1(3개), 최적해는 3+3(2개)이다. 동전 종류와 구현 방식에 따라 복잡도는 달라진다."
       },
       {
         "title": "백트래킹 (Backtracking)",
-        "text": "백트래킹 (Backtracking) 가능한 선택을 하나 적용하고 더 깊이 탐색합니다. 조건을 어기거나 탐색을 마치면 선택을 취소하여 다른 후보를 시도합니다. 후보 검사 → 선택 → 다음 단계 재귀 → 선택 취소 → 다음 후보 사용 조건 후보 선택 뒤 재귀 탐색하고 끝나면 원상 복구 가능성이 없는 분기는 더 확장하지 않고 가지치기 N-Queens에서 퀸의 충돌 없는 배치 순열·조합과 제약 충족 문제 풀이 C++ 참고 예제 void solve(int row) { if (row == n) { save(); return; } for (int col = 0; col < n; ++col) { if (!safe(row,col)) continue; place(row,col); solve(row+1); remove(row,col); } } 비용과 주의사항 구분 비용 조건 탐색 시간 문제에 따라 지수·팩토리얼 수준 후보 수와 가지치기에 크게 좌우됨 호출 스택 O(n) 깊이가 n일 때 체스판 저장 O(n²) n×n 보드를 직접 유지한다면 예제의 safe·place·remove·save 함수는 공격 범위 검사, 배치, 복구, 결과 저장을 나타내는 보조 함수다. 시간 복잡도는 문제와 가지치기에 따라 달라진다."
+        "text": "백트래킹 (Backtracking) 가능한 선택을 하나 적용하고 더 깊이 탐색한다. 조건을 어기거나 탐색을 마치면 선택을 취소하여 다른 후보를 시도한다. 후보 검사 → 선택 → 다음 단계 재귀 → 선택 취소 → 다음 후보 사용 조건 후보 선택 뒤 재귀 탐색하고 끝나면 원상 복구 가능성이 없는 분기는 더 확장하지 않고 가지치기 N-Queens에서 퀸의 충돌 없는 배치 순열·조합과 제약 충족 문제 풀이 C++ 참고 예제 void solve(int row) { if (row == n) { save(); return; } for (int col = 0; col < n; ++col) { if (!safe(row,col)) continue; place(row,col); solve(row+1); remove(row,col); } } 비용과 주의사항 구분 비용 조건 탐색 시간 문제에 따라 지수·팩토리얼 수준 후보 수와 가지치기에 크게 좌우됨 호출 스택 O(n) 깊이가 n일 때 체스판 저장 O(n²) n×n 보드를 직접 유지한다면 예제의 safe·place·remove·save 함수는 공격 범위 검사, 배치, 복구, 결과 저장을 나타내는 보조 함수다. 시간 복잡도는 문제와 가지치기에 따라 달라진다."
       },
       {
         "title": "재귀 함수 (Recursion)",
-        "text": "재귀 함수 (Recursion) 함수가 자기 자신을 호출하는 방식입니다. 각 호출마다 별도의 실행 문맥이 스택에 쌓이고, 종료 조건에 도달하면 가장 나중에 호출된 함수부터 반환됩니다. fact(3) → fact(2) → fact(1) 6 ← 2 ← 1 사용 조건 자기 자신을 호출하며 문제를 더 작은 입력으로 만듦 종료 조건에 도달하면 호출 역순으로 반환 폴더·트리의 계층 순회 DFS·분할 정복·백트래킹 작성 C++ 참고 예제 int fact(int n) { if (n <= 1) return 1; return n * fact(n-1); } 비용과 주의사항 구분 비용 조건 팩토리얼 예제 시간 O(n) n부터 1까지 한 번씩 호출 팩토리얼 호출 공간 O(n) 호출 스택 깊이 일반 재귀 시간 문제별 상이 중복 호출이 많으면 더 커짐 종료 조건이 없거나 깊이가 너무 깊으면 스택 오버플로가 발생할 수 있습니다. 모든 재귀 알고리즘의 시간 복잡도가 O(n)인 것은 아닙니다."
+        "text": "재귀 함수 (Recursion) 함수가 자기 자신을 호출하는 방식이다. 각 호출마다 별도의 실행 문맥이 스택에 쌓이고, 종료 조건에 도달하면 가장 나중에 호출된 함수부터 반환된다. fact(3) → fact(2) → fact(1) 6 ← 2 ← 1 사용 조건 자기 자신을 호출하며 문제를 더 작은 입력으로 만듦 종료 조건에 도달하면 호출 역순으로 반환 폴더·트리의 계층 순회 DFS·분할 정복·백트래킹 작성 C++ 참고 예제 int fact(int n) { if (n <= 1) return 1; return n * fact(n-1); } 비용과 주의사항 구분 비용 조건 팩토리얼 예제 시간 O(n) n부터 1까지 한 번씩 호출 팩토리얼 호출 공간 O(n) 호출 스택 깊이 일반 재귀 시간 문제별 상이 중복 호출이 많으면 더 커짐 종료 조건이 없거나 깊이가 너무 깊으면 스택 오버플로가 발생할 수 있다. 모든 재귀 알고리즘의 시간 복잡도가 O(n)인 것은 아니다."
       }
     ]
   },
@@ -1431,15 +1431,15 @@ window.TIL_LIBRARY_INDEX = [
       },
       {
         "title": "배열과 연속 저장",
-        "text": "배열과 연속 저장 원소가 연속된 주소에 놓입니다. 중간 삽입은 뒤 원소들을 옮겨야 합니다. int arr[8] = {4, 8, 12, 16}; int n = 4; // 인덱스 1에 값 7 삽입 for (int i = n; i > 1; --i) { arr[i] = arr[i - 1]; } arr[1] = 7; ++n; 원시 배열은 크기가 고정돼 있어 여유 공간을 미리 확보해야 합니다."
+        "text": "배열과 연속 저장 원소가 연속된 주소에 놓인다. 중간 삽입은 뒤 원소들을 옮겨야 한다. int arr[8] = {4, 8, 12, 16}; int n = 4; // 인덱스 1에 값 7 삽입 for (int i = n; i > 1; --i) { arr[i] = arr[i - 1]; } arr[1] = 7; ++n; 원시 배열은 크기가 고정돼 있어 여유 공간을 미리 확보해야 한다."
       },
       {
         "title": "단일 연결 리스트",
-        "text": "단일 연결 리스트 각 노드가 값과 다음 노드의 주소(next)를 가집니다. prev → right added.next = right prev.next = added prev → added → right struct Node { int value; Node* next; }; // prev 뒤에 새 노드 삽입 Node* added = new Node{7, nullptr}; added->next = prev->next; prev->next = added; 노드 삽입은 삽입 직전 노드의 포인터를 알고 있을 때 O(1)입니다. 위치 탐색 비용은 별도입니다."
+        "text": "단일 연결 리스트 각 노드가 값과 다음 노드의 주소(next)를 가진다. prev → right added.next = right prev.next = added prev → added → right struct Node { int value; Node* next; }; // prev 뒤에 새 노드 삽입 Node* added = new Node{7, nullptr}; added->next = prev->next; prev->next = added; 노드 삽입은 삽입 직전 노드의 포인터를 알고 있을 때 O(1)이다. 위치 탐색 비용은 별도다."
       },
       {
         "title": "이중 연결 리스트",
-        "text": "이중 연결 리스트 각 노드가 이전(prev)과 다음(next) 노드를 가리킵니다. left ⇄ right added.prev = left / added.next = right left.next = added / right.prev = added left ⇄ added ⇄ right struct Node { int value; Node* prev; Node* next; }; // left와 right 사이 새 노드 연결 added->prev = left; added->next = right; left->next = added; right->prev = added; 양방향 이동이 가능하지만 노드마다 포인터 두 개가 필요합니다."
+        "text": "이중 연결 리스트 각 노드가 이전(prev)과 다음(next) 노드를 가리킨다. left ⇄ right added.prev = left / added.next = right left.next = added / right.prev = added left ⇄ added ⇄ right struct Node { int value; Node* prev; Node* next; }; // left와 right 사이 새 노드 연결 added->prev = left; added->next = right; left->next = added; right->prev = added; 양방향 이동이 가능하지만 노드마다 포인터 두 개가 필요하다."
       },
       {
         "title": "트리 — 부모와 자식 관계",
@@ -1447,23 +1447,23 @@ window.TIL_LIBRARY_INDEX = [
       },
       {
         "title": "이진 트리",
-        "text": "이진 트리 각 노드가 최대 두 자식을 가집니다. 이진 트리 자체가 자동으로 정렬되는 것은 아닙니다. void preorder(TreeNode* root) { if (!root) return; visit(root->val); // 루트 preorder(root->left); // 왼쪽 preorder(root->right); // 오른쪽 } 이진 트리의 중위 순회가 언제나 정렬 결과를 만드는 것은 아닙니다. BST일 때 가능합니다."
+        "text": "이진 트리 각 노드가 최대 두 자식을 가진다. 이진 트리 자체가 자동으로 정렬되는 것은 아니다. void preorder(TreeNode* root) { if (!root) return; visit(root->val); // 루트 preorder(root->left); // 왼쪽 preorder(root->right); // 오른쪽 } 이진 트리의 중위 순회가 언제나 정렬 결과를 만드는 것은 아니다. BST일 때 가능하다."
       },
       {
         "title": "이진 탐색 트리",
-        "text": "이진 탐색 트리 각 노드의 왼쪽에는 작은 값, 오른쪽에는 큰 값이 위치하는 트리입니다. 현재 노드와 비교 → 작으면 왼쪽 / 크면 오른쪽 → 찾거나 nullptr에서 종료 Node* find(Node* root, int target) { while (root) { if (root->val == target) return root; if (target val) root = root->left; else root = root->right; } return nullptr; } 균형이 잡힌 BST는 탐색이 O(log n)이지만, 한쪽으로 치우치면 O(n)까지 느려질 수 있습니다. map은 순서를 유지하고 로그 시간 연산을 보장합니다."
+        "text": "이진 탐색 트리 각 노드의 왼쪽에는 작은 값, 오른쪽에는 큰 값이 위치하는 트리다. 현재 노드와 비교 → 작으면 왼쪽 / 크면 오른쪽 → 찾거나 nullptr에서 종료 Node* find(Node* root, int target) { while (root) { if (root->val == target) return root; if (target val) root = root->left; else root = root->right; } return nullptr; } 균형이 잡힌 BST는 탐색이 O(log n)이지만, 한쪽으로 치우치면 O(n)까지 느려질 수 있다. map은 순서를 유지하고 로그 시간 연산을 보장한다."
       },
       {
         "title": "힙",
-        "text": "힙 완전 이진 트리이며 부모·자식 간의 우선순위 관계를 유지합니다. 배열 끝에 추가 → 부모와 비교 → 우선순위가 높으면 교환 → 위로 반복 // 최대 힙 삽입의 핵심 아이디어 heap.push_back(value); int i = heap.size() - 1; while (i > 0 && heap[(i - 1) / 2] < heap[i]) { swap(heap[(i - 1) / 2], heap[i]); i = (i - 1) / 2; } 힙은 전체가 정렬된 배열이 아닙니다. 최대 힙은 가장 큰 원소가 루트에 있다는 규칙만 보장합니다."
+        "text": "힙 완전 이진 트리이며 부모·자식 간의 우선순위 관계를 유지한다. 배열 끝에 추가 → 부모와 비교 → 우선순위가 높으면 교환 → 위로 반복 // 최대 힙 삽입의 핵심 아이디어 heap.push_back(value); int i = heap.size() - 1; while (i > 0 && heap[(i - 1) / 2] < heap[i]) { swap(heap[(i - 1) / 2], heap[i]); i = (i - 1) / 2; } 힙은 전체가 정렬된 배열이 아니다. 최대 힙은 가장 큰 원소가 루트에 있다는 규칙만 보장한다."
       },
       {
         "title": "해시 테이블",
-        "text": "해시 테이블 키를 해시 함수에 넣어 버킷 위치를 계산합니다. 충돌 처리 방법도 중요합니다. // 구조를 이해하기 위한 단순 버킷 예제 int bucket(int key) { return key % 5; } // 같은 버킷의 원소는 연결해 충돌 처리 // 실무에서는 unordered_map 사용 예제는 같은 버킷의 원소를 연결해 충돌을 처리합니다. 실제 STL 해시 함수·버킷 수·구현은 달라질 수 있습니다."
+        "text": "해시 테이블 키를 해시 함수에 넣어 버킷 위치를 계산한다. 충돌 처리 방법도 중요하다. // 구조를 이해하기 위한 단순 버킷 예제 int bucket(int key) { return key % 5; } // 같은 버킷의 원소는 연결해 충돌 처리 // 실무에서는 unordered_map 사용 예제는 같은 버킷의 원소를 연결해 충돌을 처리한다. 실제 STL 해시 함수·버킷 수·구현은 달라질 수 있다."
       },
       {
         "title": "그래프 — 정점과 간선",
-        "text": "그래프 — 정점과 간선 DFS는 한 갈래를 끝까지 살펴본 뒤 돌아와 다른 갈래를 본다. BFS는 시작한 곳에서 가까운 곳부터 차례로 살펴본다. DFS에서는 재귀나 stack으로 돌아갈 위치를 기억하고, BFS에서는 queue에 다음에 볼 위치를 넣는다. 1. 개념 정점(Vertex)과 간선(Edge)으로 이루어진 자료구조이다. 2. Vector를 이용한 인접 리스트 vector<vector<int>> graph(4); graph[0].push_back(1); graph[0].push_back(2); 각 정점에 연결된 다른 정점의 목록을 저장하는 방식이다. 3. 대표 알고리즘 알고리즘 주로 사용하는 자료구조 목적 BFS Queue 너비 우선 탐색 DFS Stack / 재귀 깊이 우선 탐색 Dijkstra Priority Queue 한 시작점에서 최단 거리 무방향 간선 연결 vector<vector<int>> graph(5); // 무방향 그래프: 양쪽 모두 등록 graph[0].push_back(1); graph[1].push_back(0); 그래프는 자료구조이며 DFS·BFS는 그래프를 탐색하는 알고리즘입니다."
+        "text": "그래프 — 정점과 간선 DFS는 한 갈래를 끝까지 살펴본 뒤 돌아와 다른 갈래를 본다. BFS는 시작한 곳에서 가까운 곳부터 차례로 살펴본다. DFS에서는 재귀나 stack으로 돌아갈 위치를 기억하고, BFS에서는 queue에 다음에 볼 위치를 넣는다. 1. 개념 정점(Vertex)과 간선(Edge)으로 이루어진 자료구조이다. 2. Vector를 이용한 인접 리스트 vector<vector<int>> graph(4); graph[0].push_back(1); graph[0].push_back(2); 각 정점에 연결된 다른 정점의 목록을 저장하는 방식이다. 3. 대표 알고리즘 알고리즘 주로 사용하는 자료구조 목적 BFS Queue 너비 우선 탐색 DFS Stack / 재귀 깊이 우선 탐색 Dijkstra Priority Queue 한 시작점에서 최단 거리 무방향 간선 연결 vector<vector<int>> graph(5); // 무방향 그래프: 양쪽 모두 등록 graph[0].push_back(1); graph[1].push_back(0); 그래프는 자료구조이며 DFS·BFS는 그래프를 탐색하는 알고리즘이다."
       }
     ]
   },

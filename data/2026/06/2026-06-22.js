@@ -31,7 +31,7 @@ window.TIL_FILES["data/2026/06/2026-06-22.js"] = [
       "Velog"
     ],
     "primary_topic": "cpp",
-    "summary": "HP에 따라 사망·위험·주의·안전을 출력하고, HP가 줄어드는 상황을 for와 while로 써봤다.",
+    "summary": "&&·||·!와 비교 연산자로 HP 상태를 나누고, for·while과 break, 구구단으로 반복문을 연습했다.",
     "date_start": "2026-06-22",
     "date_label": "2026-06-22",
     "activity": "study"

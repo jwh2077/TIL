@@ -15,7 +15,7 @@ window.TIL_FILES["data/2026/07/2026-07-15.js"] = [
       "실습",
       "프로젝트"
     ],
-    "study_content": "JobSelection에서 고른 직업 객체를 Player*로 반환하도록 바꿨다. Warrior, Magician, Thief, Archer 중 하나를 만들어 돌려준다.",
+    "study_content": "JobSelection에서 고른 직업 객체를 Player*로 반환하도록 바꿨다. Warrior, Magician, Thief, Archer 중 하나를 만들어 돌려준다. 전날 \"철수님\"으로 고정돼 있던 안내 문구도 입력받은 이름을 쓰게 했다.",
     "learning_process": "같은 Player*로 받는데 실제로는 다른 직업 객체를 쓴다. 코드는 적용했지만 이 방식이 내부에서 어떻게 동작하는지까지는 이해하지 못했다.",
     "code_reference": "Player* JobSelection()",
     "related_topics": [
@@ -32,9 +32,10 @@ window.TIL_FILES["data/2026/07/2026-07-15.js"] = [
       "개인 TextRPG 코드"
     ],
     "primary_topic": "oop",
-    "summary": "JobSelection에서 고른 직업 객체를 Player*로 반환하도록 바꿨다.",
+    "summary": "JobSelection이 직업 객체를 Player*로 돌려주게 바꾸고, 안내 문구도 입력받은 이름을 쓰게 했다.",
     "date_start": "2026-07-15",
     "date_label": "2026-07-15",
-    "activity": "personal"
+    "activity": "personal",
+    "notice": "원문에는 \"자고 일어났더니 고쳐진 마법의 코드\"라는 메모만 있어, 무엇이 문제였고 왜 고쳐졌는지는 남아 있지 않다."
   }
 ];

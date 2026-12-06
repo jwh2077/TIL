@@ -12,7 +12,7 @@ window.TIL_FILES["data/2026/09/2026-09-04.js"] = [
     "date_basis": "Git 커밋 작성일",
     "date": "2026-09-04",
     "title": "적 캐릭터와 AI 컨트롤러의 기본 구조",
-    "summary": "EnemyCharacter를 만들고 근거리와 원거리 적 클래스를 나눴다.",
+    "summary": "근거리·원거리 적 클래스를 나누고 몬스터를 제어할 MonsterAIController를 추가했다.",
     "study_content": "EnemyCharacter를 만들고 근거리와 원거리 적 클래스를 나눴다. 몬스터를 제어할 MonsterAIController도 추가했다.",
     "commits": [
       "2dc26f8",

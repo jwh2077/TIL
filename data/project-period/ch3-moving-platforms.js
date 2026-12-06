@@ -4,7 +4,7 @@ window.TIL_FILES["data/project-period/ch3-moving-platforms.js"] = [
     "id": "project-ch3-1",
     "project": "챕터 3 개인 프로젝트",
     "title": "CH3_1 · 이동·회전 액터 실습",
-    "summary": "MovingActor와 UpActor를 만들고 SceneRoot 아래 StaticMeshComp를 붙였다.",
+    "summary": "MovingActor는 X축 왕복, UpActor는 회전하게 만들고 속도·경계값을 UPROPERTY로 열었다.",
     "study_content": "MovingActor와 UpActor를 만들고 SceneRoot 아래 StaticMeshComp를 붙였다. MovingActor는 X축으로 왕복하고 UpActor는 회전하도록 작성했다.",
     "learning_process": "Tick에서 속도에 DeltaTime을 곱했다. MovingActor는 StartLocation에 이동량을 더하고 UP 값으로 방향을 바꾼다. 속도와 경계값은 UPROPERTY로 에디터에서 바꿀 수 있게 했다.",
     "files": [

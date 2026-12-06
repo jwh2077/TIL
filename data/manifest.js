@@ -25,7 +25,7 @@ window.TIL_INDEX = {
       "date_end": null,
       "date_label": "2026-12-04",
       "title": "포트폴리오 수치 측정과 사이트 정리",
-      "summary": "포트폴리오에서 가장 약했던 수치 항목을 자동화 테스트 측정으로 보강하고, 사이트 홈과 프로젝트 상세를 정리했다.",
+      "summary": "포트폴리오에서 가장 약했던 수치 항목을 자동화 테스트 측정으로 보강하고, 사이트 홈과 프로젝트 상세를 다시 구성했다.",
       "project": "",
       "primary_topic": "project",
       "tags": [
@@ -61,7 +61,7 @@ window.TIL_INDEX = {
       "date_end": null,
       "date_label": "2026-11-24",
       "title": "Don’t Drop · 캐릭터 작업을 돌아보며",
-      "summary": "팀 회고 브로셔를 작성하며 공격할 때 걸음이 멈추던 문제와 무기 손잡이가 손에서 어긋나던 문제를 정리했다.",
+      "summary": "팀 회고 브로셔를 작성하며 공격할 때 걸음이 멈추던 문제와 무기 손잡이가 손에서 어긋나던 문제를 적었다.",
       "project": "Don’t Drop",
       "primary_topic": "unreal",
       "tags": [
@@ -134,7 +134,7 @@ window.TIL_INDEX = {
       "date_end": null,
       "date_label": "2026-11-18",
       "title": "Don’t Drop · 방어구 외형 연결과 장비·애니메이션 문제 점검",
-      "summary": "방어구 상태에 따른 외형 표시를 연결하고, LFS 무기 테이블과 장비 변경 실패를 살펴봤다. 공격 중 멈추는 다리와 회전 모션, 손에서 벗어난 무기의 확인 순서도 정리했다.",
+      "summary": "방어구 상태에 따른 외형 표시를 연결하고, LFS 무기 테이블과 장비 변경 실패를 살펴봤다. 공격 중 멈추는 다리와 회전 모션, 손에서 벗어난 무기의 확인 순서도 세웠다.",
       "project": "Don’t Drop",
       "primary_topic": "unreal",
       "tags": [
@@ -153,7 +153,7 @@ window.TIL_INDEX = {
       "date_end": null,
       "date_label": "2026-11-17",
       "title": "Don’t Drop · 가드 이동과 상하체 애니메이션 연결",
-      "summary": "가드 상태 변경 이벤트에 맞춰 이동 설정을 갱신하고 방어구 무게와 가드 제한을 함께 계산하도록 정리했다. ABP에서는 상체 가드와 하체 이동을 섞고 짧은 가드 입력의 전환 경로를 점검했다.",
+      "summary": "가드 상태 변경 이벤트에 맞춰 이동 설정을 갱신하고 방어구 무게와 가드 제한을 함께 계산하도록 했다. ABP에서는 상체 가드와 하체 이동을 섞고 짧은 가드 입력의 전환 경로를 점검했다.",
       "project": "Don’t Drop",
       "primary_topic": "unreal",
       "tags": [
@@ -173,7 +173,7 @@ window.TIL_INDEX = {
       "date_end": null,
       "date_label": "2026-11-16",
       "title": "Don’t Drop · ABP 연결과 협업용 함수 정리",
-      "summary": "ABP에서 방어 시작·유지·종료 상태와 전환 조건을 연결했다. 사용하지 않게 된 C++ 코드는 AI에 맡겨 정리하고, 다른 담당과 연결할 함수와 역할도 함께 정리했다.",
+      "summary": "ABP에서 방어 시작·유지·종료 상태와 전환 조건을 연결했다. 사용하지 않게 된 C++ 코드는 AI에 맡겨 지우고, 다른 담당과 연결할 함수와 역할도 정했다.",
       "project": "Don’t Drop",
       "primary_topic": "unreal",
       "tags": [
@@ -212,7 +212,7 @@ window.TIL_INDEX = {
       "date_end": null,
       "date_label": "2026-11-12",
       "title": "Don’t Drop · 외형 테이블 구성과 스틱맨 에셋 검토",
-      "summary": "캐릭터 외형을 데이터 테이블로 구성하고 고정 파츠와 선택 파츠, 좌우 신발을 함께 적용하는 방식을 정리했다. 스틱맨 에셋은 애니메이션 호환과 체형 표현을 살펴보며 계속 검토 중이다.",
+      "summary": "캐릭터 외형을 데이터 테이블로 구성하고 고정 파츠와 선택 파츠, 좌우 신발을 함께 적용하도록 했다. 스틱맨 에셋은 애니메이션 호환과 체형 표현을 살펴보며 계속 검토 중이다.",
       "project": "Don’t Drop",
       "primary_topic": "unreal",
       "tags": [
@@ -539,7 +539,7 @@ window.TIL_INDEX = {
       "date_end": null,
       "date_label": "2026-09-29",
       "title": "Project Priest 발표와 마무리",
-      "summary": "Project Priest 발표를 마쳤다. 적 AI와 무기 파츠를 맡았던 팀 프로젝트를 마무리했다.",
+      "summary": "적 AI와 근접·원거리 몬스터, 무기 파츠를 맡았던 Project Priest 발표를 마쳤다.",
       "project": "ProjectPriest",
       "primary_topic": "project",
       "tags": [
@@ -575,7 +575,7 @@ window.TIL_INDEX = {
       "date_label": "2026-06-12",
       "month": "2026-06",
       "title": "변수와 자료형 기초",
-      "summary": "변수는 값을 담는 공간이고 자료형은 어떤 값을 담을지 정한다.",
+      "summary": "OT를 듣고 Unreal 5.5.4를 설치한 뒤 변수와 기본 자료형을 처음 봤다.",
       "project": "Basecamp",
       "primary_topic": "cpp",
       "tags": [
@@ -594,7 +594,7 @@ window.TIL_INDEX = {
       "date_label": "2026-06-15",
       "month": "2026-06",
       "title": "Unreal Engine과 Blueprint 첫 경험",
-      "summary": "Fab에서 무료 에셋을 받아 발판을 놓고 Blueprint를 따라 해봤다.",
+      "summary": "Is Valid, Output Log, Collision을 처음 보고 Fab 무료 에셋으로 발판을 배치해 봤다.",
       "project": "Basecamp",
       "primary_topic": "unreal",
       "tags": [
@@ -612,7 +612,7 @@ window.TIL_INDEX = {
       "date_label": "2026-06-16",
       "month": "2026-06",
       "title": "플랫폼 생성과 Timer 제어",
-      "summary": "플랫폼이 생긴 뒤 일정 시간이 지나면 사라지게 만들었다.",
+      "summary": "발판이 첫 발판 기준으로 사라지던 문제를 Set Timer by Event와 Timer 초기화로 고쳤다.",
       "project": "Basecamp",
       "primary_topic": "unreal",
       "tags": [
@@ -649,7 +649,7 @@ window.TIL_INDEX = {
       "date_label": "2026-06-18",
       "month": "2026-06",
       "title": "C++ 첫 프로그램",
-      "summary": "C++로 처음 Hello World를 출력했다.",
+      "summary": "C++로 Hello World를 출력하고 변수 선언, cin 입력, if/else 학점 판정까지 써봤다.",
       "project": "Basecamp",
       "primary_topic": "cpp",
       "tags": [
@@ -669,7 +669,7 @@ window.TIL_INDEX = {
       "date_label": "2026-06-19",
       "month": "2026-06",
       "title": "C++ 기본 입출력과 조건 판단 연습",
-      "summary": "정수 두 개를 입력받아 예시와 같은 모양으로 출력하는 문제를 풀었다.",
+      "summary": "프로그래머스 기초 입출력·짝홀 문제를 풀며 <<, %, ==를 써봤다.",
       "project": "Basecamp",
       "primary_topic": "cpp",
       "tags": [
@@ -689,7 +689,7 @@ window.TIL_INDEX = {
       "date_label": "2026-06-22",
       "month": "2026-06",
       "title": "조건문과 반복문 복습",
-      "summary": "HP에 따라 사망·위험·주의·안전을 출력하고, HP가 줄어드는 상황을 for와 while로 써봤다.",
+      "summary": "&&·||·!와 비교 연산자로 HP 상태를 나누고, for·while과 break, 구구단으로 반복문을 연습했다.",
       "project": "Basecamp",
       "primary_topic": "cpp",
       "tags": [
@@ -709,7 +709,7 @@ window.TIL_INDEX = {
       "date_label": "2026-06-23",
       "month": "2026-06",
       "title": "E키 문 상호작용 구현 시도",
-      "summary": "Fab 맵과 조명을 배치하고 E키로 문을 열어보려고 했다.",
+      "summary": "발판 스폰을 바꿔 3초 뒤 다시 생기는 문을 만들었다. E키로 문을 여는 기능은 못 끝냈다.",
       "project": "Basecamp",
       "primary_topic": "unreal",
       "tags": [
@@ -728,7 +728,7 @@ window.TIL_INDEX = {
       "date_label": "2026-06-24",
       "month": "2026-06",
       "title": "E키 문 상호작용 완성",
-      "summary": "전날 못 끝냈던 E키 문 상호작용을 다시 잡았다.",
+      "summary": "Box Overlap과 CanInteract로 문 앞에서만 E키가 먹게 하고, Is Open 값에 따라 열고 닫는 각도를 고르게 했다.",
       "project": "Basecamp",
       "primary_topic": "unreal",
       "tags": [
@@ -747,7 +747,7 @@ window.TIL_INDEX = {
       "date_label": "2026-06-26",
       "month": "2026-06",
       "title": "C 언어와 Unreal Editor 기초",
-      "summary": "C 수업에서는 소스 코드가 컴파일러를 거쳐 실행 파일이 되는 흐름과 char, int를 봤다.",
+      "summary": "C 컴파일 흐름과 자료형을 보고, 언리얼에서 시작 맵과 기본 Pawn을 지정한 뒤 Fab 에셋을 배치했다.",
       "project": "FirstFPS · 첫 주 Blueprint 프로젝트",
       "primary_topic": "unreal",
       "tags": [
@@ -766,7 +766,7 @@ window.TIL_INDEX = {
       "date_label": "2026-06-29",
       "month": "2026-06",
       "title": "Enhanced Input과 C 연산자",
-      "summary": "Enhanced Input으로 이동, 시점 회전, 조준을 붙여봤다.",
+      "summary": "Enhanced Input으로 이동·시점·조준을 붙이고, C 연산자와 반복문으로 누적 합·곱·최댓값·최솟값을 구해봤다.",
       "project": "FirstFPS · 첫 주 Blueprint 프로젝트",
       "primary_topic": "unreal",
       "tags": [
@@ -786,7 +786,7 @@ window.TIL_INDEX = {
       "date_label": "2026-06-30",
       "month": "2026-06",
       "title": "FPS 발사 기능과 C 자료형",
-      "summary": "IA_Fire 입력부터 사운드, 총구 효과, 랜덤 반동, Line Trace까지 한 번에 붙여서 FPS 발사 기능을 만들었다.",
+      "summary": "Blueprint로 FPS 발사(연사·사운드·총구 효과·반동·Line Trace)를 만들고, C 자료형과 printf·scanf를 써봤다.",
       "project": "FirstFPS · 첫 주 Blueprint 프로젝트",
       "primary_topic": "unreal",
       "tags": [
@@ -807,7 +807,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-01",
       "month": "2026-07",
       "title": "HUD와 함수 개념",
-      "summary": "화면에 탄약과 체력을 표시하는 HUD를 만들고, 적이 플레이어를 감지해서 따라오다가 가까워지면 자폭하는 흐름까지 붙였다.",
+      "summary": "탄약·체력 HUD와 플레이어를 쫓아와 자폭하는 적을 만들고, C 함수 개념을 처음 봤다.",
       "project": "FirstFPS · 첫 주 Blueprint 프로젝트",
       "primary_topic": "unreal",
       "tags": [
@@ -827,7 +827,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-03",
       "month": "2026-07",
       "title": "아이템과 게임 진행 기능",
-      "summary": "기존 FPS 프로젝트에 회복·탄약 아이템, 제한 시간, 게임 클리어와 게임 오버 UI, 남은 몬스터 수를 추가했다.",
+      "summary": "FPS에 회복·탄약 아이템, 제한 시간, 클리어·게임 오버 UI, 남은 몬스터 수를 붙였다.",
       "project": "FirstFPS · 첫 주 Blueprint 프로젝트",
       "primary_topic": "unreal",
       "tags": [
@@ -845,7 +845,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-03",
       "month": "2026-07",
       "title": "Actor 배치와 아이템 Spawner",
-      "summary": "맵에 Actor를 배치하고 Reload와 Item Spawner를 붙이면서 첫 주 FPS 프로젝트를 마무리했다.",
+      "summary": "맵에 Actor를 배치하고 장전과 Item Spawner를 만들어 첫 주 FPS를 마무리했다.",
       "project": "FirstFPS · 첫 주 Blueprint 프로젝트",
       "primary_topic": "unreal",
       "tags": [
@@ -863,7 +863,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-06",
       "month": "2026-07",
       "title": "C 배열과 포인터",
-      "summary": "배열과 포인터를 보면서 값과 주소를 나눠 적었다.",
+      "summary": "C 배열·함수·포인터를 다시 보며 값과 주소를 나눠 적고, C++ cin·cout·getline을 써봤다.",
       "project": "C / C++ 기초 학습",
       "primary_topic": "memory",
       "tags": [
@@ -884,7 +884,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-07",
       "month": "2026-07",
       "title": "스탯 배열과 입력 검증",
-      "summary": "HP, MP, 공격력, 방어력을 배열에 넣고 하나씩 입력받았다.",
+      "summary": "스탯 배열에 값을 입력받고 0 이하는 다시 받게 했지만, 문자를 넣으면 정상 동작하지 않는 문제가 남았다.",
       "project": "C / C++ 기초 학습",
       "primary_topic": "memory",
       "tags": [
@@ -905,7 +905,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-08",
       "month": "2026-07",
       "title": "입력 검증과 포인터·참조 실습",
-      "summary": "스탯 50포인트를 나눠 넣는 프로그램에서 입력을 검사하는 부분을 ValidateInput 함수로 뺐다.",
+      "summary": "스탯 50포인트 배분 프로그램의 입력 검사를 ValidateInput으로 빼고, cin.fail·clear·ignore로 문자 입력을 걸렀다.",
       "project": "C / C++ 기초 학습",
       "primary_topic": "memory",
       "tags": [
@@ -926,7 +926,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-09",
       "month": "2026-07",
       "title": "클래스와 객체지향 기초",
-      "summary": "class 안에 변수와 함수를 묶고 객체를 만들어봤다.",
+      "summary": "class로 데이터와 함수를 묶고 접근 제어, getter·setter, 생성자를 써봤다.",
       "project": "C / C++ 기초 학습",
       "primary_topic": "oop",
       "tags": [
@@ -945,7 +945,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-10",
       "month": "2026-07",
       "title": "스택·힙과 동적 메모리",
-      "summary": "스택과 힙, new와 delete를 정리했다.",
+      "summary": "스택·힙과 new/delete, 댕글링 포인터·메모리 누수를 봤다. 스마트 포인터와 복사는 이해하지 못한 채 적었다.",
       "project": "C / C++ 기초 학습",
       "primary_topic": "memory",
       "tags": [
@@ -965,7 +965,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-12 ~ 2026-07-13",
       "month": "2026-07",
       "title": "함수 오버로딩과 타입 변환",
-      "summary": "같은 이름의 함수를 매개변수의 자료형이나 개수에 따라 나누는 오버로딩을 정리했다.",
+      "summary": "함수 오버로딩과 호출 순서(정확한 일치 → 승격 → 표준 변환 → 사용자 정의 변환)를 적고 함수 템플릿을 처음 봤다.",
       "project": "개인 TextRPG",
       "primary_topic": "oop",
       "tags": [
@@ -986,7 +986,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-14",
       "month": "2026-07",
       "title": "Player 포인터와 직업 선택",
-      "summary": "직업을 선택하면 Warrior, Magician, Thief, Archer 중 하나를 new로 만들고 Player*에 넣었다.",
+      "summary": "직업 선택에 따라 직업 객체를 new로 만들어 Player*에 넣고, 이를 위해 Player에 넣었던 함수를 main으로 다시 꺼냈다.",
       "project": "개인 TextRPG",
       "primary_topic": "oop",
       "tags": [
@@ -1008,7 +1008,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-15",
       "month": "2026-07",
       "title": "JobSelection과 상속·다형성 적용",
-      "summary": "JobSelection에서 고른 직업 객체를 Player*로 반환하도록 바꿨다.",
+      "summary": "JobSelection이 직업 객체를 Player*로 돌려주게 바꾸고, 안내 문구도 입력받은 이름을 쓰게 했다.",
       "project": "개인 TextRPG",
       "primary_topic": "oop",
       "tags": [
@@ -1030,7 +1030,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-16",
       "month": "2026-07",
       "title": "함수 템플릿과 템플릿 클래스",
-      "summary": "template <typename T>로 배열 출력 함수와 값 교환 함수를 써봤다.",
+      "summary": "함수 템플릿으로 배열 출력·값 교환 함수를 만들고, Array 템플릿 클래스의 객체 생성 문법에서 실수했다.",
       "project": "개인 TextRPG",
       "primary_topic": "oop",
       "tags": [
@@ -1051,7 +1051,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-17",
       "month": "2026-07",
       "title": "STL과 vector 기초",
-      "summary": "vector에 값을 넣고 push_back, pop_back, size, erase를 써봤다.",
+      "summary": "STL 구성과 vector의 추가·삭제·크기 확인을 처음 써보고, 2차원 vector와 map을 이어서 봤다.",
       "project": "개인 TextRPG",
       "primary_topic": "stl",
       "tags": [
@@ -1113,7 +1113,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-29",
       "month": "2026-07",
       "title": "팀 TextRPG 시작과 Logger 구조",
-      "summary": "팀 TextRPG를 시작하면서 변수 이름과 코드 스타일을 맞췄다.",
+      "summary": "Google C++ Style Guide로 이름 규칙을 정하고, main 구성과 게임 전체 흐름을 팀과 논의했다.",
       "project": "팀 TextRPG",
       "primary_topic": "project",
       "tags": [
@@ -1134,7 +1134,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-30",
       "month": "2026-07",
       "title": "Logger와 게임 데이터 집계",
-      "summary": "Logger에 전투와 아이템, 골드 기록을 모으도록 연결했다.",
+      "summary": "Logger 기록을 연결하고, 브랜치 흐름을 맞추고, 콘솔 한글 깨짐을 UTF-8 설정으로 고쳤다.",
       "project": "팀 TextRPG",
       "primary_topic": "project",
       "tags": [
@@ -1156,7 +1156,7 @@ window.TIL_INDEX = {
       "date_label": "2026-07-31",
       "month": "2026-07",
       "title": "Shop과 unique_ptr을 이용한 Item 관리",
-      "summary": "상점에서 아이템을 구매해 인벤토리에 넣는 부분을 만들었다.",
+      "summary": "상점 구매를 인벤토리와 연결하고 Item을 std::unique_ptr로 관리했다. 판매까지는 끝내지 못했다.",
       "project": "팀 TextRPG",
       "primary_topic": "project",
       "tags": [
@@ -1179,7 +1179,7 @@ window.TIL_INDEX = {
       "date_label": "2026-08-03",
       "month": "2026-08",
       "title": "Shop과 Item 구조 리팩터링",
-      "summary": "상점과 아이템을 나눠 Item 클래스를 따로 두고 std::unique_ptr<Item>으로 관리했다.",
+      "summary": "Item 클래스를 상점에서 떼어 std::unique_ptr<Item>으로 관리하고, 판매 기능을 이어서 고쳤다.",
       "project": "팀 TextRPG",
       "primary_topic": "project",
       "tags": [
@@ -1203,7 +1203,7 @@ window.TIL_INDEX = {
       "date_label": "2026-08-05",
       "month": "2026-08",
       "title": "팀 프로젝트 협업과 Git 경험 회고",
-      "summary": "첫 팀 프로젝트를 마쳤다.",
+      "summary": "첫 팀 프로젝트를 마치고 KPT 회고를 남겼다.",
       "project": "팀 TextRPG",
       "primary_topic": "project",
       "tags": [
@@ -1224,7 +1224,7 @@ window.TIL_INDEX = {
       "date_label": "2026-08-10",
       "month": "2026-08",
       "title": "Unreal C++ AItem 헤더 구조",
-      "summary": "AActor를 상속받는 AItem 클래스를 만들고 Item.h에 변수와 함수를 선언했다.",
+      "summary": "AItem 헤더에서 include 순서, 로그 카테고리, 컴포넌트 변수, 생명주기 함수 선언을 봤다.",
       "project": null,
       "primary_topic": "unreal",
       "tags": [
@@ -1244,7 +1244,7 @@ window.TIL_INDEX = {
       "date_label": "2026-08-12",
       "month": "2026-08",
       "title": "Unreal C++ Item 액터 이동과 매크로",
-      "summary": "Item이 회전하면서 위아래로 움직이게 했다.",
+      "summary": "Item이 회전하며 위아래로 움직이게 만들고, 여러 Item이 한곳으로 모이던 원인을 BeginPlay에서 찾았다.",
       "project": null,
       "primary_topic": "unreal",
       "tags": [
@@ -1265,7 +1265,7 @@ window.TIL_INDEX = {
       "date_label": "2026-09-04",
       "month": "2026-09",
       "title": "적 캐릭터와 AI 컨트롤러의 기본 구조",
-      "summary": "EnemyCharacter를 만들고 근거리와 원거리 적 클래스를 나눴다.",
+      "summary": "근거리·원거리 적 클래스를 나누고 몬스터를 제어할 MonsterAIController를 추가했다.",
       "project": "ProjectPriest",
       "primary_topic": "unreal",
       "tags": [
@@ -1282,7 +1282,7 @@ window.TIL_INDEX = {
       "date_label": "2026-09-07",
       "month": "2026-09",
       "title": "Behavior Tree와 Blackboard로 AI 흐름 연결",
-      "summary": "몬스터용 Behavior Tree와 Blackboard를 추가하고 MonsterAIController의 시작 코드와 연결했다.",
+      "summary": "Behavior Tree와 Blackboard로 몬스터 AI의 시작 부분을 붙였다.",
       "project": "ProjectPriest",
       "primary_topic": "unreal",
       "tags": [
@@ -1299,7 +1299,7 @@ window.TIL_INDEX = {
       "date_label": "2026-09-08",
       "month": "2026-09",
       "title": "순찰 위치 찾기와 시야로 플레이어 감지",
-      "summary": "랜덤 순찰 위치를 찾는 Task를 추가했다.",
+      "summary": "랜덤 순찰 Task를 추가하고, 플레이어 감지를 AI Perception 시각 감지로 바꿨다.",
       "project": "ProjectPriest",
       "primary_topic": "unreal",
       "tags": [
@@ -1316,7 +1316,7 @@ window.TIL_INDEX = {
       "date_label": "2026-09-09",
       "month": "2026-09",
       "title": "플레이어 추적과 추적 실패 이후 행동",
-      "summary": "플레이어를 추적하고 놓쳤을 때 처리하는 부분을 추가했다.",
+      "summary": "플레이어 추적과 놓쳤을 때 처리, TakeDamage를 연결하고 uproject 충돌을 풀어 병합했다.",
       "project": "ProjectPriest",
       "primary_topic": "unreal",
       "tags": [
@@ -1333,7 +1333,7 @@ window.TIL_INDEX = {
       "date_label": "2026-09-10 ~ 2026-09-11",
       "month": "2026-09",
       "title": "몬스터 공격 사거리와 근거리 피해 판정",
-      "summary": "몬스터의 공격 가능 거리를 검사하는 Decorator와 공격 함수를 만들었다.",
+      "summary": "공격 거리 Decorator와 공격 함수를 만들고, 다음 날 양손 충돌 영역으로 근거리 피해를 보강했다.",
       "project": "ProjectPriest",
       "primary_topic": "unreal",
       "tags": [
@@ -1350,7 +1350,7 @@ window.TIL_INDEX = {
       "date_label": "2026-09-14",
       "month": "2026-09",
       "title": "몬스터 스탯 DataTable 전환과 사망 처리",
-      "summary": "몬스터 생성자에 박아둔 체력과 공격력 값을 DataTable 행으로 옮겼다.",
+      "summary": "몬스터 수치를 생성자에서 DataTable 행으로 옮기고, 사망 처리와 아이템 드롭을 이어서 작업했다.",
       "project": "ProjectPriest",
       "primary_topic": "unreal",
       "tags": [
@@ -1367,7 +1367,7 @@ window.TIL_INDEX = {
       "date_label": "2026-09-15",
       "month": "2026-09",
       "title": "몬스터 사망 후 이동을 멈추도록 수정",
-      "summary": "몬스터가 죽은 뒤에도 움직이는 문제 때문에 Die의 제어 코드를 바꿨다.",
+      "summary": "죽은 몬스터가 계속 움직이던 문제와, 원거리 몬스터가 눈앞에서 공격하던 문제를 고쳤다.",
       "project": "ProjectPriest",
       "primary_topic": "unreal",
       "tags": [
@@ -1384,7 +1384,7 @@ window.TIL_INDEX = {
       "date_label": "2026-09-17 ~ 2026-09-18",
       "month": "2026-09",
       "title": "파츠 정보를 DataTable과 GameInstance에 보관",
-      "summary": "기존 Attachment 구조를 정리하고 PartData, PartInstance, PartManager와 파츠 DataTable을 추가했다.",
+      "summary": "인벤토리가 모든 역할을 맡지 않도록 파츠 구조를 PartData·PartInstance·PartManager로 나눴다.",
       "project": "ProjectPriest",
       "primary_topic": "unreal",
       "tags": [
@@ -1401,7 +1401,7 @@ window.TIL_INDEX = {
       "date_label": "2026-09-21 ~ 2026-09-23",
       "month": "2026-09",
       "title": "파츠 참조와 근접 공격 연결",
-      "summary": "GameInstance에서 파츠 객체를 찾는 흐름을 다시 보고, 몬스터의 공격 범위와 Anim Notify에서 피해를 주는 코드를 연결했다.",
+      "summary": "파츠 참조를 GameInstance에서 PartSubsystem으로 합치고, 근접 몬스터의 공격 범위와 Notify 피해를 연결했다.",
       "project": "ProjectPriest",
       "primary_topic": "unreal",
       "tags": [
@@ -1421,7 +1421,7 @@ window.TIL_INDEX = {
       "date_label": "2026-09-24",
       "month": "2026-09",
       "title": "Behavior Tree 구성요소 역할 나누기",
-      "summary": "Behavior Tree 안의 Composite, Task, Decorator, Service를 나누고 AI Perception과 Blackboard가 연결되는 위치를 정리했다.",
+      "summary": "Behavior Tree 안의 Composite, Task, Decorator, Service를 나누고 AI Perception과 Blackboard가 연결되는 위치를 봤다.",
       "project": "ProjectPriest",
       "primary_topic": "unreal",
       "tags": [
@@ -1461,7 +1461,7 @@ window.TIL_INDEX = {
       "date_label": "2026-08-02",
       "month": "2026-08",
       "title": "아이템 판매 기능 추가",
-      "summary": "구매만 있던 상점에 아이템 판매를 추가했다.",
+      "summary": "상점에 판매를 추가하고 구매·판매 화면과 인벤토리 표시를 나눴다. 판매 수정은 다음 날까지 이어졌다.",
       "project": "팀 TextRPG",
       "primary_topic": "project",
       "tags": [
@@ -1478,7 +1478,7 @@ window.TIL_INDEX = {
       "date_label": "2026-08-10 ~ 2026-09-02 · 관련 수업·프로젝트 기간",
       "month": "project-period",
       "title": "Unreal 빌드와 매크로 수업 메모",
-      "summary": "Unreal 수업에서 Build.cs, UBT와 UHT, 매크로, 리플렉션, GC를 봤다.",
+      "summary": "Unreal 분반 수업에서 리플렉션, UBT·UHT, GC를 보고 UCLASS·UPROPERTY의 역할을 적었다.",
       "project": null,
       "primary_topic": "unreal",
       "tags": [],
@@ -1492,7 +1492,7 @@ window.TIL_INDEX = {
       "date_label": "2026-09-04 ~ 2026-09-25 · 관련 프로젝트 기간",
       "month": "project-period",
       "title": "인벤토리·파츠·무기의 역할 분리 고민",
-      "summary": "인벤토리가 파츠 보관부터 장착, 슬롯 확인과 스탯 적용까지 전부 맡아도 될지 고민했다.",
+      "summary": "파츠 시스템을 설계하다 인벤토리가 보관부터 장착·적용까지 다 맡으면 역할이 섞인다고 보고, 보관과 장착·적용을 나누기로 했다.",
       "project": "ProjectPriest",
       "primary_topic": "oop",
       "tags": [],
@@ -1506,7 +1506,7 @@ window.TIL_INDEX = {
       "date_label": "2026-08-01",
       "month": "2026-08",
       "title": "아이템 가격과 판매 화면",
-      "summary": "아이템 구매 가격을 판매 가격의 3배로 바꿨다.",
+      "summary": "아이템 가치를 판매가 기준으로 잡고 구매 가격을 3배로 바꾼 뒤, 판매창을 어디에 둘지 고민했다.",
       "project": "팀 TextRPG",
       "primary_topic": "project",
       "tags": [],
@@ -1520,7 +1520,7 @@ window.TIL_INDEX = {
       "date_label": "2026-08-18 ~ 2026-08-23",
       "month": "2026-08",
       "title": "CH3 개인 프로젝트 · 입력과 아이템 구조",
-      "summary": "캐릭터 이동과 카메라, 움직이는 Item 액터를 만든 뒤 코인·회복·지뢰 아이템까지 늘렸다.",
+      "summary": "이동·카메라와 코인·회복·지뢰 아이템을 만들고, 공통 부분을 BaseItem과 ItemInterface로 묶었다.",
       "project": "챕터 3 개인 프로젝트",
       "primary_topic": "unreal",
       "tags": [
@@ -1539,7 +1539,7 @@ window.TIL_INDEX = {
       "date_label": "2026-08-25 ~ 2026-08-30",
       "month": "2026-08",
       "title": "CH3 개인 프로젝트 · 게임 진행과 HUD 연결",
-      "summary": "아이템 스폰과 체력 처리에 점수, 레벨 진행, HUD, 메뉴 전환을 연결했다.",
+      "summary": "확률 스폰, GameState 타이머, HUD와 메뉴를 연결해 게임 한 판의 흐름으로 묶었다.",
       "project": "챕터 3 개인 프로젝트",
       "primary_topic": "unreal",
       "tags": [
@@ -1558,7 +1558,7 @@ window.TIL_INDEX = {
       "date_label": "2026-09-02",
       "month": "2026-09",
       "title": "CH3 개인 프로젝트 · 웨이브 추가",
-      "summary": "레벨 전체 시간과 웨이브 시간을 따로 두고 한 레벨 안에서 여러 웨이브가 이어지게 바꿨다.",
+      "summary": "웨이브 시간을 레벨 시간과 나누고, 시간이 끝나거나 코인을 다 모으면 같은 EndWave로 들어가게 했다.",
       "project": "챕터 3 개인 프로젝트",
       "primary_topic": "unreal",
       "tags": [
@@ -1577,7 +1577,7 @@ window.TIL_INDEX = {
       "date_label": "2026-08-10 ~ 2026-09-02 · 관련 프로젝트 기간",
       "month": "project-period",
       "title": "CH3_1 · 이동·회전 액터 실습",
-      "summary": "MovingActor와 UpActor를 만들고 SceneRoot 아래 StaticMeshComp를 붙였다.",
+      "summary": "MovingActor는 X축 왕복, UpActor는 회전하게 만들고 속도·경계값을 UPROPERTY로 열었다.",
       "project": "챕터 3 개인 프로젝트",
       "primary_topic": "unreal",
       "tags": [
@@ -1596,7 +1596,7 @@ window.TIL_INDEX = {
       "date_label": "2026-08-10 ~ 2026-09-02 · 관련 프로젝트 기간",
       "month": "project-period",
       "title": "CH3_2 · Pawn 입력과 드론·카메라 분리",
-      "summary": "직접 움직이는 Pawn에서 시작해 카메라 Yaw를 기준으로 이동하는 Drone으로 확장했다.",
+      "summary": "Pawn 이동에서 시작해 카메라 Yaw 기준으로 움직이고 FInterpTo로 기울어지는 Drone까지 만들었다.",
       "project": "챕터 3 개인 프로젝트",
       "primary_topic": "unreal",
       "tags": [
@@ -1614,7 +1614,7 @@ window.TIL_INDEX = {
       "date_end": null,
       "date_label": "2026-10-01",
       "title": "CH4 멀티플레이 발제와 SourceTree 사용",
-      "summary": "CH4 발제를 들으며 서버와 클라이언트의 역할을 정리했다. SourceTree로 TIL을 업로드하고 강의 자료의 브랜치를 오가 봤다.",
+      "summary": "CH4 발제를 들으며 서버와 클라이언트가 맡을 일을 나눠 봤다. SourceTree로 TIL을 업로드하고 강의 자료의 브랜치를 오가 봤다.",
       "project": "개인 공부",
       "primary_topic": "unreal",
       "tags": [
@@ -1714,7 +1714,7 @@ window.TIL_INDEX = {
       "date_end": null,
       "date_label": "2026-10-08",
       "title": "ChatX · NetMode에서 NetRole로 이어 보기",
-      "summary": "월드를 구분하는 NetMode와 액터의 역할을 나타내는 NetRole을 이어서 봤다. LocalRole과 RemoteRole, 두 Proxy의 차이는 아직 헷갈렸다.",
+      "summary": "월드를 구분하는 NetMode와 액터의 역할을 나타내는 NetRole을 이어서 보고, LocalRole·RemoteRole과 두 Proxy를 나눠 적었다.",
       "project": "ChatX",
       "primary_topic": "unreal",
       "activity": "personal",

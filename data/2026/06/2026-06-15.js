@@ -11,8 +11,8 @@ window.TIL_FILES["data/2026/06/2026-06-15.js"] = [
       "Blueprint",
       "실습"
     ],
-    "study_content": "Fab에서 무료 에셋을 받아 발판을 놓고 Blueprint를 따라 해봤다. Is Valid, Output Log, Collision도 처음 봤다.",
-    "learning_process": "아직 노드가 왜 그렇게 동작하는지는 잘 몰랐다. 일단 직접 배치하면서 어떤 기능이 있는지 보는 정도였다.",
+    "study_content": "Is Valid(유효한지 검사), Output Log(로그 확인), Collision(충돌)을 처음 봤다. Fab은 에셋과 UI를 사고파는 곳이라고 적고, 무료 에셋을 받아 발판을 배치해 봤다.",
+    "learning_process": "에디터에서 오브젝트와 에셋을 직접 놓아 보면서 기본 사용법을 따라 했다. 이때는 발판과 Unreal의 기본 구조를 정확히 이해하지 못했다.",
     "code_reference": null,
     "related_topics": [
       "Actor",
@@ -27,9 +27,15 @@ window.TIL_FILES["data/2026/06/2026-06-15.js"] = [
       "Velog"
     ],
     "primary_topic": "unreal",
-    "summary": "Fab에서 무료 에셋을 받아 발판을 놓고 Blueprint를 따라 해봤다.",
+    "summary": "Is Valid, Output Log, Collision을 처음 보고 Fab 무료 에셋으로 발판을 배치해 봤다.",
     "date_start": "2026-06-15",
     "date_label": "2026-06-15",
-    "activity": "study"
+    "activity": "study",
+    "images": [
+      {
+        "url": "https://velog.velcdn.com/images/jwh4410/post/2067e7a2-e8dc-48af-b4b8-611268d30c1b/image.png",
+        "caption": "Fab 화면"
+      }
+    ]
   }
 ];

@@ -47,7 +47,7 @@ window.TIL_FILES["data/2026/06/2026-06-24.js"] = [
       "Velog"
     ],
     "primary_topic": "unreal",
-    "summary": "전날 못 끝냈던 E키 문 상호작용을 다시 잡았다.",
+    "summary": "Box Overlap과 CanInteract로 문 앞에서만 E키가 먹게 하고, Is Open 값에 따라 열고 닫는 각도를 고르게 했다.",
     "date_start": "2026-06-24",
     "date_label": "2026-06-24",
     "references": [],

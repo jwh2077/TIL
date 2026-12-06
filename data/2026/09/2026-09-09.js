@@ -12,9 +12,9 @@ window.TIL_FILES["data/2026/09/2026-09-09.js"] = [
     "date_basis": "Git 커밋 작성일",
     "date": "2026-09-09",
     "title": "플레이어 추적과 추적 실패 이후 행동",
-    "summary": "플레이어를 추적하고 놓쳤을 때 처리하는 부분을 추가했다.",
-    "study_content": "플레이어를 추적하고 놓쳤을 때 처리하는 부분을 추가했다. 적 캐릭터에는 TakeDamage도 연결했다.",
-    "learning_process": "순찰 Task, 전투 Service와 Controller를 함께 수정하면서 감지에 실패했을 때 Blackboard 값도 바뀌도록 다뤘다.",
+    "summary": "플레이어 추적과 놓쳤을 때 처리, TakeDamage를 연결하고 uproject 충돌을 풀어 병합했다.",
+    "study_content": "플레이어를 추적하고 놓쳤을 때 처리하는 부분을 추가했다. 적 캐릭터에는 TakeDamage도 연결했다.\n\n이날 아침에는 ProjectPriest.uproject에서 난 충돌을 풀고 병합했다. 충돌한 내용을 모두 넣었다가 충돌 표시를 지우고, 빠진 쉼표를 고치는 커밋 세 개가 남아 있다.",
+    "learning_process": "순찰 Task, 전투 Service와 Controller를 함께 수정하면서 감지에 실패했을 때 Blackboard 값도 바뀌도록 다뤘다.\n\n작업 메모에는 발견 → 위치 저장 → 추적 → 실패하면 마지막 발견 위치를 기준으로 일정 횟수 순찰 → 복귀 흐름을 적고, 추적 실패 쪽을 완료로 표시했다. 시야 설정 값도 이날 바꿨다.",
     "commits": [
       "ef7f6f2",
       "44d1c91",

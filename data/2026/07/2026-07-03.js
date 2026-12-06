@@ -44,7 +44,7 @@ window.TIL_FILES["data/2026/07/2026-07-03.js"] = [
       "사용자 확인: 첫 주 Blueprint 프로젝트는 FirstFPS"
     ],
     "primary_topic": "unreal",
-    "summary": "기존 FPS 프로젝트에 회복·탄약 아이템, 제한 시간, 게임 클리어와 게임 오버 UI, 남은 몬스터 수를 추가했다.",
+    "summary": "FPS에 회복·탄약 아이템, 제한 시간, 클리어·게임 오버 UI, 남은 몬스터 수를 붙였다.",
     "date_start": "2026-07-03",
     "date_label": "2026-07-03",
     "references": [
@@ -68,7 +68,7 @@ window.TIL_FILES["data/2026/07/2026-07-03.js"] = [
       "실습"
     ],
     "study_content": "맵에 Actor를 배치하고 Reload와 Item Spawner를 붙이면서 첫 주 FPS 프로젝트를 마무리했다.",
-    "learning_process": "Reload 입력이 들어오면 남은 탄약을 확인해 장전되도록 연결했다. Item Spawner에서는 정해둔 위치에 아이템을 생성하고, 획득된 뒤 다시 나올 수 있게 흐름을 만들었다.",
+    "learning_process": "맵에 액터를 배치하고, 장전 기능과 아이템 스포너를 만들었다. 플레이 영상 링크도 함께 남겼다.",
     "questions": [],
     "mistakes_or_difficulties": [],
     "code_reference": null,
@@ -99,13 +99,17 @@ window.TIL_FILES["data/2026/07/2026-07-03.js"] = [
       "사용자 확인: 첫 주 Blueprint 프로젝트는 FirstFPS"
     ],
     "primary_topic": "unreal",
-    "summary": "맵에 Actor를 배치하고 Reload와 Item Spawner를 붙이면서 첫 주 FPS 프로젝트를 마무리했다.",
+    "summary": "맵에 Actor를 배치하고 장전과 Item Spawner를 만들어 첫 주 FPS를 마무리했다.",
     "date_start": "2026-07-03",
     "date_label": "2026-07-03",
     "references": [
       {
         "label": "FirstFPS 원본 저장소",
         "url": "https://github.com/jwh2077/FirstFPS"
+      },
+      {
+        "label": "FirstFPS 플레이 영상",
+        "url": "https://youtu.be/QkZXdj-Wmzo"
       }
     ],
     "repository_verification": "사용자가 제공한 저장소 연결 정보 기준. 로컬 FirstFPS 경로를 현재 읽을 수 없어 Git 이력과 Blueprint 노드·실행 결과는 대조하지 않았다.",

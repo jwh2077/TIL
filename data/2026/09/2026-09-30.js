@@ -18,7 +18,7 @@ window.TIL_FILES["data/2026/09/2026-09-30.js"] = [
       "돌아보기"
     ],
     "summary": "적 AI와 무기 파츠를 만들면서 막혔던 부분과 팀원과 연결했던 작업을 돌아봤다.",
-    "study_content": "어제 발표를 마친 Project Priest를 돌아봤다. 적 AI의 행동을 연결하면서 막혔던 부분, 프레임에 따라 달라졌던 공격 판정, 팀원의 UI에 파츠 데이터를 연결했던 과정을 정리했다.\n\n공부와 구현을 함께 진행하며 시간이 부족했던 점도 남겼다. 자세한 내용은 프로젝트 돌아보기에 모아뒀다.",
+    "study_content": "어제 발표를 마친 Project Priest를 돌아봤다. 적 AI의 행동을 연결하면서 막혔던 부분, 프레임에 따라 달라졌던 공격 판정, 팀원의 UI에 파츠 데이터를 연결했던 과정을 돌아봤다.\n\n공부와 구현을 함께 진행하며 시간이 부족했던 점도 남겼다. 자세한 내용은 프로젝트 돌아보기에 모아뒀다.",
     "repository": "https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project",
     "references": [
       {

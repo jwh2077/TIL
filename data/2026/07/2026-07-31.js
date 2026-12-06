@@ -33,7 +33,7 @@ window.TIL_FILES["data/2026/07/2026-07-31.js"] = [
       "팀 작업 기록"
     ],
     "primary_topic": "project",
-    "summary": "상점에서 아이템을 구매해 인벤토리에 넣는 부분을 만들었다.",
+    "summary": "상점 구매를 인벤토리와 연결하고 Item을 std::unique_ptr로 관리했다. 판매까지는 끝내지 못했다.",
     "date_start": "2026-07-31",
     "date_label": "2026-07-31",
     "activity": "team"

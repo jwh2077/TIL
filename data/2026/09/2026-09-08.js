@@ -12,9 +12,9 @@ window.TIL_FILES["data/2026/09/2026-09-08.js"] = [
     "date_basis": "Git 커밋 작성일",
     "date": "2026-09-08",
     "title": "순찰 위치 찾기와 시야로 플레이어 감지",
-    "summary": "랜덤 순찰 위치를 찾는 Task를 추가했다.",
+    "summary": "랜덤 순찰 Task를 추가하고, 플레이어 감지를 AI Perception 시각 감지로 바꿨다.",
     "study_content": "랜덤 순찰 위치를 찾는 Task를 추가했다. 플레이어 감지는 거리 검사에서 AI Perception의 시각 감지로 바꿨다.",
-    "learning_process": "시각 설정을 넣고 감지 이벤트에서 플레이어 참조를 갱신하도록 작성했다.",
+    "learning_process": "시각 설정을 넣고 감지 이벤트에서 플레이어 참조를 갱신하도록 작성했다.\n\n작업 메모에는 순찰 반경과 스폰된 위치를 기준점으로 삼는 기본 순찰을 완료로 표시해 뒀다.",
     "commits": [
       "3e4d906",
       "edecb38",

@@ -12,7 +12,7 @@ window.TIL_FILES["data/2026/09/2026-09-07.js"] = [
     "date_basis": "Git 커밋 작성일",
     "date": "2026-09-07",
     "title": "Behavior Tree와 Blackboard로 AI 흐름 연결",
-    "summary": "몬스터용 Behavior Tree와 Blackboard를 추가하고 MonsterAIController의 시작 코드와 연결했다.",
+    "summary": "Behavior Tree와 Blackboard로 몬스터 AI의 시작 부분을 붙였다.",
     "study_content": "몬스터용 Behavior Tree와 Blackboard를 추가하고 MonsterAIController의 시작 코드와 연결했다.",
     "commits": [
       "90a9efa"
