@@ -1,12 +1,127 @@
 window.TIL_INDEX = {
   "records": [
     {
+      "id": "20261209-final-boss-resource",
+      "date": "2026-12-09",
+      "date_end": null,
+      "date_label": "2026-12-09",
+      "title": "최종 프로젝트 · 보스 패턴 구현과 자원 드롭",
+      "summary": "보스 패턴을 구현해 실제 게임 맵에서 확인하고 PR #75를 병합했다. 자원 드롭·줍기를 만든 뒤 PR을 실수로 병합해 바로 보고했다.",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "GAS",
+        "AI",
+        "Git"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-09.js"
+    },
+    {
+      "id": "20261210-final-m0-shipping-test",
+      "date": "2026-12-10",
+      "date_end": null,
+      "date_label": "2026-12-10",
+      "title": "최종 프로젝트 · M0 Shipping 빌드 테스트",
+      "summary": "M0 Shipping 빌드를 직접 실행해 보고 버그 네 건과 확인 요청 한 건을 제보했다. 이날로 M0 작업이 끝났다.",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "테스트"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-10.js"
+    },
+    {
+      "id": "20261208-final-gas-boss",
+      "date": "2026-12-08",
+      "date_end": null,
+      "date_label": "2026-12-08",
+      "title": "최종 프로젝트 · 적 찾기 연결, 분노, 보스 패턴 설계",
+      "summary": "번호로 적을 찾는 함수와 적 분노를 만들어 PR 두 개를 병합했고, 보스 패턴을 행동 부품 구조로 설계했다. GAS 공부용 전달사항도 만들었다.",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "GAS",
+        "AI"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-08.js"
+    },
+    {
+      "id": "20261207-final-enemy-ai-wave",
+      "date": "2026-12-07",
+      "date_end": null,
+      "date_label": "2026-12-07",
+      "title": "최종 프로젝트 · 적 AI PR과 던전 웨이브 구현",
+      "summary": "적 공통 AI를 독립 검토로 보강해 PR을 올렸고, 던전 웨이브를 구현해 등장 위치 문제를 CR로 정리한 뒤 PR #50을 dev에 병합했다.",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "AI",
+        "테스트",
+        "Git"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-07.js"
+    },
+    {
+      "id": "20261206-final-enemy-ai",
+      "date": "2026-12-06",
+      "date_end": null,
+      "date_label": "2026-12-06",
+      "title": "최종 프로젝트 · 적 공통 AI 설계를 정하고 구현하기",
+      "summary": "컨트롤러 없는 적 폰과 두뇌 인터페이스, NavMesh 경로로 구조를 정하고, 공격 예고는 문서 시안으로 남긴 뒤 묶음 단위로 구현했다.",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "AI",
+        "GAS",
+        "NavMesh"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-06.js"
+    },
+    {
+      "id": "20261205-final-enemy-ai-questions",
+      "date": "2026-12-05",
+      "date_end": null,
+      "date_label": "2026-12-05",
+      "title": "최종 프로젝트 · 적 AI 구조를 정하기 전에 물어본 것들",
+      "summary": "적 공통 AI 티켓을 시작하면서 비헤이비어 트리 없이 상태를 코드로 처리하는 안, 컨트롤러 없는 폰, GAS의 역할을 하나씩 물어봤다.",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "AI",
+        "GAS"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-05.js"
+    },
+    {
       "id": "20261204-dont-drop-customization",
       "date": "2026-12-04",
       "date_end": null,
       "date_label": "2026-12-04",
       "title": "Don’t Drop · 캐릭터 외형 커스터마이징 이어서 만들기",
-      "summary": "모자와 표정을 고르는 외형 선택 UI를 만들고, 방어구 색을 데이터 테이블에서 정하도록 바꿨다. Tripo API로 캐릭터 부위를 만드는 스크립트도 준비했다.",
+      "summary": "모자와 표정을 고르는 외형 선택 UI를 만들고, 방어구 색을 데이터 테이블에서 정하도록 바꿨다. Tripo API로 캐릭터 부위를 만드는 스크립트를 준비하고, 밸런스 변경 뒤 낡아 있던 회전 공격 테스트도 고쳤다.",
       "project": "Don’t Drop",
       "primary_topic": "unreal",
       "tags": [
