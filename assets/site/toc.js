@@ -21,7 +21,7 @@
     const pageTitle=content.querySelector('h1,#detailTitle');if(pageTitle)document.title=pageTitle.textContent+' · 게임 클라이언트 포트폴리오';
     const headings=[...content.querySelectorAll('.project-section>h2,.work-block>h3,.team-work-heading,.material-section>h2,.material-section>.vector-demo-heading>h2,.material-section>h3,.note-body>h3,.section>h3,.related>h3')];
     if(headings.length<(content.id==='libraryPage'?2:3))return;
-    toc.hidden=false;toc.open=!matchMedia('(max-width:800px)').matches&&!content.querySelector('.work-topic,.team-work-group');
+    toc.hidden=false;toc.open=!matchMedia('(max-width:800px)').matches&&!content.querySelector('.work-topic');
     const targets=headings.map((h,i)=>{if(!h.id)h.id=content.id+'-heading-'+i;return h;});
     tocOwner=content;tocHash=expectedHash;tocTargets=new Map(targets.map(h=>[h.id,h]));
     const tocButton=h=>`<button type="button" ${h.matches('.material-section>h3,.team-work-heading')?'class="toc-child" ':''}data-scroll="${h.id}">${esc(h.textContent)}</button>`;

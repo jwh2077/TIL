@@ -169,11 +169,15 @@
 /* A wide crop keeps the hero short, so title, role and measured results share the first screen. */
 .team-hero-frame{position:relative;border-radius:8px;overflow:hidden;background:#252627;aspect-ratio:21/9}
 .team-hero img{display:block;width:100%;height:100%;object-fit:cover}
-.team-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none}
-.team-metrics li{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--pf-line);border-left:3px solid var(--pf-accent);border-radius:6px;background:var(--pf-paper)}
-.team-metrics strong{font-size:22px;line-height:1.25;color:var(--pf-accent);letter-spacing:-.02em}
-.team-metrics span{font-size:14px;font-weight:650;color:var(--pf-ink)}
-.team-metrics small{font-size:12.5px;line-height:1.5;color:var(--pf-dim)}
+.team-measure{padding:18px 20px;border:1px solid var(--pf-line);border-radius:8px;background:var(--pf-paper)}
+.team-measure-summary{margin:0 0 12px!important;font-weight:650}
+.team-measure-wrap{overflow-x:auto}
+.team-measure table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.team-measure caption{caption-side:bottom;padding-top:8px;text-align:left;font-size:var(--pf-fs-caption);color:var(--pf-dim);word-break:keep-all}
+.team-measure th,.team-measure td{padding:9px 10px;border-bottom:1px solid var(--pf-line);text-align:left;vertical-align:top;word-break:keep-all}
+.team-measure thead th{background:var(--pf-soft);font-size:13px;color:var(--pf-ink)}
+.team-measure tbody th{min-width:9em;font-weight:600;color:var(--pf-ink)}
+.team-measure td{font-variant-numeric:tabular-nums;white-space:nowrap}
 .team-hero-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:rgba(20,30,48,.82);color:#fff;font-size:24px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .team-hero-play:hover,.team-hero-play:focus-visible{background:var(--pf-accent);color:#fff}
 .team-hero-play span{margin-left:4px}
@@ -196,12 +200,15 @@
 @media(max-width:760px){
  .team-hero-play{width:56px;height:56px;font-size:20px}
  .team-hero-frame{aspect-ratio:16/9}
+ .team-measure{padding:14px 12px}
+ .team-measure td{white-space:normal}
+ .team-measure th,.team-measure td{padding:8px 6px}
  .team-outcome>div{padding:14px 15px}
 }
 @media print{
  .team-detail-toolbar,.team-work-tools,.team-hero-play,.folio-intro-links{display:none}
  .team-detail #project-history:not(:has(.project-journal[open])),.team-detail #projectFilterSlot{display:none}
  .team-hero-frame{background:none}
- .team-outcome>div,.team-metrics li{break-inside:avoid}
+ .team-outcome>div{break-inside:avoid}
 }
 }
