@@ -183,6 +183,13 @@
 .team-hero-play span{margin-left:4px}
 .team-hero figcaption{margin-top:6px;font-size:var(--pf-fs-caption);color:var(--pf-dim)}
 .team-detail .project-section>h2{font-size:var(--pf-fs-h2)}
+.team-scenes{display:grid;grid-template-columns:repeat(var(--scenes,4),minmax(0,1fr));gap:10px;margin:0 0 18px}
+.team-scene{display:flex;flex-direction:column;gap:6px;padding:0;border:1px solid var(--pf-line);border-radius:8px;overflow:hidden;background:var(--pf-paper);color:var(--pf-ink);font:inherit;text-align:left;cursor:pointer}
+.team-scene img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#252627}
+.team-scene span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 10px 10px;font-size:13px;line-height:1.5;word-break:keep-all}
+.team-scene:hover,.team-scene:focus-visible{border-color:var(--pf-accent)}
+@media print{.team-scenes{display:none}}
+@media (max-width:640px){.team-scenes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .team-outcome{display:grid;gap:14px}
 .team-outcome>div{padding:18px 20px;border:1px solid var(--pf-line);border-radius:8px;background:var(--pf-paper)}
 .team-outcome-main{border-left:4px solid var(--pf-accent)!important}

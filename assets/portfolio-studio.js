@@ -51,7 +51,8 @@ const resumeSkills=()=>{
 function intro(){
   const title=docParagraph('resume',1),text=docParagraph('portfolio',1),skills=resumeSkills();
   if(!title&&!text)return '';
-  const skillList=skills.length?'<div class="folio-skills"><h2>기술과 사용 경험</h2><dl>'+skills.map(([area,used])=>'<div><dt>'+esc(area)+'</dt><dd>'+esc(used)+'</dd></div>').join('')+'</dl></div>':'';
+  const wide=!window.matchMedia||window.matchMedia('(min-width: 761px)').matches;
+  const skillList=skills.length?'<details class="folio-skills"'+(wide?' open':'')+'><summary><h2>기술과 사용 경험</h2><span class="folio-skills-count">'+skills.length+'개 분야</span></summary><dl>'+skills.map(([area,used])=>'<div><dt>'+esc(area)+'</dt><dd>'+esc(used)+'</dd></div>').join('')+'</dl></details>':'';
   return '<section class="folio-intro" aria-labelledby="folio-intro-title"><div class="folio-intro-text"><h1 id="folio-intro-title">'+esc(title||'게임 클라이언트 포트폴리오')+'</h1>'+(text?'<p>'+esc(text)+'</p>':'')+
     '<nav class="folio-intro-links" aria-label="주요 문서와 연락처">'+link(route('career','portfolio'),'포트폴리오 문서','pf-button')+link(route('career','resume'),'기술 이력서','pf-button-secondary')+
     '<a class="pf-button-secondary" href="https://github.com/jwh2077" target="_blank" rel="noopener noreferrer">GitHub ↗</a>'+link('mailto:'+contact,'연락하기','pf-button-secondary')+'</nav></div>'+skillList+'</section>';
@@ -67,7 +68,7 @@ function portfolioHome(){
   };
   const card=item=>{
     const project=projectFor(item);
-    return '<article class="folio-card">'+photo(project.cover)+
+    return '<article class="folio-card'+(project.cover?.src?'':' folio-wide')+'">'+photo(project.cover)+
       '<div class="folio-copy"><p class="folio-context">'+esc(project.period||item.period)+' · '+esc(project.team||item.kind)+'</p><h2><a href="'+route('project',project.id)+'">'+esc(item.title)+'</a></h2><p>'+esc(project.gameplay||project.summary)+'</p>'+facts(item,project)+'</div></article>';
   };
   const feature=item=>{

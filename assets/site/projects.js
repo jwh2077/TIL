@@ -71,7 +71,9 @@
     const result=section('project-result','결과물','<p>'+esc(p.result)+'</p>'+(refs?'<div class="team-detail-links">'+refs+'</div>':'')+(p.result_note?'<p class="caption">'+esc(p.result_note)+'</p>':'')+(p.period_note?'<p class="caption">'+esc(p.period_note)+'</p>':''));
     const topics=[...new Set(p.work.map(w=>w.topic))];
     const details=w=>(w.details||[]).map(d=>(d.title?'<h4>'+esc(d.title)+'</h4>':'')+'<p>'+esc(d.text)+'</p>').join('');
-    const work=section('project-work','작업 과정','<div class="team-work-tools"><button type="button" class="team-work-toggle" aria-pressed="false">모두 펼치기</button></div>'+topics.map((topic,groupIndex)=>{
+    const scenes=p.work.flatMap((w,i)=>(w.figures||[]).map(f=>({f,i,title:w.title}))).slice(0,4);
+    const sceneStrip=scenes.length>1?'<div class="team-scenes" style="--scenes:'+scenes.length+'" aria-label="장면으로 보기">'+scenes.map(({f,i,title})=>'<button type="button" class="team-scene" data-open-work="project-work-'+i+'"><img loading="lazy" src="'+esc(f.still||f.src)+'" alt=""><span>'+esc(f.caption||title)+'</span></button>').join('')+'</div>':'';
+    const work=section('project-work','작업 과정',sceneStrip+'<div class="team-work-tools"><button type="button" class="team-work-toggle" aria-pressed="false">모두 펼치기</button></div>'+topics.map((topic,groupIndex)=>{
       const group=p.work.filter(w=>w.topic===topic);
       return '<div class="team-work-group"><h3 class="team-work-heading" id="team-work-topic-'+groupIndex+'">'+esc(topic)+'</h3><div class="team-work-entries">'+group.map(w=>{
         const index=p.work.indexOf(w);
@@ -101,6 +103,7 @@
   }
   function reflection(p){const r=p.reflection;return `<a class="source" href="#project=${p.id}">← ${esc(p.title)} 상세로</a><header><div class="eyebrow">프로젝트 돌아보기</div><h1>${esc(r.title)}</h1><p class="intro">${esc(r.summary)}</p></header>${r.sections.map((s,i)=>section('reflection-'+i,s.title,`<p>${esc(s.text)}</p>`)).join('')}<section class="project-section"><h2>덧붙임과 참고 자료</h2><p class="caption">${esc(r.notice)}</p><ul>${r.sources.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><div class="material-links">${links(p.links||[])}${r.record?`<a class="source" href="${recordURL(r.record)}">원본 회고 일지 →</a>`:''}</div></section>`;}
   const syncWorkToggle=detail=>{const toggle=detail?.querySelector('.team-work-toggle');if(!toggle)return;const open=[...detail.querySelectorAll('.team-work-entry')].every(d=>d.open);toggle.setAttribute('aria-pressed',String(open));toggle.textContent=open?'모두 접기':'모두 펼치기';};
+  sitePages.addEventListener('click',e=>{const scene=e.target.closest('[data-open-work]');if(!scene)return;const entry=document.getElementById(scene.dataset.openWork);if(!entry)return;entry.open=true;syncWorkToggle(entry.closest('.team-detail'));entry.scrollIntoView({behavior:'smooth',block:'start'});entry.querySelector('summary')?.focus({preventScroll:true});});
   sitePages.addEventListener('click',e=>{const toggle=e.target.closest('.team-work-toggle');if(!toggle)return;const detail=toggle.closest('.team-detail'),open=toggle.getAttribute('aria-pressed')!=='true';detail.querySelectorAll('.team-work-entry').forEach(d=>d.open=open);syncWorkToggle(detail);});
   sitePages.addEventListener('toggle',e=>{if(e.target.matches?.('.team-work-entry'))syncWorkToggle(e.target.closest('.team-detail'));},true);
   sitePages.addEventListener('click',e=>{const b=e.target.closest('[data-scroll]');if(!b)return;const target=document.getElementById(b.dataset.scroll);if(target?.matches('details'))target.open=true;target?.setAttribute('tabindex','-1');target?.scrollIntoView();target?.focus({preventScroll:true});});

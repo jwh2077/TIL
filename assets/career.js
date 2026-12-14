@@ -21,13 +21,16 @@ function inline(s,doc){
 }
 function markdown(doc){
   const lines=doc.markdown.replace(/\r\n/g,'\n').split('\n'),out=[];
+  const sections=lines.filter(l=>/^## /.test(l)).map((l,i)=>({key:l.slice(3).split(/\s+—\s+/)[0].trim(),id:'career-sec-'+i}));
+  let sectionIndex=0;
+  const jump=(cell,col,row)=>{const html=inline(cell,doc);if(col||!row)return html;const s=sections.find(s=>s.key.length>1&&(cell===s.key||cell.startsWith(s.key+' ')));return s?'<button type="button" class="career-jump" data-scroll="'+s.id+'">'+html+'</button>':html;};
   let paragraph=[],items=[],table=[],code=[],fenced=false;
   const flush=()=>{
     if(paragraph.length){out.push('<p>'+inline(paragraph.join(' '),doc)+'</p>');paragraph=[];}
     if(items.length){out.push('<ul>'+items.map(x=>'<li>'+inline(x,doc)+'</li>').join('')+'</ul>');items=[];}
     if(table.length){
       const rows=table.filter((row,i)=>i!==1||!/^\|?[\s:|\-]+\|?$/.test(row));
-      out.push('<div class="career-table-wrap"><table>'+rows.map((row,i)=>'<tr>'+row.replace(/^\||\|$/g,'').split('|').map(c=>'<'+(i?'td':'th')+'>'+inline(c.trim(),doc)+'</'+(i?'td':'th')+'>').join('')+'</tr>').join('')+'</table></div>');
+      out.push('<div class="career-table-wrap"><table>'+rows.map((row,i)=>'<tr>'+row.replace(/^\||\|$/g,'').split('|').map((c,col)=>'<'+(i?'td':'th')+'>'+jump(c.trim(),col,i)+'</'+(i?'td':'th')+'>').join('')+'</tr>').join('')+'</table></div>');
       table=[];
     }
   };
@@ -40,7 +43,7 @@ function markdown(doc){
     if(line.startsWith('|')){if(paragraph.length||items.length)flush();table.push(line);continue;}
     if(table.length)flush();
     const heading=line.match(/^(#{1,6})\s+(.+)$/);
-    if(heading){flush();if(heading[1].length===1)continue;const level=Math.min(4,heading[1].length);out.push('<h'+level+'>'+inline(heading[2],doc)+'</h'+level+'>');continue;}
+    if(heading){flush();if(heading[1].length===1)continue;const level=Math.min(4,heading[1].length);out.push('<h'+level+(level===2?' id="career-sec-'+(sectionIndex++)+'"':'')+'>'+inline(heading[2],doc)+'</h'+level+'>');continue;}
     if(/^---+$/.test(line.trim())){flush();out.push('<hr>');continue;}
     const li=line.match(/^\s*(?:[-*]|\d+\.)\s+(.+)$/);
     if(li){if(paragraph.length)flush();items.push(li[1].replace(/^\[([ x])\]\s*/,(m,v)=>v==='x'?'☑ ':'☐ '));continue;}

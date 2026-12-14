@@ -19,6 +19,9 @@
 .career-prose code{font-family:Consolas,monospace;background:var(--pf-soft);border-radius:4px;padding:2px 5px}
 .career-prose pre{overflow:auto;background:var(--pf-soft);border:1px solid var(--line);border-radius:8px;padding:18px}
 .career-prose pre code{background:none;padding:0;white-space:pre}
+.career-jump{padding:0;border:0;background:none;color:var(--pf-accent,#1f3a5f);font:inherit;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:.15em;cursor:pointer}
+.career-jump:hover,.career-jump:focus-visible{text-decoration-thickness:2px}
+@media print{.career-jump{color:inherit;text-decoration:none}}
 .career-table-wrap{overflow-x:auto}
 .career-prose table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}
 .career-prose th,.career-prose td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top;min-width:90px}

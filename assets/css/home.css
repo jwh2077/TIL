@@ -143,6 +143,11 @@
 .folio-intro-text>p{margin:0;font-size:16px;line-height:1.75;color:var(--pf-dim);word-break:keep-all}
 .folio-intro-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .folio-skills{padding:16px 18px;border:1px solid var(--pf-line);border-radius:6px;background:var(--pf-paper)}
+.folio-skills>summary{display:flex;align-items:baseline;justify-content:space-between;gap:8px;list-style:none;cursor:pointer}
+.folio-skills>summary::-webkit-details-marker{display:none}
+.folio-skills>summary::after{content:"펼치기 ▾";font-size:12.5px;color:var(--pf-accent)}
+.folio-skills[open]>summary::after{content:"접기 ▴"}
+.folio-skills-count{margin-left:auto;font-size:12.5px;color:var(--pf-dim)}
 .folio .folio-skills h2{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--pf-dim);letter-spacing:0}
 .folio-skills dl{margin:0}
 .folio-skills dl>div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--pf-line)}
@@ -167,8 +172,12 @@
 .folio-facts dd{margin:0;font-size:14px;line-height:1.6;color:var(--pf-ink);word-break:keep-all}
 .folio-facts a{position:relative;z-index:1;color:var(--pf-accent);text-decoration:underline;text-underline-offset:3px}
 .folio-feature{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-bottom:16px}
-.folio-feature-media{background:#252627}
-.folio-feature-media img{height:100%;aspect-ratio:auto}
+.folio-feature-media{display:flex;align-items:center;background:#252627}
+.folio-feature-media img{aspect-ratio:16/9;height:auto}
+.folio-wide{grid-column:1/-1}
+.folio-wide .folio-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:28px;align-items:start}
+.folio-wide .folio-copy>.folio-context,.folio-wide .folio-copy>h2,.folio-wide .folio-copy>p{grid-column:1}
+.folio-wide .folio-facts{grid-column:2;grid-row:1/span 3;margin-top:0}
 .folio-feature .folio-copy{padding:22px 24px}
 .folio-feature h2{font-size:clamp(26px,2.4vw,32px)}
 .folio-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:16px;position:relative;z-index:1}
@@ -193,6 +202,7 @@
  .folio .folio-intro{padding:16px 0 22px}
  .folio-feature,.folio-cards,.folio-bottom{grid-template-columns:minmax(0,1fr)}
  .folio-feature-media img{aspect-ratio:16/9;height:auto}
+ .folio-wide .folio-copy{display:flex}
  .folio-skills dl>div{grid-template-columns:76px minmax(0,1fr)}
  .pf-footer-theme{margin-top:16px}
 }
