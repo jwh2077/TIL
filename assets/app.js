@@ -229,6 +229,14 @@
   $('#records').addEventListener('click', e => { const b = e.target.closest('[data-record-id]'); if (b) navigate(b.dataset.recordId); });
   $('#detailContent').addEventListener('click', e => { const b = e.target.closest('[data-record-id]'); if (b) navigate(b.dataset.recordId); });
   $('#backToList').addEventListener('click', () => { location.hash = 'list'; });
+  function shortRecord(value) {
+    const moved = { '20261214-final-barrage-design': '20261214-final-wave-limits-boss-phase' }; // 합친 기록의 예전 주소
+    if (moved[value]) return moved[value];
+    const m = /^(\d{4})-?(\d{2})-?(\d{2})(?:-(\d{1,2}))?$/.exec(value);
+    if (!m) return null;
+    const day = records.filter(r => r.date === m[1] + '-' + m[2] + '-' + m[3]);
+    return day[(Number(m[4]) || 1) - 1]?.id || null;
+  }
   function fromHash() {
     if (location.hash === '#library' || location.hash.startsWith('#material=') || location.hash === '#algorithms' || location.hash.startsWith('#algorithm=')) {
       ++request; page.hidden = true; $('#listPage').hidden = true;
@@ -236,6 +244,9 @@
     }
     if (location.hash.startsWith('#record=')) {
       try { const id = decodeURIComponent(location.hash.slice(8)); if (records.some(r => r.id === id)) { open(id); return; } } catch {}
+      // 짧은 주소: #record=20261214 또는 2026-12-14는 그날 첫 기록, 뒤에 -2·-3을 붙이면 그날 두 번째·세 번째 기록(목록 순서)으로 연결한다.
+      const short = shortRecord(location.hash.slice(8));
+      if (short) { history.replaceState(null, '', '#record=' + encodeURIComponent(short)); window.TIL_SHELL?.sync(); open(short); return; }
       // 없는 글은 주소도 목록으로 맞춰 다른 화면 모듈과 같은 상태를 사용한다.
       history.replaceState(null, '', '#list');
       window.TIL_SHELL?.sync(); // replaceState fires no hashchange, so refresh the sidebar for the new address.

@@ -204,7 +204,7 @@ window.TIL_PROJECTS.push(...[
         "title": "적 탄막 데이터 구조를 정하고 명세 변경 요청을 올렸다 (구현 전)",
         "text": "탄막 표를 따로 두고, 확장해도 기존 코드를 덜 고치도록 FInstancedStruct로 모양별 값을 담는 쪽으로 정했다. 탄마다 각도·속도·지연을 적는 직접 지정 모양도 넣었다. 명세 변경 요청을 Codex로 검수해 20건을 고치거나 결정 항목으로 남겼고, 승인을 기다리고 있다.",
         "ids": [
-          "20261214-final-barrage-design"
+          "20261214-final-wave-limits-boss-phase"
         ]
       }
     ]

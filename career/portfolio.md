@@ -68,7 +68,7 @@ C++과 Unreal Engine으로 게임플레이 기능을 만들고 있습니다. 팀
 - M0 Shipping 빌드 테스트에서 버그 4건과 확인 요청 1건을 제보했습니다. 모두 다른 담당 기능이며, 이 중 방 이동 투척 문제는 같은 날 담당자가 고쳤습니다. 나머지 처리 여부는 확인하지 않았습니다.
 - 자원 드롭 PR은 확인을 받기 전에 제가 실수로 병합했습니다. 바로 보고하고 사후 확인을 요청했습니다.
 
-[적 AI 설계와 구현](../index.html#record=20261206-final-enemy-ai) · [적 AI PR과 던전 웨이브](../index.html#record=20261207-final-enemy-ai-wave) · [보스 패턴과 자원 드롭](../index.html#record=20261209-final-boss-resource) · [M0 Shipping 테스트와 AI 활용 정리](../index.html#record=20261210-final-m0-shipping-test) · [2~5층 웨이브 예산](../index.html#record=20261211-final-wave-budget-floors) · [웨이브 구성 제한과 보스 페이즈 전환](../index.html#record=20261214-final-wave-limits-boss-phase) · [적 탄막 구조 설계](../index.html#record=20261214-final-barrage-design)
+[적 AI 설계와 구현](../index.html#record=20261206-final-enemy-ai) · [적 AI PR과 던전 웨이브](../index.html#record=20261207-final-enemy-ai-wave) · [보스 패턴과 자원 드롭](../index.html#record=20261209-final-boss-resource) · [M0 Shipping 테스트와 AI 활용 정리](../index.html#record=20261210-final-m0-shipping-test) · [2~5층 웨이브 예산](../index.html#record=20261211-final-wave-budget-floors) · [웨이브 구성 제한·보스 페이즈 전환·탄막 설계](../index.html#record=20261214-final-wave-limits-boss-phase)
 
 ## Project Priest — 적 AI와 무기 파츠
 

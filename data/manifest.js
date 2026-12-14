@@ -1,31 +1,12 @@
 window.TIL_INDEX = {
   "records": [
     {
-      "id": "20261214-final-barrage-design",
-      "date": "2026-12-14",
-      "date_end": null,
-      "date_label": "2026-12-14",
-      "title": "최종 프로젝트 · 적 탄막 구조 설계와 명세 변경 요청",
-      "summary": "적 탄막(부채꼴·원형 확산·레이저)을 어떤 데이터 구조로 만들지 정하고, 명세 변경 요청 JR-CR-106을 올렸다. 승인 전이라 구현은 시작하지 않았다.",
-      "project": "최종 프로젝트",
-      "primary_topic": "unreal",
-      "tags": [
-        "Unreal",
-        "C++",
-        "설계",
-        "데이터"
-      ],
-      "activity": "team",
-      "month": "2026-12",
-      "file": "data/2026/12/2026-12-14.js"
-    },
-    {
       "id": "20261214-final-wave-limits-boss-phase",
       "date": "2026-12-14",
       "date_end": null,
       "date_label": "2026-12-14",
-      "title": "최종 프로젝트 · 웨이브 구성 제한과 보스 페이즈 전환",
-      "summary": "웨이브 구성 제한 4종을 넣고(PR #105), 1층 보스가 쓰러지는 대신 2페이즈로 넘어가는 공통 처리를 만들었다(PR #111·#115). 다른 담당이 제보한 보스 첫 공격 버그도 같이 고쳤다.",
+      "title": "최종 프로젝트 · 웨이브 구성 제한, 보스 페이즈 전환, 적 탄막 설계",
+      "summary": "웨이브 구성 제한 4종을 넣고(PR #105), 1층 보스가 쓰러지는 대신 2페이즈로 넘어가는 공통 처리를 만들었다(PR #111·#115). 저녁에는 적 탄막 데이터 구조를 정하고 명세 변경 요청을 올렸다.",
       "project": "최종 프로젝트",
       "primary_topic": "unreal",
       "tags": [
@@ -33,7 +14,8 @@ window.TIL_INDEX = {
         "C++",
         "AI",
         "테스트",
-        "Git"
+        "Git",
+        "설계"
       ],
       "activity": "team",
       "month": "2026-12",
