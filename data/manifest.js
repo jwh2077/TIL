@@ -1,6 +1,90 @@
 window.TIL_INDEX = {
   "records": [
     {
+      "id": "20261218-final-floor2-cave-bat",
+      "date": "2026-12-18",
+      "date_end": null,
+      "date_label": "2026-12-18",
+      "title": "최종 프로젝트 · 2층 동굴 적 3종, 박쥐 면역 순환, 보스 돌진 버그",
+      "summary": "2층 수정 거미·바위 거인을 데이터로 넣고, 동굴 박쥐는 땅과 공중을 오가는 면역 순환 적으로 만들었다. PIE 로그에서 1층 보스 돌진이 한 번도 맞지 않던 버그를 찾아 고쳤고, PR #183이 병합됐다.",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "StateTree",
+        "GAS",
+        "테스트",
+        "설계"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-18.js"
+    },
+    {
+      "id": "20261217-final-elite-floor3-enemies",
+      "date": "2026-12-17",
+      "date_end": null,
+      "date_label": "2026-12-17",
+      "title": "최종 프로젝트 · 엘리트 보호막, 3층 적 4종과 적 표 나누기",
+      "summary": "엘리트를 별도 행과 보호막으로 만들고 상태 이상 시간 0.8배를 게임 안에서 확인했다(PR #171). 오후부터는 적 표를 층별로 나누고 3층 적 4종을 넣었다. 불꽃 슬라임 돌진과 불 흔적은 PIE에서 계획과 다른 점을 찾아 고쳤다(PR #179).",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "AI",
+        "테스트",
+        "설계",
+        "데이터"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-17.js"
+    },
+    {
+      "id": "20261216-final-ranged-statetree-mushroom",
+      "date": "2026-12-16",
+      "date_end": null,
+      "date_label": "2026-12-16",
+      "title": "최종 프로젝트 · 1층 원거리 적, StateTree 두뇌 전환, 1층 대형 적",
+      "summary": "1층 원거리 적을 기존 탄막 모양으로 만들고(PR #139), 다중 패턴 적을 위해 StateTree 두뇌 전환 티켓을 따로 요청해 1층 보스까지 옮겼다(PR #146). 밤에는 그 위에 장판을 쓰는 1층 대형 적을 올렸다(PR #152).",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "StateTree",
+        "AI",
+        "테스트",
+        "설계"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-16.js"
+    },
+    {
+      "id": "20261215-final-barrage-ground-zone",
+      "date": "2026-12-15",
+      "date_end": null,
+      "date_label": "2026-12-15",
+      "title": "최종 프로젝트 · 적 탄막 구현, 장판·상태 이상 확장",
+      "summary": "승인받은 적 탄막 구조를 구현하고 시험 맵에서 직접 확인했다(PR #119·#120). 이어서 탄막 관리소를 넓혀 장판과 맞을 때 효과를 넣었고(PR #127), 전체 테스트가 중간에 멈추던 원인을 찾아 담당자에게 알렸다.",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "AI",
+        "테스트",
+        "Git",
+        "설계"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-15.js"
+    },
+    {
       "id": "20261214-final-wave-limits-boss-phase",
       "date": "2026-12-14",
       "date_end": null,
