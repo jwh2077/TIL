@@ -10,7 +10,7 @@ C++ · Unreal Engine 게임플레이 개발
 | --- | --- |
 | C++ | 상속·다형성, STL, unique_ptr, 클래스 책임 분리 |
 | Unreal Engine | C++·Blueprint 연동, Actor·Component, Enhanced Input |
-| 적 AI | Behavior Tree·Blackboard, 감지·추적·공격 전환, NavMesh 경로 |
+| 적 AI | Behavior Tree·Blackboard, StateTree, 감지·추적·공격 전환, NavMesh 경로 |
 | GAS | 능력·태그·GameplayEffect로 공격·쿨다운·기절·분노 처리 |
 | 캐릭터 | CharacterMovement, DataTable 이동값, Leader Pose 외형 연결 |
 | 멀티플레이 | GameMode·PlayerState 역할, Server·Client RPC, Replication |
@@ -20,10 +20,11 @@ C++ · Unreal Engine 게임플레이 개발
 
 ### 최종 프로젝트 · 팀 게임 (진행 중)
 
-2026.12.03– · 첫 마일스톤 M0 완료 · 6인 · Unreal Engine 5.8 / C++ / GAS
+2026.12.03– · 첫 마일스톤 M0 완료, M1 진행 중 · 6인 · Unreal Engine 5.8 / C++ / GAS
 
 - 컨트롤러 없는 적 폰에 대상 고르기·이동·두뇌 컴포넌트를 붙이고 공격·쿨다운·기절·분노를 GAS로 연결했습니다.
 - 던전 웨이브를 계산 모델과 띄우는 서브시스템으로 나누고, 보스 소환도 웨이브에 요청하게 해 등장 상한을 한 곳에서 관리했습니다.
+- M1에서 보스 페이즈 전환, FInstancedStruct 기반 탄막과 장판, 다중 패턴 적의 StateTree 두뇌, 2~5층 적을 만들었습니다.
 - 적 8마리 PIE에서 10.14초간 607프레임, 평균 59.8 FPS(상한 60)를 확인했습니다. 코드는 대부분 Claude Code가 작성했고 설계 선택과 PIE 확인은 제가 했습니다.
 
 [담당 작업과 확인 범위](../index.html#project=final-project)

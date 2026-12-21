@@ -6,6 +6,8 @@ C++와 Unreal Engine으로 만든 게임, 팀 프로젝트에서 맡은 일, 공
 
 처음 방문했다면 **Don’t Drop**부터 살펴보세요. 5명이 함께 만든 멀티플레이 액션 게임에서 제가 맡은 캐릭터 조작과 방어구 무게 연동을 확인할 수 있습니다. [프로젝트 보기](https://jwh2077.github.io/TIL/#project=chapter-4-team) · [프로젝트 돌아보기](https://jwh2077.github.io/TIL/#reflection=chapter-4-team)
 
+지금은 6인 팀의 **최종 프로젝트**에서 적 AI와 던전 웨이브를 맡아 진행하고 있습니다. [진행 중인 작업 보기](https://jwh2077.github.io/TIL/#project=final-project)
+
 | 보고 싶은 내용 | 바로가기 |
 | --- | --- |
 | 프로젝트별 결과물과 담당 역할 | [프로젝트](https://jwh2077.github.io/TIL/#projects) |
