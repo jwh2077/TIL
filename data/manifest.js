@@ -1,6 +1,48 @@
 window.TIL_INDEX = {
   "records": [
     {
+      "id": "20261221-final-floor5-scepter-stone",
+      "date": "2026-12-21",
+      "date_end": null,
+      "date_label": "2026-12-21",
+      "title": "최종 프로젝트 · 5층 적 마무리, 왕홀 해금 자원, 방 클리어 던전석",
+      "summary": "5층 적을 PIE로 확인해 PR #203·#205로 병합했다. 보스 처치 때 왕홀 해금 자원을 주는 JR-255는 에셋 값 없이 코드만 병합된 걸 내가 짚어 에셋 PR #210으로 고쳤고, 방 클리어 던전석 JR-229를 구현해 PR #213을 올렸다.",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "데이터 테이블",
+        "테스트",
+        "설계",
+        "Codex"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-21.js"
+    },
+    {
+      "id": "20261220-final-floor5-arc-zone-test-tool",
+      "date": "2026-12-20",
+      "date_end": null,
+      "date_label": "2026-12-20",
+      "title": "최종 프로젝트 · 5층 적 설계와 부채꼴 장판, 몬스터 시험 위젯",
+      "summary": "5층 레어 적 3종(JR-198)을 설계했다. 새끼 용 화염은 원형 장판에 중심각 칸을 더하는 안으로, 용암 정령은 주먹 뒤 장판이 이어지는 근접 덤 장판으로 정했다. Codex에 몬스터 시험 위젯을 맡겼는데 처음 만든 게 원한 기능이 아니어서 PIE 화면 위젯으로 다시 정했다.",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "데이터 테이블",
+        "테스트",
+        "설계",
+        "Codex"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-20.js"
+    },
+    {
       "id": "20261218-final-floor2-cave-bat",
       "date": "2026-12-18",
       "date_end": null,

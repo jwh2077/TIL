@@ -54,7 +54,7 @@ C++과 Unreal Engine으로 게임플레이 기능을 만들고 있습니다. 팀
 - PR 전에 팀 전체 자동화 테스트를 돌렸습니다. 적 공통 AI 197개, 적 분노 317개, 보스 패턴 356개가 모두 통과했습니다.
 - 자동화 테스트가 통과한 뒤에도 PIE에서 문제를 다시 찾았습니다. 바닥에 붙어 움직이지 않는 적(시험 세계에 바닥이 없었음), 주민을 노리지 않는 적(주민 목록 연결 누락, 다른 담당이 연결), 바닥에 반쯤 묻혀 나오는 소환 적이었습니다.
 
-**M1 진행 (12월 11~18일)**
+**M1 진행 (12월 11~21일)**
 
 - 2~5층 웨이브 예산 행을 추가하고, 허용 적·필수 적·적별 최대 수·남은 예산 허용치 네 가지 구성 제한을 넣었습니다. 검사는 기존 코드처럼 순수 함수로 빼서 테스트했고, 실데이터 테스트에서 제가 넣은 2~5층 데이터가 1층 모양으로 채워진 잘못을 찾아 고쳤습니다.
 - 보스가 체력을 다 쓰면 쓰러지기 직전에 2페이즈로 넘어가게 했습니다. 체력 비율로 미리 넘기면 큰 한 방에 전환을 건너뛸 수 있어서, 치명 피해 전에 보스에게 묻는 방식을 골랐습니다. PIE 로그로 회복 600/600(회복 값 0.5일 때 300/600)과 무적 1.5초 중 피해 무시를 확인했습니다.
@@ -65,6 +65,9 @@ C++과 Unreal Engine으로 게임플레이 기능을 만들고 있습니다. 팀
 - 엘리트 보호막과 1~3층 적을 만들었습니다. 엘리트에게 건 둔화가 같은 회수에서 엘리트 1.60초, 일반 적 2.00초로 남는 것을 로그로 확인했습니다. 2층 박쥐는 땅과 공중을 오가며 공중에서만 면역이 되는 적으로 만들었습니다.
 - PIE 로그를 읽다가 1층 보스 돌진이 12월 14일부터 47번 중 한 번도 맞지 않은 버그(벽 검사가 사람 몸에도 걸림)를 찾아 고쳤습니다.
 - 4층 미믹은 위장이 무엇인지 기획에 정의되지 않은 것을 짚어 구현 전에 팀에 물었고, 처음 한 번만 매복하는 방식으로 정해 명세 변경 승인 뒤 구현했습니다. PIE에서 그림자 자객이 영주를 우선하지 않는 것을 찾아, 1층 데이터를 복사하며 남은 대상 규칙을 걷어 냈습니다.
+- 5층 새끼 용 부채꼴 화염은 원형 장판에 중심각 칸을 더하는 방식으로 만들어, 장판을 까는 방식과 상관없이 쓸 수 있게 했습니다.
+- 보스 처치 왕홀 해금 자원 코드가 에셋 값 없이 병합된 것을 짚었습니다. 자동 테스트가 값을 직접 넣는 계산 테스트라 통과했던 것이어서, 에셋 PR을 따로 올리고 실제 던전 단독 실행으로 보스 처치 때 +1을 확인했습니다.
+- 방 클리어 던전석은 층·방 번호로 한 번만 주게 하고, 반올림 규칙은 명세 변경으로 먼저 정했습니다. PIE에서 1층 전투방 +5·보스방 +20을 확인했고 PR은 확인 대기 중입니다.
 
 **다음 확인 항목**
 
@@ -72,7 +75,7 @@ C++과 Unreal Engine으로 게임플레이 기능을 만들고 있습니다. 팀
 - M0 Shipping 빌드 테스트에서 버그 4건과 확인 요청 1건을 제보했습니다. 모두 다른 담당 기능이며, 이 중 방 이동 투척 문제는 같은 날 담당자가 고쳤습니다. 나머지 처리 여부는 확인하지 않았습니다.
 - 자원 드롭 PR은 확인을 받기 전에 제가 실수로 병합했습니다. 바로 보고하고 사후 확인을 요청했습니다.
 
-[적 AI 설계와 구현](../index.html#record=20261206-final-enemy-ai) · [적 AI PR과 던전 웨이브](../index.html#record=20261207-final-enemy-ai-wave) · [보스 패턴과 자원 드롭](../index.html#record=20261209-final-boss-resource) · [M0 Shipping 테스트와 AI 활용 정리](../index.html#record=20261210-final-m0-shipping-test) · [2~5층 웨이브 예산](../index.html#record=20261211-final-wave-budget-floors) · [웨이브 구성 제한·보스 페이즈 전환·탄막 설계](../index.html#record=20261214-final-wave-limits-boss-phase) · [탄막 구현과 장판 확장](../index.html#record=20261215-final-barrage-ground-zone) · [원거리 적과 StateTree 두뇌](../index.html#record=20261216-final-ranged-statetree-mushroom) · [엘리트와 3층 적](../index.html#record=20261217-final-elite-floor3-enemies) · [2층 적·보스 돌진 버그·4층 적](../index.html#record=20261218-final-floor2-cave-bat)
+[적 AI 설계와 구현](../index.html#record=20261206-final-enemy-ai) · [적 AI PR과 던전 웨이브](../index.html#record=20261207-final-enemy-ai-wave) · [보스 패턴과 자원 드롭](../index.html#record=20261209-final-boss-resource) · [M0 Shipping 테스트와 AI 활용 정리](../index.html#record=20261210-final-m0-shipping-test) · [2~5층 웨이브 예산](../index.html#record=20261211-final-wave-budget-floors) · [웨이브 구성 제한·보스 페이즈 전환·탄막 설계](../index.html#record=20261214-final-wave-limits-boss-phase) · [탄막 구현과 장판 확장](../index.html#record=20261215-final-barrage-ground-zone) · [원거리 적과 StateTree 두뇌](../index.html#record=20261216-final-ranged-statetree-mushroom) · [엘리트와 3층 적](../index.html#record=20261217-final-elite-floor3-enemies) · [2층 적·보스 돌진 버그·4층 적](../index.html#record=20261218-final-floor2-cave-bat) · [5층 적 설계와 시험 위젯](../index.html#record=20261220-final-floor5-arc-zone-test-tool) · [5층 마무리·왕홀 해금 자원·던전석](../index.html#record=20261221-final-floor5-scepter-stone)
 
 ## Project Priest — 적 AI와 무기 파츠
 
