@@ -64,6 +64,7 @@ C++과 Unreal Engine으로 게임플레이 기능을 만들고 있습니다. 팀
 - 다중 패턴 적을 위해 StateTree 두뇌 전환을 선행 티켓으로 요청하고, 보스와 다중 패턴 몹만 트리로 돌게 했습니다. 1층 보스전 PIE에서 패턴·페이즈 전환·소환이 옛 두뇌와 같게 나오는 것을 로그로 확인했습니다.
 - 엘리트 보호막과 1~3층 적을 만들었습니다. 엘리트에게 건 둔화가 같은 회수에서 엘리트 1.60초, 일반 적 2.00초로 남는 것을 로그로 확인했습니다. 2층 박쥐는 땅과 공중을 오가며 공중에서만 면역이 되는 적으로 만들었습니다.
 - PIE 로그를 읽다가 1층 보스 돌진이 12월 14일부터 47번 중 한 번도 맞지 않은 버그(벽 검사가 사람 몸에도 걸림)를 찾아 고쳤습니다.
+- 4층 미믹은 위장이 무엇인지 기획에 정의되지 않은 것을 짚어 구현 전에 팀에 물었고, 처음 한 번만 매복하는 방식으로 정해 명세 변경 승인 뒤 구현했습니다. PIE에서 그림자 자객이 영주를 우선하지 않는 것을 찾아, 1층 데이터를 복사하며 남은 대상 규칙을 걷어 냈습니다.
 
 **다음 확인 항목**
 
@@ -71,7 +72,7 @@ C++과 Unreal Engine으로 게임플레이 기능을 만들고 있습니다. 팀
 - M0 Shipping 빌드 테스트에서 버그 4건과 확인 요청 1건을 제보했습니다. 모두 다른 담당 기능이며, 이 중 방 이동 투척 문제는 같은 날 담당자가 고쳤습니다. 나머지 처리 여부는 확인하지 않았습니다.
 - 자원 드롭 PR은 확인을 받기 전에 제가 실수로 병합했습니다. 바로 보고하고 사후 확인을 요청했습니다.
 
-[적 AI 설계와 구현](../index.html#record=20261206-final-enemy-ai) · [적 AI PR과 던전 웨이브](../index.html#record=20261207-final-enemy-ai-wave) · [보스 패턴과 자원 드롭](../index.html#record=20261209-final-boss-resource) · [M0 Shipping 테스트와 AI 활용 정리](../index.html#record=20261210-final-m0-shipping-test) · [2~5층 웨이브 예산](../index.html#record=20261211-final-wave-budget-floors) · [웨이브 구성 제한·보스 페이즈 전환·탄막 설계](../index.html#record=20261214-final-wave-limits-boss-phase) · [탄막 구현과 장판 확장](../index.html#record=20261215-final-barrage-ground-zone) · [원거리 적과 StateTree 두뇌](../index.html#record=20261216-final-ranged-statetree-mushroom) · [엘리트와 3층 적](../index.html#record=20261217-final-elite-floor3-enemies) · [2층 적과 보스 돌진 버그](../index.html#record=20261218-final-floor2-cave-bat)
+[적 AI 설계와 구현](../index.html#record=20261206-final-enemy-ai) · [적 AI PR과 던전 웨이브](../index.html#record=20261207-final-enemy-ai-wave) · [보스 패턴과 자원 드롭](../index.html#record=20261209-final-boss-resource) · [M0 Shipping 테스트와 AI 활용 정리](../index.html#record=20261210-final-m0-shipping-test) · [2~5층 웨이브 예산](../index.html#record=20261211-final-wave-budget-floors) · [웨이브 구성 제한·보스 페이즈 전환·탄막 설계](../index.html#record=20261214-final-wave-limits-boss-phase) · [탄막 구현과 장판 확장](../index.html#record=20261215-final-barrage-ground-zone) · [원거리 적과 StateTree 두뇌](../index.html#record=20261216-final-ranged-statetree-mushroom) · [엘리트와 3층 적](../index.html#record=20261217-final-elite-floor3-enemies) · [2층 적·보스 돌진 버그·4층 적](../index.html#record=20261218-final-floor2-cave-bat)
 
 ## Project Priest — 적 AI와 무기 파츠
 
