@@ -85,8 +85,9 @@
   function noteBody(r) {
     const paragraphs = [r.study_content, r.learning_process].filter(Boolean).flatMap(value => value.split(/\n\s*\n/));
     return `<section class="note-body">${paragraphs.map(value => {
-      const heading = value.trim().match(/^##\s+([^\n]+)$/);
-      return heading ? `<h3>${esc(heading[1])}</h3>` : `<p>${esc(value)}</p>`;
+      const heading = value.trim().match(/^(###?)\s+([^\n]+)$/);
+      const tag = heading?.[1] === '###' ? 'h4' : 'h3';
+      return heading ? `<${tag}>${esc(heading[2])}</${tag}>` : `<p>${esc(value).replace(/\*\*(?=\S)([^*\n]+)\*\*/g, '<strong>$1</strong>')}</p>`;
     }).join('')}</section>`;
   }
   function gallery(images) {
