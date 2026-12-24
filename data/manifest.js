@@ -1,6 +1,27 @@
 window.TIL_INDEX = {
   "records": [
     {
+      "id": "20261224-final-enemy-variety-lord-target",
+      "date": "2026-12-24",
+      "date_end": null,
+      "date_label": "2026-12-24",
+      "title": "최종 프로젝트 · 기존 적 4종 변경, 새 몬스터 3종, 보스의 영주 우선 공격",
+      "summary": "해골 궁수·저주 수정·그림자 자객·미믹의 공격과 동작을 바꾸고(PR #259), 1~3층에 깡충 버섯·광산 폭파병·혼불 등불을 추가했다(PR #261). 1·2·5층 보스에는 영주를 노리는 공격과 주민 던지기를 넣었다(PR #266).",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "데이터 테이블",
+        "설계",
+        "테스트",
+        "Codex"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-24.js"
+    },
+    {
       "id": "20261223-final-hard-phase-map-pattern",
       "date": "2026-12-23",
       "date_end": null,
