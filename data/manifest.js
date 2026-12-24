@@ -1,6 +1,48 @@
 window.TIL_INDEX = {
   "records": [
     {
+      "id": "20261223-final-hard-phase-map-pattern",
+      "date": "2026-12-23",
+      "date_end": null,
+      "date_label": "2026-12-23",
+      "title": "최종 프로젝트 · 하드 페이즈 3과 맵 패턴, 공격 예고, 웨이브 스폰 변경",
+      "summary": "1~5층 보스에 하드 전용 페이즈 3을 넣고, 방 전체를 쓰는 맵 패턴을 따로 만들었다(PR #238·#239). 근접·돌진 바닥 예고와 대비·색약 설정(PR #245), 지금까지 한 작업의 누락 점검, 전투방 웨이브 스폰 변경(PR #253)까지 했다.",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "NavMesh",
+        "설계",
+        "테스트",
+        "디버깅"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-23.js"
+    },
+    {
+      "id": "20261222-final-floor-bosses",
+      "date": "2026-12-22",
+      "date_end": null,
+      "date_label": "2026-12-22",
+      "title": "최종 프로젝트 · 보스를 일반 적 공격 체계로 통합, 2~5층 보스",
+      "summary": "보스 전용 패턴 표를 없애고 일반 적과 같은 공격 체계로 합친 뒤(PR #222), 그 위에 2층 광산 트롤 두목·3층 던전 문지기·4층 리치·5층 용을 만들었다. 이어 하기 때 판 화폐를 되돌리는 작업(PR #220)도 넣었다.",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "StateTree",
+        "데이터 테이블",
+        "설계",
+        "테스트"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-22.js"
+    },
+    {
       "id": "20261221-final-floor5-scepter-stone",
       "date": "2026-12-21",
       "date_end": null,
