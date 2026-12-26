@@ -106,6 +106,26 @@ window.TIL_INDEX = {
       "file": "data/2026/12/2026-12-20.js"
     },
     {
+      "id": "20261220-dont-drop-body-armor-paint",
+      "date": "2026-12-20",
+      "date_end": "2026-12-24",
+      "date_label": "2026-12-20 ~ 2026-12-24",
+      "title": "Don’t Drop · 몸 메시 수정과 몸 색칠, 방어구 세트 추가",
+      "summary": "발표 때 완성하지 못한 커스터마이징을 이어서 만들었다. 뭉개지던 손과 늘어나던 관절을 고치고, 몸 색칠과 방어구 디자인 선택을 추가해 고른 외형이 매치까지 이어지게 했다.",
+      "project": "Don’t Drop",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "UI",
+        "네트워크",
+        "Blender"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-20_2026-12-24.js"
+    },
+    {
       "id": "20261218-final-floor2-cave-bat",
       "date": "2026-12-18",
       "date_end": null,

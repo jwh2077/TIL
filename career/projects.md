@@ -82,11 +82,13 @@ Construction Script의 Set Leader Pose Component로 외형 파츠를 기본 Mesh
 
 [직접 연결한 블루프린트와 테스트 화면](../index.html#record=20261111-dont-drop)
 
-### 커스터마이징 일부 구현과 에셋 제작의 한계
+### 커스터마이징: 발표 때의 한계와 이후 작업
 
-캐릭터 외형 선택과 파츠 적용 코드는 일부 구현했습니다. 3D 모델 제작도 처음부터 Codex만으로 시도했으나 원하는 품질의 에셋을 확보하지 못해 커스터마이징 기능은 완성하지 못했습니다.
+발표 때까지는 외형 선택과 파츠 적용 코드만 일부 구현했고, 원하는 품질의 3D 모델을 확보하지 못해 커스터마이징을 완성하지 못했습니다.
 
-[외형 선택 코드](../index.html#record=20261112-dont-drop) · [AI 보정 시도](../index.html#record=20261113-dont-drop) · [프로젝트 종료 기록](../index.html#record=20261123-dont-drop)
+발표 이후 12월 20~24일에 몸 색칠, 갑옷 종류별 방어구 디자인 선택, 매치까지 외형 유지를 추가하고 몸과 방어구의 늘어남을 고쳤습니다. 코드와 모델링은 Claude가 작성했고, 저는 요구와 시안을 결정하고 화면에서 문제를 찾았습니다. 에디터 다중 접속까지 확인했으며, Steam 접속과 패키징 빌드는 확인하지 못했습니다. 별도 브랜치에 있고 `dev`에는 아직 합치지 않았습니다.
+
+[외형 선택 코드](../index.html#record=20261112-dont-drop) · [AI 보정 시도](../index.html#record=20261113-dont-drop) · [프로젝트 종료 기록](../index.html#record=20261123-dont-drop) · [발표 이후 작업](../index.html#record=20261220-dont-drop-body-armor-paint)
 
 ## 02. 최종 프로젝트 (진행 중)
 
