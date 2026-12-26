@@ -270,3 +270,4 @@ body[data-portfolio-theme] #listIntro h1{font-size:clamp(26px,3vw,34px);margin:0
 .journal-home #listPage>.topic-head{display:block;margin:24px 0;padding:16px 20px;border:1px solid var(--pf-line);border-radius:14px;background:var(--pf-soft)}
 .journal-home #listPage .toolbar{display:flex}
 }
+.note-body code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em;background:var(--pf-soft);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}

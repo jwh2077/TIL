@@ -82,12 +82,15 @@
     return cache.get(file);
   }
   const list = (label, values) => Array.isArray(values) && values.length ? `<section class="section"><h3>${label}</h3><ul>${values.map(v => `<li>${esc(v)}</li>`).join('')}</ul></section>` : '';
+  // 본문의 `코드`와 **굵은 글씨**. 코드 안의 별표는 그대로 둔다.
+  const inline = text => esc(text).replace(/`([^`\n]+)`|\*\*(?=\S)([^*\n]+)\*\*/g, (_, code, bold) =>
+    code ? `<code>${code}</code>` : `<strong>${bold.replace(/`([^`]+)`/g, '<code>$1</code>')}</strong>`);
   function noteBody(r) {
     const paragraphs = [r.study_content, r.learning_process].filter(Boolean).flatMap(value => value.split(/\n\s*\n/));
     return `<section class="note-body">${paragraphs.map(value => {
       const heading = value.trim().match(/^(###?)\s+([^\n]+)$/);
       const tag = heading?.[1] === '###' ? 'h4' : 'h3';
-      return heading ? `<${tag}>${esc(heading[2])}</${tag}>` : `<p>${esc(value).replace(/\*\*(?=\S)([^*\n]+)\*\*/g, '<strong>$1</strong>')}</p>`;
+      return heading ? `<${tag}>${inline(heading[2])}</${tag}>` : `<p>${inline(value)}</p>`;
     }).join('')}</section>`;
   }
   function gallery(images) {
