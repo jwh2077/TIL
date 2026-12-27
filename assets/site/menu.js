@@ -7,7 +7,7 @@
   const devMenu=$('.dev-menu');
   document.addEventListener('click',e=>{if(devMenu.open&&(!devMenu.contains(e.target)||e.target.closest('a')))devMenu.open=false;});
   devMenu.addEventListener('keydown',e=>{if(e.key==='Escape'){devMenu.open=false;devMenu.querySelector('summary').focus();}});
-  const themeLabels={portfolio:'포트폴리오 (기본)',journal:'학습 일지 (처음 TIL 화면)',archive:'프로젝트·기록 한눈에 (이전 홈)',editor:'언리얼 에디터'};
+  const themeLabels={portfolio:'포트폴리오 (기본)',journal:'학습 일지 (처음 TIL 화면)',archive:'프로젝트·기록 한눈에 (이전 홈)',editor:'언리얼 에디터',village:'타이쿤 마을'};
   const themeMenu=document.createElement('details');
   themeMenu.className='pf-settings';
   themeMenu.innerHTML='<summary aria-label="사이트 디자인 설정">디자인 <span class="pf-theme-current"></span><span aria-hidden="true">▾</span></summary><div class="pf-settings-panel" role="group" aria-label="사이트 디자인 선택"><p>디자인 스타일</p>'+Object.entries(themeLabels).map(([id,name])=>'<button type="button" data-theme-option="'+id+'" aria-pressed="false">'+name+'</button>').join('')+'<small>선택한 디자인은 이 브라우저에 저장됩니다.</small></div>';

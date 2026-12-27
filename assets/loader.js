@@ -1,13 +1,14 @@
-/* Loads the library, algorithm, activity and editor-theme scripts only when a page needs them. */
+/* Loads the library, algorithm, activity and home-theme scripts only when a page needs them. */
 window.TIL_LOAD = (() => {
   'use strict';
   const bundles = {
     library: ['data/library-index.js', 'data/library-navigation.js', 'assets/library.js'],
     algorithms: ['data/algorithms.js', 'assets/cpp-highlight.js', 'assets/algorithms.js'],
     activity: ['assets/activity.js'],
-    editor: ['assets/editor-theme.js']
+    editor: ['assets/editor-theme.js'],
+    village: ['assets/village-theme.js']
   };
-  const requires = { activity: ['algorithms'], editor: ['library', 'algorithms'] };
+  const requires = { activity: ['algorithms'], editor: ['library', 'algorithms'], village: ['library', 'algorithms'] };
   const done = new Set(), pending = new Map(), loaded = new Set();
   // async=false keeps the execution order of a bundle while its files download in parallel.
   // Files that already ran are skipped on a retry, so their listeners are not registered twice.
