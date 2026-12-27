@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const availableThemes=['portfolio','journal','archive'];
+const availableThemes=['portfolio','journal','archive','editor'];
 const storageKey='til-portfolio-theme';
 let theme=availableThemes.includes(window.TIL_PORTFOLIO_THEME)?window.TIL_PORTFOLIO_THEME:'portfolio';
 try{
@@ -87,6 +87,8 @@ function portfolioHome(){
   return '<div class="pf-site pf-index folio">'+intro()+'<section class="folio-projects" aria-labelledby="pf-projects"><div class="pf-index-heading"><h2 id="pf-projects">프로젝트</h2>'+link('#projects','전체 보기 →','pf-index-all')+'</div>'+cards+'</section><div class="folio-bottom">'+personal+documents+'</div>'+footer()+'</div>';
 }
 function home(){
+  // Drawn by assets/editor-theme.js; the theme picker stays in the page and is slotted into its footer.
+  if(theme==='editor')return '<div class="editor-host"><div class="pf-footer-theme" slot="theme"></div></div>';
   if(theme!=='archive')return portfolioHome();
   return '<div class="pf-site pf-archive pf-history">'+masthead()+'<div class="pf-index-main">'+projectList()+recordList()+'</div><div class="pf-index-resources">'+docList()+libraryList()+algorithmList()+'</div>'+footer()+'</div>';
 }
