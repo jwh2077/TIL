@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const TIL = window.TIL, { esc } = TIL;
   const records = window.TIL_INDEX?.records || [];
   const topics = [
     ['all', '전체 기록', '수업 메모, 직접 만든 기능과 막혔던 부분을 모았습니다.'],
@@ -11,17 +12,14 @@
     ['project', '프로젝트 · 협업', '기능 구현, Git과 팀 협업에서 배운 내용을 모았습니다.']
   ];
   const state = { topic: 'all', project: 'all', from: '', to: '', dateKind: 'all', sub: 'all', activity:'all', query:'', tags:[] };
-  const subdivisions = {
-    unreal: [['ai','AI · 행동 흐름',/AI|몬스터|순찰|시야|추적|Behavior|비헤이비어/i], ['combat','전투 · 스탯',/공격|피해|사망|스탯|DataTable/i], ['parts','아이템 · 파츠',/파츠|아이템|Item|Part/i], ['engine','엔진 · 게임플레이',/.*/]],
-    cpp: [['flow','문법 · 제어 흐름',/조건|반복|변수|연산|입출력/], ['function','함수 · 문제 풀이',/함수|문제|알고리즘/], ['practice','기초 실습',/.*/]],
-    oop: [['class','클래스 · 객체 관계',/클래스|상속|다형|객체/], ['design','설계 · 책임 분리',/.*/]],
-    memory: [['pointer','포인터 · 참조',/포인터|참조/], ['storage','배열 · 메모리 관리',/.*/]],
-    stl: [['container','컨테이너 활용',/vector|map|STL|컨테이너/i], ['structure','자료구조 · 알고리즘',/.*/]],
-    project: [['shop','상점 · 아이템',/상점|판매|구매|아이템/], ['collaboration','Git · 협업',/Git|협업|회고|팀/i], ['implementation','구현 · 구조 개선',/.*/]]
-  };
-  const subOf = r => (subdivisions[r.primary_topic] || []).find(s => s[2].test([r.title, ...(r.tags || [])].join(' ')))?.[0];
+  // Sub-topics are the library's classification: the main one names a record's place, any of them finds it.
+  const itemOf = r => TIL.get('record:' + r.id);
+  const subOf = r => itemOf(r).topic;
+  const subdivisions = Object.fromEntries(topics.slice(1).map(([id]) => {
+    const own = records.filter(r => r.primary_topic === id).map(subOf);
+    return [id, TIL.topics.filter(t => t.id !== t.field && own.includes(t.id)).map(t => [t.id, t.title])];
+  }));
   const $ = s => document.querySelector(s);
-  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const name = id => topics.find(t => t[0] === id)?.[1] || '기타';
   const page = $('#articlePage');
   const activities={study:'기초 학습',personal:'개인 프로젝트',team:'팀 프로젝트'};
@@ -29,7 +27,6 @@
     const start=p=>records.filter(r=>r.project===p&&r.date).map(r=>r.date).sort()[0]||'9999';
     return start(a).localeCompare(start(b))||a.localeCompare(b);
   });
-  const cache = new Map();
   const availableDates = [...new Set(records.filter(r => r.date).flatMap(r => {
     const days = [], end = r.date_end || r.date;
     for (let day = r.date; day <= end;) {
@@ -49,7 +46,7 @@
   function visible() {
     if (state.from && state.to && state.from > state.to) return [];
     return records.filter(r => (!window.TIL_FILTERS || window.TIL_FILTERS.matches(r,state,'record')) && (state.activity==='all'||r.activity===state.activity) && (state.topic === 'all' || r.primary_topic === state.topic) &&
-      (state.project === 'all' || r.project === state.project) && matchesDate(r) && (state.sub === 'all' || subOf(r) === state.sub))
+      (state.project === 'all' || r.project === state.project) && matchesDate(r) && (state.sub === 'all' || itemOf(r).topics.includes(state.sub)))
       .sort((a, b) => !a.date && b.date ? 1 : a.date && !b.date ? -1 :
         ($('#sort').value === 'asc' ? 1 : -1) * String(a.date || '').localeCompare(String(b.date || '')) || a.id.localeCompare(b.id));
   }
@@ -70,17 +67,6 @@
 
   }
   window.TIL_RECORD_VIEW = { state, records, visible, subdivisions, update(patch) { Object.assign(state, patch); dateOptions(); dateChange(); }, render };
-  function load(file) {
-    if (!/^data\/(?:\d{4}\/\d{2}|undated|project-period)\/[\w-]+\.js$/.test(file)) return Promise.reject(new Error('잘못된 기록 경로'));
-    if (window.TIL_FILES?.[file]) return Promise.resolve(window.TIL_FILES[file]);
-    if (!cache.has(file)) cache.set(file, new Promise((resolve, reject) => {
-      const script = document.createElement('script'); script.src = file;
-      const fail = () => { cache.delete(file); script.remove(); reject(new Error('기록 파일을 열 수 없습니다.')); };
-      script.onload = () => window.TIL_FILES?.[file] ? resolve(window.TIL_FILES[file]) : fail();
-      script.onerror = fail; document.head.append(script);
-    }));
-    return cache.get(file);
-  }
   const list = (label, values) => Array.isArray(values) && values.length ? `<section class="section"><h3>${label}</h3><ul>${values.map(v => `<li>${esc(v)}</li>`).join('')}</ul></section>` : '';
   // 본문의 `코드`와 **굵은 글씨**. 코드 안의 별표는 그대로 둔다.
   const inline = text => esc(text).replace(/`([^`\n]+)`|\*\*(?=\S)([^*\n]+)\*\*/g, (_, code, bold) =>
@@ -132,8 +118,7 @@
     const topic = meta?.primary_topic || state.topic;
     $('#subnav').hidden = topic === 'all';
     const selected = meta ? subOf(meta) : state.sub;
-    const groups = (subdivisions[topic] || []).filter(s => records.some(r => r.primary_topic === topic && subOf(r) === s[0]));
-    $('#subtopics').innerHTML = [['all','주제 전체'], ...groups].map(([id,label]) => `<button type="button" class="project" data-sub="${id}" data-parent="${topic}" aria-pressed="${selected === id}">${label}</button>`).join('');
+    $('#subtopics').innerHTML = [['all','주제 전체'], ...(subdivisions[topic] || [])].map(([id,label]) => `<button type="button" class="project" data-sub="${id}" data-parent="${topic}" aria-pressed="${selected === id}">${label}</button>`).join('');
     if (!meta) return;
     $('#articleNav').hidden = false;
     $('#sections').innerHTML = '';
@@ -154,10 +139,7 @@
     $('#listPage').hidden = true; page.hidden = false; sidebar(meta);
     
     try {
-      // Related library notes come from the library index, which loads on demand (assets/loader.js).
-      const [rows] = await Promise.all([load(meta.file), window.TIL_LOAD?.need(['library']).catch(() => {})]);
-      const r = rows.find(x => x.id === id);
-      if (!r) throw new Error('기록을 찾을 수 없습니다.');
+      const r = await TIL.full(itemOf(meta));
       if (token !== request || page.hidden) return;
       let sequence = visible(); if (!sequence.some(x => x.id === id)) sequence = records;
       sequence = sequence.filter(x => x.date).sort((a,b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
@@ -168,9 +150,7 @@
       const navigation = previous || next ? `<nav class="record-navigation" aria-label="앞뒤 기록">${adjacent(previous, 'previous', '← 이전 기록')}${adjacent(next, 'next', '다음 기록 →')}</nav>` : '';
       const related = records.filter(x => x.id !== id && x.primary_topic === meta.primary_topic)
         .sort((a,b) => Math.abs(Date.parse(a.date) - Date.parse(meta.date)) - Math.abs(Date.parse(b.date) - Date.parse(meta.date))).slice(0,3);
-      const materials = (window.TIL_LIBRARY_INDEX || [])
-        .filter(material => material.publication !== 'draft' && (material.related_ids || []).includes(id))
-        .map(material => ({label: material.title, url: '#material=' + material.id}));
+      const materials = TIL.related(itemOf(meta)).filter(item => item.kind === 'note').map(note => ({label: note.title, url: note.link}));
       const sources = [{label: '프로젝트 저장소', url: r.repository}, ...window.TIL_LINKS.references(r), ...materials];
       const sourceLinks = referenceLinks(sources);
       const hasNotes = (r.questions || []).length || (r.mistakes_or_difficulties || []).length;

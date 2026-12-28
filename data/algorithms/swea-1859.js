@@ -21,7 +21,10 @@ window.TIL_FILES["data/algorithms/swea-1859.js"] = [
     "solution_code": "#include<iostream>\n#include <vector>\n\nusing namespace std;\n\nint main(int argc, char** argv)\n{\n    int test_case;\n    int T;\n    cin >> T;\n    for (test_case = 1; test_case <= T; ++test_case)\n    {\n        int c;\n        long long totoal = 0;\n        int Maxprice = 0;\n\n        cin >> c;\n\n        vector<int> market(c);\n        vector<int> my(c);\n\n        for (int i = 0; i < c; i++)\n        {\n            cin >> market[i];\n        }\n\n        int index = 0;\n        int n = 0;\n\n        for (int i = c - 1; i >= 0; i--)\n        {\n            if (Maxprice < market[i])\n            {\n                Maxprice = market[i];\n            }\n            else\n            {\n                totoal += Maxprice - market[i];\n            }\n        }\n        cout << \"#\" << test_case << \" \" << totoal << endl;\n    }\n    return 0;//정상종료시 반드시 0을 리턴해야합니다.\n}",
     "verification": "SWEA Pass · 제출 2026-09-02 04:56 · 834 ms / 13,728 KB · 원문 문제의 제출이력에서 My제출을 선택하면 9월 2일의 두 제출을 볼 수 있다(로그인 필요).",
     "tags": [
-      "SWEA"
+      "SWEA",
+      "그리디",
+      "배열",
+      "long long"
     ]
   }
 ];

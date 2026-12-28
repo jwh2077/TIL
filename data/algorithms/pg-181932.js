@@ -21,7 +21,9 @@ window.TIL_FILES["data/algorithms/pg-181932.js"] = [
     "solution_code": "#include <string>\nusing namespace std;\nstring solution(string code)\n{\n    bool mode = false;\n    string answer = \"\";\n    for(int i = 0; i < code.size(); i++)\n    {\n        if(code[i] != '1')\n        {\n            if(mode == false && i % 2 == 0) answer += code[i];\n            else if(mode == true && i % 2 != 0) answer += code[i];\n        }\n        else mode = !mode;\n    }\n    if(answer.size() == 0) answer = \"EMPTY\";\n    return answer;\n}",
     "verification": "프로그래머스 정답 · 100 / 100",
     "tags": [
-      "프로그래머스"
+      "프로그래머스",
+      "문자열",
+      "조건문"
     ]
   }
 ];

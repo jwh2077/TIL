@@ -9,7 +9,7 @@ window.TIL_PROJECTS = [{
   role_summary:'적 AI / 무기 파츠',
     cover: { src: "assets/images/priest-enemy.webp", alt: "마을 우물 옆에서 플레이어와 마주친 일반 적" },
   highlights:[{label:'적 AI',summary:'순찰 → 감지 → 추적 → 공격',work:0},{label:'공격 판정',summary:'프레임에 따라 누락되던 판정 수정 과정',work:1},{label:'무기 파츠',summary:'슬롯별 장착과 능력치·UI 데이터 연결',work:2}],
-  tags:['적 AI','공격 판정','무기 파츠'],
+  topic:'ai',tags:['적 AI','공격 판정','무기 파츠','데이터 테이블','Unreal','C++'],
   media:{url:'https://youtu.be/K-JEzHUtySc',label:'Project Priest 플레이 영상'},
   links:[{label:'프로젝트 저장소',url:'https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project'},{label:'근접 적 공격 Notify 코드',url:'https://github.com/NBcampUnrealTrack/10th-Team2-CH3-Project/blob/2f2007e220d566062dbc21e603525809fa27b267/Source/ProjectPriest/Private/MeleeEnemyCharacter.cpp#L81'},{label:'팀 발표 자료',url:'https://docs.google.com/presentation/d/1b_W1kbDZu-cMUC6ZDLqhuG17Zhep3hMxRE7rCtPCxQI/edit'}],
   result:'일반 전투와 인벤토리, 구역 이동, 보스전이 플레이 영상에 담겨 있다. 발표는 9월 29일에 마쳤다.',
@@ -82,11 +82,14 @@ window.TIL_PROJECTS.push(...[
       "M1에서는 적 탄막·장판 구조, 보스·다중 패턴 적의 StateTree 두뇌, 엘리트 보호막, 1~5층 적과 2~5층 보스, 하드 페이즈 3을 만들었다. 보스 처치 왕홀 해금 자원과 방 클리어 던전석 지급도 맡았다.",
       "구조와 범위를 정하고 에디터 빌드·PIE로 확인했다. 다른 담당 코드에 닿는 부분은 명세 변경과 확인 요청을 거쳤다. 코드는 대부분 Claude Code가 작성했다."
     ],
+    "topic": "ai",
     "tags": [
       "적 AI",
       "GAS",
       "NavMesh",
-      "웨이브"
+      "웨이브",
+      "Unreal",
+      "C++"
     ],
     "result": "12월 10일 첫 마일스톤 M0(최소 플레이 판)의 Shipping 빌드로 팀 테스트를 했다. M0 동안 내 PR 6개, 12월 24일까지 M1에서 PR 32개(#91·#105·#111·#115·#119·#120·#127·#139·#146·#152·#171·#179·#183·#195·#203·#205·#208·#210·#213·#220·#222·#226·#228·#233·#236·#238·#239·#245·#253·#259·#261·#266)가 dev에 들어갔다.",
     "result_note": "팀 저장소와 기획 문서는 비공개라 코드 링크 대신 작업 기록으로 연결했다.",
@@ -501,7 +504,8 @@ window.TIL_PROJECTS.push(...[
     team: '어E가없네 · 5명',
     technology: 'Unreal Engine 5.6 · C++',
     role_summary: '캐릭터·조작 / 서기',
-    tags: ['Unreal', '멀티플레이', '캐릭터 이동'],
+    topic: 'character',
+    tags: ['Unreal', 'C++', '멀티플레이', '캐릭터 이동', '애니메이션'],
     reflection: {
       title: 'Don’t Drop 돌아보기',
       summary: '이동 중 공격할 때 발이 멈춘 문제와 무기가 손에서 어긋난 문제, 최종 발표에서 팀이 받은 피드백을 돌아봤다.',
@@ -523,9 +527,13 @@ window.TIL_PROJECTS.push(...[
     "archive": true,
     "activity": "personal",
     "summary": "움직이는 발판, Pawn 조작 캐릭터, 개인 종합 과제의 영상과 작업 기록.",
+    "topic": "actor",
     "tags": [
       "Unreal",
-      "C++"
+      "C++",
+      "Actor",
+      "입력",
+      "웨이브"
     ],
     "parts": [
       {
@@ -568,9 +576,12 @@ window.TIL_PROJECTS.push(...[
     "archive": true,
     "activity": "personal",
     "summary": "Blueprint로 이동·발사, 적 추적, 아이템과 HUD를 연결한 FPS 실습.",
+    "topic": "blueprint",
     "tags": [
       "Unreal",
-      "Blueprint"
+      "Blueprint",
+      "입력",
+      "UI"
     ],
     "media": {
       "url": "https://youtu.be/QkZXdj-Wmzo",
@@ -589,10 +600,13 @@ window.TIL_PROJECTS.push(...[
     "archive": true,
     "activity": "personal",
     "summary": "직업 선택과 Player 구조에 상속·다형성을 적용하고, C++와 STL을 함께 공부한 기록.",
+    "topic": "oop",
     "tags": [
       "C++",
       "직업 선택",
-      "상속·다형성"
+      "상속",
+      "다형성",
+      "STL"
     ]
   },
   {
@@ -633,10 +647,15 @@ window.TIL_PROJECTS.push(...[
       notice:'8월 5일 기존 회고 기록을 바탕으로 정리했다. 최종 구현의 별도 실행 검증을 뜻하지 않는다.',
       record:'20260805-001'
     },
+    "topic": "oop",
     "tags": [
       "C++",
-      "상점·아이템",
-      "Logger"
+      "상점",
+      "아이템",
+      "Logger",
+      "STL",
+      "스마트 포인터",
+      "Git"
     ]
   },
   {
@@ -653,10 +672,12 @@ window.TIL_PROJECTS.push(...[
     "archive": true,
     "activity": "personal",
     "summary": "ChatX 숫자 야구와 분노의 질주(CX)의 영상·멀티플레이 작업 기록.",
+    "topic": "network",
     "tags": [
       "Unreal",
       "C++",
-      "멀티플레이"
+      "멀티플레이",
+      "RPC"
     ],
     "parts": [
       {

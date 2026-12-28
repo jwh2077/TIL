@@ -10,6 +10,13 @@ window.TIL_FILES["data/materials/project-priest-oop-notes.js"] = [
       "unreal",
       "oop"
     ],
+    "tags": [
+      "클래스",
+      "상속",
+      "인터페이스",
+      "컴포넌트",
+      "설계"
+    ],
     "publication": "reference",
     "status": "로컬 개념 문서에서 정리",
     "source_name": "ProjectPriest_Unreal_OOP_Concepts.html",

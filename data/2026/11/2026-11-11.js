@@ -13,7 +13,8 @@ window.TIL_FILES["data/2026/11/2026-11-11.js"] = [
       "Unreal",
       "Blueprint",
       "애니메이션",
-      "협업"
+      "협업",
+      "캐릭터 외형"
     ],
     "activity": "team",
     "date_start": "2026-11-11",

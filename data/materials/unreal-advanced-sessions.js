@@ -5,9 +5,13 @@ window.TIL_FILES["data/materials/unreal-advanced-sessions.js"] = [
     "title": "Advanced Sessions · Steam 세션 테스트",
     "summary": "UE 5.6 테스트 프로젝트의 Steam 앱 ID와 친구 초대 노드 정리. 초대를 보내는 위젯과 수락 이벤트를 받는 게임 인스턴스의 연결 위치를 나눴다.",
     "kind": "note",
-    "topic": "unreal",
+    "topic": "network",
     "topics": [
       "unreal"
+    ],
+    "tags": [
+      "멀티플레이",
+      "Steam"
     ],
     "publication": "draft",
     "status": "게시 준비 초안 · 초대 수락과 참가 테스트 전",

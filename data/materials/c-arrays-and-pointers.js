@@ -28,6 +28,10 @@ window.TIL_FILES["data/materials/c-arrays-and-pointers.js"] = [
       "cpp",
       "memory"
     ],
+    "tags": [
+      "배열",
+      "포인터"
+    ],
     "publication": "reference",
     "references": [
       {

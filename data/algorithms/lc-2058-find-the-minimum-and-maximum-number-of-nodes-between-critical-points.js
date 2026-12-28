@@ -4,6 +4,7 @@ window.TIL_FILES["data/algorithms/lc-2058-find-the-minimum-and-maximum-number-of
     "id": "lc-2058",
     "title": "연결 리스트에서 주변보다 크거나 작은 점 찾기",
     "group": "tree",
+    "topic": "ds",
     "url": "https://leetcode.com/problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points/",
     "status": "수정 중",
     "problem": "앞뒤 값보다 모두 크거나 모두 작은 노드(임계점)를 찾고 그 사이의 최소·최대 거리를 구한다.",
@@ -21,7 +22,9 @@ window.TIL_FILES["data/algorithms/lc-2058-find-the-minimum-and-maximum-number-of
     "solution_code": "class Solution {\npublic:\n    vector<int> nodesBetweenCriticalPoints(ListNode* head) {\n        int first = -1, previous = -1;\n        int minDistance = INT_MAX, index = 1;\n        ListNode* prev = head;\n        ListNode* current = head->next;\n\n        while (current->next != nullptr) {\n            bool critical =\n                (prev->val < current->val && current->val > current->next->val) ||\n                (prev->val > current->val && current->val < current->next->val);\n\n            if (critical) {\n                if (first == -1) first = index;\n                if (previous != -1) minDistance = min(minDistance, index - previous);\n                previous = index;\n            }\n            prev = current;\n            current = current->next;\n            index++;\n        }\n\n        if (first == previous) return {-1, -1};\n        return {minDistance, previous - first};\n    }\n};",
     "verification": "LeetCode Practice History · 최근 제출 9월 1일 · Runtime Error · 제출 20회 · 2026-09-29 목록 확인, 통과 제출은 확인되지 않음 · 아래 코드는 실제 제출이 아닌 참고 예제",
     "tags": [
-      "LeetCode"
+      "LeetCode",
+      "연결 리스트",
+      "포인터"
     ]
   }
 ];

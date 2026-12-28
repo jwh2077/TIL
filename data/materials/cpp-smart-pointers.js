@@ -10,6 +10,12 @@ window.TIL_FILES["data/materials/cpp-smart-pointers.js"] = [
       "cpp",
       "memory"
     ],
+    "tags": [
+      "스마트 포인터",
+      "unique_ptr",
+      "shared_ptr",
+      "weak_ptr"
+    ],
     "publication": "reference",
     "status": "소유권과 객체 수명",
     "source_name": "7월 10일 Velog · 팀 TextRPG 상점 작업 기록",

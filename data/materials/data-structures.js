@@ -6,6 +6,14 @@ window.TIL_FILES["data/materials/data-structures.js"] = [
     "topics": [
       "ds"
     ],
+    "tags": [
+      "자료구조",
+      "배열",
+      "연결 리스트",
+      "이진 트리",
+      "힙",
+      "해시"
+    ],
     "publication": "reference",
     "status": "개념 참고",
     "source_url": "data/guides/structures-stl-lab.html",

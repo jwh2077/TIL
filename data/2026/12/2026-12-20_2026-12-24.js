@@ -14,7 +14,8 @@ window.TIL_FILES["data/2026/12/2026-12-20_2026-12-24.js"] = [
       "C++",
       "UI",
       "네트워크",
-      "Blender"
+      "Blender",
+      "캐릭터 외형"
     ],
     "activity": "team",
     "date_start": "2026-12-20",

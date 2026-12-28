@@ -5,9 +5,15 @@ window.TIL_FILES["data/materials/project-priest-ai-notes.js"] = [
     "title": "Unreal AI — Perception·Blackboard·Behavior Tree",
     "summary": "감지·상태·행동의 역할, Selector·Sequence 비교, Task·Decorator·Service와 공격 시점.",
     "kind": "note",
-    "topic": "unreal",
+    "topic": "ai",
     "topics": [
       "unreal"
+    ],
+    "tags": [
+      "AI",
+      "AI Perception",
+      "Blackboard",
+      "Behavior Tree"
     ],
     "publication": "reference",
     "status": "로컬 개념 문서에서 정리",

@@ -21,7 +21,10 @@ window.TIL_FILES["data/algorithms/pg-160586.js"] = [
     "code_title": "메모에 남긴 코드 조각 · 미완성",
     "solution_code": "// 문자별 최소 횟수를 저장하려고 생각한 형태\nunordered_map<char, int> key;\n\n// 처음 위치를 찾으려던 코드 조각. ...은 미작성 부분이다.\nfind(keymap[i].begin(), keymap[i].end(), ...)\n\n// target 문자열에서 현재 문자에 접근\ntargets[i][j]",
     "tags": [
-      "프로그래머스"
+      "프로그래머스",
+      "문자열",
+      "unordered_map",
+      "최솟값"
     ]
   }
 ];

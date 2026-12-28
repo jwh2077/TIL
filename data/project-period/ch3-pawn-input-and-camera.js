@@ -31,7 +31,8 @@ window.TIL_FILES["data/project-period/ch3-pawn-input-and-camera.js"] = [
     "tags": [
       "Unreal",
       "C++",
-      "개인 프로젝트"
+      "개인 프로젝트",
+      "입력"
     ],
     "source": [
       "CH3_2-main.zip",

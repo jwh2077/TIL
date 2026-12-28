@@ -15,7 +15,8 @@ window.TIL_INDEX = {
         "데이터 테이블",
         "설계",
         "테스트",
-        "Codex"
+        "Codex",
+        "AI"
       ],
       "activity": "team",
       "month": "2026-12",
@@ -36,7 +37,8 @@ window.TIL_INDEX = {
         "NavMesh",
         "설계",
         "테스트",
-        "디버깅"
+        "디버깅",
+        "웨이브"
       ],
       "activity": "team",
       "month": "2026-12",
@@ -78,7 +80,8 @@ window.TIL_INDEX = {
         "데이터 테이블",
         "테스트",
         "설계",
-        "Codex"
+        "Codex",
+        "AI"
       ],
       "activity": "team",
       "month": "2026-12",
@@ -99,7 +102,8 @@ window.TIL_INDEX = {
         "데이터 테이블",
         "테스트",
         "설계",
-        "Codex"
+        "Codex",
+        "AI"
       ],
       "activity": "team",
       "month": "2026-12",
@@ -119,7 +123,8 @@ window.TIL_INDEX = {
         "C++",
         "UI",
         "네트워크",
-        "Blender"
+        "Blender",
+        "캐릭터 외형"
       ],
       "activity": "team",
       "month": "2026-12",
@@ -225,7 +230,8 @@ window.TIL_INDEX = {
         "AI",
         "테스트",
         "Git",
-        "설계"
+        "설계",
+        "웨이브"
       ],
       "activity": "team",
       "month": "2026-12",
@@ -244,7 +250,8 @@ window.TIL_INDEX = {
         "Unreal",
         "C++",
         "데이터",
-        "테스트"
+        "테스트",
+        "웨이브"
       ],
       "activity": "team",
       "month": "2026-12",
@@ -320,7 +327,8 @@ window.TIL_INDEX = {
         "C++",
         "AI",
         "테스트",
-        "Git"
+        "Git",
+        "웨이브"
       ],
       "activity": "team",
       "month": "2026-12",
@@ -378,7 +386,8 @@ window.TIL_INDEX = {
         "Unreal",
         "C++",
         "UI",
-        "DataTable"
+        "DataTable",
+        "캐릭터 외형"
       ],
       "activity": "team",
       "month": "2026-12",
@@ -431,7 +440,9 @@ window.TIL_INDEX = {
       "primary_topic": "unreal",
       "tags": [
         "Unreal",
-        "협업"
+        "협업",
+        "애니메이션",
+        "돌아보기"
       ],
       "activity": "team",
       "month": "2026-11",
@@ -448,7 +459,8 @@ window.TIL_INDEX = {
       "primary_topic": "unreal",
       "tags": [
         "Unreal",
-        "협업"
+        "협업",
+        "발표"
       ],
       "activity": "team",
       "month": "2026-11",
@@ -468,7 +480,8 @@ window.TIL_INDEX = {
         "C++",
         "Blueprint",
         "애니메이션",
-        "협업"
+        "협업",
+        "발표"
       ],
       "activity": "team",
       "month": "2026-11",
@@ -506,7 +519,9 @@ window.TIL_INDEX = {
         "Unreal",
         "C++",
         "Blueprint",
-        "협업"
+        "협업",
+        "애니메이션",
+        "캐릭터 외형"
       ],
       "activity": "team",
       "month": "2026-11",
@@ -585,7 +600,8 @@ window.TIL_INDEX = {
         "C++",
         "데이터 테이블",
         "애니메이션",
-        "협업"
+        "협업",
+        "캐릭터 외형"
       ],
       "activity": "team",
       "month": "2026-11",
@@ -604,7 +620,8 @@ window.TIL_INDEX = {
         "Unreal",
         "Blueprint",
         "애니메이션",
-        "협업"
+        "협업",
+        "캐릭터 외형"
       ],
       "activity": "team",
       "month": "2026-11",
@@ -645,7 +662,8 @@ window.TIL_INDEX = {
         "C++",
         "데이터 테이블",
         "입력",
-        "멀티플레이"
+        "멀티플레이",
+        "캐릭터 이동"
       ],
       "activity": "team",
       "month": "2026-11",
@@ -665,7 +683,8 @@ window.TIL_INDEX = {
         "C++",
         "데이터 테이블",
         "입력",
-        "멀티플레이"
+        "멀티플레이",
+        "캐릭터 이동"
       ],
       "activity": "team",
       "month": "2026-11",
@@ -684,7 +703,8 @@ window.TIL_INDEX = {
         "Unreal",
         "C++",
         "입력",
-        "멀티플레이"
+        "멀티플레이",
+        "캐릭터 이동"
       ],
       "activity": "team",
       "month": "2026-11",
@@ -703,7 +723,8 @@ window.TIL_INDEX = {
         "Unreal",
         "C++",
         "입력",
-        "멀티플레이"
+        "멀티플레이",
+        "캐릭터 이동"
       ],
       "activity": "team",
       "month": "2026-11",
@@ -722,7 +743,8 @@ window.TIL_INDEX = {
         "Unreal",
         "C++",
         "멀티플레이",
-        "협업"
+        "협업",
+        "캐릭터 이동"
       ],
       "activity": "team",
       "month": "2026-11",
@@ -741,7 +763,8 @@ window.TIL_INDEX = {
         "Unreal",
         "멀티플레이",
         "설계",
-        "협업"
+        "협업",
+        "캐릭터 이동"
       ],
       "activity": "team",
       "month": "2026-11",
@@ -1002,7 +1025,8 @@ window.TIL_INDEX = {
       "primary_topic": "unreal",
       "tags": [
         "Unreal",
-        "개념정리"
+        "개념정리",
+        "Actor"
       ],
       "file": "data/2026/06/2026-06-17.js",
       "activity": "study"
@@ -1119,7 +1143,9 @@ window.TIL_INDEX = {
         "C",
         "Unreal",
         "개념정리",
-        "실습"
+        "실습",
+        "자료형",
+        "프로젝트 설정"
       ],
       "file": "data/2026/06/2026-06-26.js",
       "activity": "personal"
@@ -1139,7 +1165,9 @@ window.TIL_INDEX = {
         "Unreal",
         "Blueprint",
         "실습",
-        "개념정리"
+        "개념정리",
+        "입력",
+        "반복문"
       ],
       "file": "data/2026/06/2026-06-29.js",
       "activity": "personal"
@@ -1180,7 +1208,8 @@ window.TIL_INDEX = {
         "Unreal",
         "Blueprint",
         "함수",
-        "실습"
+        "실습",
+        "UI"
       ],
       "file": "data/2026/07/2026-07-01.js",
       "activity": "personal"
@@ -1216,7 +1245,8 @@ window.TIL_INDEX = {
       "tags": [
         "Unreal",
         "Blueprint",
-        "실습"
+        "실습",
+        "Actor"
       ],
       "file": "data/2026/07/2026-07-03.js",
       "activity": "personal"
@@ -1635,7 +1665,8 @@ window.TIL_INDEX = {
       "primary_topic": "unreal",
       "tags": [
         "Unreal",
-        "C++"
+        "C++",
+        "AI"
       ],
       "file": "data/2026/09/2026-09-04.js",
       "activity": "team"
@@ -1652,7 +1683,10 @@ window.TIL_INDEX = {
       "primary_topic": "unreal",
       "tags": [
         "Unreal",
-        "C++"
+        "C++",
+        "AI",
+        "Behavior Tree",
+        "Blackboard"
       ],
       "file": "data/2026/09/2026-09-07.js",
       "activity": "team"
@@ -1669,7 +1703,9 @@ window.TIL_INDEX = {
       "primary_topic": "unreal",
       "tags": [
         "Unreal",
-        "C++"
+        "C++",
+        "AI",
+        "AI Perception"
       ],
       "file": "data/2026/09/2026-09-08.js",
       "activity": "team"
@@ -1686,7 +1722,8 @@ window.TIL_INDEX = {
       "primary_topic": "unreal",
       "tags": [
         "Unreal",
-        "C++"
+        "C++",
+        "AI"
       ],
       "file": "data/2026/09/2026-09-09.js",
       "activity": "team"
@@ -1703,7 +1740,9 @@ window.TIL_INDEX = {
       "primary_topic": "unreal",
       "tags": [
         "Unreal",
-        "C++"
+        "C++",
+        "AI",
+        "Collision"
       ],
       "file": "data/2026/09/2026-09-10_2026-09-11.js",
       "activity": "team"
@@ -1720,7 +1759,8 @@ window.TIL_INDEX = {
       "primary_topic": "unreal",
       "tags": [
         "Unreal",
-        "C++"
+        "C++",
+        "데이터 테이블"
       ],
       "file": "data/2026/09/2026-09-14.js",
       "activity": "team"
@@ -1737,7 +1777,9 @@ window.TIL_INDEX = {
       "primary_topic": "unreal",
       "tags": [
         "Unreal",
-        "C++"
+        "C++",
+        "AI",
+        "디버깅"
       ],
       "file": "data/2026/09/2026-09-15.js",
       "activity": "team"
@@ -1754,7 +1796,8 @@ window.TIL_INDEX = {
       "primary_topic": "unreal",
       "tags": [
         "Unreal",
-        "C++"
+        "C++",
+        "데이터 테이블"
       ],
       "file": "data/2026/09/2026-09-17_2026-09-18.js",
       "activity": "team"
@@ -1846,7 +1889,11 @@ window.TIL_INDEX = {
       "summary": "Unreal 분반 수업에서 리플렉션, UBT·UHT, GC를 보고 UCLASS·UPROPERTY의 역할을 적었다.",
       "project": null,
       "primary_topic": "unreal",
-      "tags": [],
+      "tags": [
+        "Unreal",
+        "C++",
+        "빌드"
+      ],
       "file": "data/undated/unreal-build-and-macros.js",
       "activity": "study"
     },
@@ -1860,7 +1907,10 @@ window.TIL_INDEX = {
       "summary": "파츠 시스템을 설계하다 인벤토리가 보관부터 장착·적용까지 다 맡으면 역할이 섞인다고 보고, 보관과 장착·적용을 나누기로 했다.",
       "project": "ProjectPriest",
       "primary_topic": "oop",
-      "tags": [],
+      "tags": [
+        "Unreal",
+        "설계"
+      ],
       "file": "data/undated/inventory-parts-and-weapons.js",
       "activity": "team"
     },
@@ -1874,7 +1924,10 @@ window.TIL_INDEX = {
       "summary": "아이템 가치를 판매가 기준으로 잡고 구매 가격을 3배로 바꾼 뒤, 판매창을 어디에 둘지 고민했다.",
       "project": "팀 TextRPG",
       "primary_topic": "project",
-      "tags": [],
+      "tags": [
+        "C++",
+        "상점"
+      ],
       "file": "data/2026/08/2026-08-01.js",
       "activity": "team"
     },
@@ -1891,7 +1944,9 @@ window.TIL_INDEX = {
       "tags": [
         "Unreal",
         "C++",
-        "개인 프로젝트"
+        "개인 프로젝트",
+        "입력",
+        "Actor"
       ],
       "file": "data/2026/08/2026-08-18_2026-08-23.js",
       "project_part": "CH3",
@@ -1910,7 +1965,9 @@ window.TIL_INDEX = {
       "tags": [
         "Unreal",
         "C++",
-        "개인 프로젝트"
+        "개인 프로젝트",
+        "UI",
+        "데이터 테이블"
       ],
       "file": "data/2026/08/2026-08-25_2026-08-30.js",
       "project_part": "CH3",
@@ -1929,7 +1986,8 @@ window.TIL_INDEX = {
       "tags": [
         "Unreal",
         "C++",
-        "개인 프로젝트"
+        "개인 프로젝트",
+        "웨이브"
       ],
       "file": "data/2026/09/2026-09-02.js",
       "project_part": "CH3",
@@ -1948,7 +2006,9 @@ window.TIL_INDEX = {
       "tags": [
         "Unreal",
         "C++",
-        "개인 프로젝트"
+        "개인 프로젝트",
+        "Actor",
+        "컴포넌트"
       ],
       "file": "data/project-period/ch3-moving-platforms.js",
       "project_part": "CH3_1",
@@ -1967,7 +2027,8 @@ window.TIL_INDEX = {
       "tags": [
         "Unreal",
         "C++",
-        "개인 프로젝트"
+        "개인 프로젝트",
+        "입력"
       ],
       "file": "data/project-period/ch3-pawn-input-and-camera.js",
       "project_part": "CH3_2",

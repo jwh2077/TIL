@@ -22,7 +22,9 @@ window.TIL_FILES["data/algorithms/lc-1510-stone-game-iv.js"] = [
     "verification": "LeetCode Accepted · 72 / 72 · 9/29 본인 제출 목록의 마지막 결과: 2026-09-10 Accepted (사이트 표시일, 학습일과 구분)",
     "submission_url": "https://leetcode.com/submissions/detail/2136668367/",
     "tags": [
-      "LeetCode"
+      "LeetCode",
+      "DP",
+      "vector"
     ]
   }
 ];

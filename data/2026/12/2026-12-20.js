@@ -15,7 +15,8 @@ window.TIL_FILES["data/2026/12/2026-12-20.js"] = [
       "데이터 테이블",
       "테스트",
       "설계",
-      "Codex"
+      "Codex",
+      "AI"
     ],
     "activity": "team",
     "date_start": "2026-12-20",

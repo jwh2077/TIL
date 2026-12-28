@@ -4,6 +4,7 @@ window.TIL_FILES["data/algorithms/lc-25-reverse-nodes-in-k-group.js"] = [
     "id": "lc-25",
     "title": "k개 그룹으로 연결 리스트 뒤집기",
     "group": "tree",
+    "topic": "ds",
     "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
     "status": "통과 확인",
     "date": "2026-08-20",
@@ -21,7 +22,9 @@ window.TIL_FILES["data/algorithms/lc-25-reverse-nodes-in-k-group.js"] = [
     "solution_code": "class Solution {\npublic:\n    ListNode* reverseKGroup(ListNode* head, int k) {\n        ListNode* B = head;\n        int size = getsize(head), re = size / k;\n        vector<int>A(re * k, 0);\n        for(int b = 0; b < re * k; b++) { A[b] = B->val; B = B->next; }\n        B = head;\n        for (int a = 0; re > a; a++)\n            for(int c = k - 1; c >= 0; c--) { B->val = A[a * k + c]; B = B->next; }\n        return head;\n    }\n    int getsize(ListNode* head) {\n        int num = 0;\n        while(head != nullptr) { head = head->next; num++; }\n        return num;\n    }\n};",
     "submission_url": "https://leetcode.com/submissions/detail/2111625723/",
     "tags": [
-      "LeetCode"
+      "LeetCode",
+      "연결 리스트",
+      "vector"
     ]
   }
 ];

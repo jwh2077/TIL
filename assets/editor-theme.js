@@ -1,158 +1,41 @@
-/* Unreal Editor style home (theme "editor"). Loaded on demand by assets/loader.js.
-   Everything is drawn in a shadow root, so its dark styles and the site styles never mix.
+/* Unreal Editor style home (theme "editor" in assets/themes.js).
    The selected folder, search and item live in history.state; the address stays #home. */
-window.TIL_EDITOR = (() => {
+(() => {
   'use strict';
-  const kit = window.TIL_SITE_KIT, { esc, projects, records } = kit;
-  const norm = text => String(text ?? '').toLocaleLowerCase().replace(/[‘’]/g, "'");
-  const dot = date => date ? date.replaceAll('-', '.') : '';
+  const TIL = window.TIL, { esc, profile } = TIL;
+  const dot = date => date.replaceAll('-', '.');
   const small = () => matchMedia('(max-width:760px)').matches;
 
-  /* ---------- Items: every project, record, note, problem and document in one list ---------- */
-  const TYPE = {
-    project: ['프로젝트', '#dd9a35'], record: ['학습 기록', '#4ea86c'], material: ['자료실', '#b574c6'],
-    algorithm: ['알고리즘', '#5a93dd'], career: ['이력서·문서', '#b9b9b9']
-  };
-  const ALGORITHM_GROUPS = {
-    array: '배열·좌표', tree: '트리·탐색', queue: '큐', string: '문자열', simulation: '시뮬레이션', math: '수학',
-    greedy: '그리디', dp: '동적 계획법', bruteforce: '완전 탐색', implementation: '구현'
-  };
-  const navigation = window.TIL_LIBRARY_NAVIGATION || [];
-  const topics = navigation.flatMap(field => field.topics);
-  const noteOrder = topics.flatMap(topic => topic.documents);
-  const orderOf = note => { const at = noteOrder.indexOf(note.id); return at < 0 ? noteOrder.length : at; };
-  const topicOf = note => topics.find(topic => topic.documents.includes(note.id))?.title || '';
-  const fieldOf = note => navigation.find(field => field.topics.some(topic => topic.documents.includes(note.id)));
-  const startOf = project => (project.period || '').slice(0, 10);
-  // Titles inside a project folder do not repeat the project name.
-  const shortTitle = (title, names) => names.reduce((text, name) => name && text.startsWith(name + ' · ') ? text.slice(name.length + 3) : text, title);
-
-  function collect() {
-    const list = [
-      ...[...projects].sort((a, b) => Boolean(b.featured) - Boolean(a.featured) || (b.activity === 'team') - (a.activity === 'team') || startOf(b).localeCompare(startOf(a)))
-        .map(p => ({ kind: 'project', data: p, sub: '', group: p.period, date: startOf(p).replaceAll('.', '-'),
-          text: [p.summary, p.gameplay, p.technology, p.role_summary, p.cardRole, ...(p.roles || []), ...(p.tags || [])] })),
-      ...[...records].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(r => {
-        const p = r.project && projects.find(p => kit.projectNames(p).includes(r.project));
-        return { kind: 'record', data: r, title: shortTitle(r.title, [p?.title, r.project]), sub: p ? p.id : 'study', group: p ? p.title : '기초 학습', date: r.date,
-          text: [r.summary, r.project, ...(r.tags || [])] };
-      }),
-      ...kit.materials().filter(m => (m.publication || 'reference') === 'reference').sort((a, b) => orderOf(a) - orderOf(b))
-        .map(m => ({ kind: 'material', data: m, sub: fieldOf(m)?.id || 'etc', group: fieldOf(m)?.title || '기타', date: '',
-          text: [m.summary, ...(m.outline || []).flatMap(o => [o.title, o.text])] })),
-      ...kit.algorithms().map(a => ({ kind: 'algorithm', data: a, sub: a.group, group: ALGORITHM_GROUPS[a.group] || '기타', date: a.date,
-        text: [a.summary, ...(a.tags || []), a.search_text, ALGORITHM_GROUPS[a.group]] })),
-      ...(window.TIL_CAREER_DOCUMENTS || []).map(d => ({ kind: 'career', data: d, sub: '', group: d.category, date: '', text: [d.summary, d.markdown] }))
-    ];
-    for (const i of list) {
-      i.id = i.data.id; i.key = i.kind + ':' + i.id; i.title ||= i.data.title;
-      i.titleText = norm(i.data.title); i.allText = norm([i.data.title, ...i.text].join(' '));
+  /* ---------- Folders: one per kind, and under it the shelves of that kind ---------- */
+  const COLORS = { project: '#dd9a35', record: '#4ea86c', note: '#b574c6', algorithm: '#5a93dd', document: '#b9b9b9' };
+  const SHELVES = { record: 'project', note: 'field', algorithm: 'topic' };
+  const items = TIL.items(), folders = [['all', '전체']], places = new Map();
+  for (const { id: kind, title } of TIL.kinds) {
+    folders.push([kind, title]);
+    for (const shelf of SHELVES[kind] ? TIL.shelf({ by: SHELVES[kind], kind }) : []) {
+      const id = kind + '/' + (shelf.id || 'etc');
+      folders.push([id, shelf.title]);
+      for (const i of shelf.items) places.set(i, { id, title: shelf.title });
     }
-    return list;
   }
-  const items = collect();
   const itemOf = key => items.find(i => i.key === key);
-  const recordsOf = project => items.filter(i => i.kind === 'record' && i.sub === project.id);
-
-  const folders = [['all', '전체']];
-  for (const kind in TYPE) {
-    folders.push([kind, TYPE[kind][0]]);
-    if (kind === 'career' || kind === 'project') continue;
-    const subs = new Map(items.filter(i => i.kind === kind).map(i => [i.sub, i.group]));
-    const order = [...subs].sort((a, b) => kind === 'record' ? (a[0] === 'study') - (b[0] === 'study') : 0);
-    for (const [sub, title] of order) folders.push([kind + '/' + sub, title]);
-  }
+  const topicOf = i => TIL.topic(i.topic).title;
+  const placeOf = i => places.get(i) || { id: i.kind, title: topicOf(i) };
+  const recordsOf = project => TIL.records({ project: project.id });
   const folderName = id => folders.find(f => f[0] === id)[1];
-  const inFolder = (i, id) => id === 'all' || id === i.kind || id === i.kind + '/' + i.sub;
+  const inFolder = (i, id) => id === 'all' || id === i.kind || id === placeOf(i).id;
 
-  /* ---------- Text ---------- */
-  const inline = text => esc(text)
-    .replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, url) => /^(https?:|assets\/)/.test(url) ? '<img src="' + url + '" alt="' + alt + '">' : alt)
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) => /^(https?:|mailto:|#|assets\/|data\/)/.test(url) ? '<a href="' + url + '">' + label + '</a>' : label);
-  const codeBlock = code => '<pre tabindex="0"><code>' + esc(code) + '</code></pre>';
-  function markdown(source) {
-    const lines = String(source || '').replace(/\r\n/g, '\n').split('\n'), out = [];
-    const listLine = /^\s*([-*]|\d+\.)\s+/;
-    let paragraph = [];
-    const flush = () => { if (paragraph.length) out.push('<p>' + inline(paragraph.join(' ')) + '</p>'); paragraph = []; };
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i], heading = line.match(/^(#{1,6})\s+(.*)/);
-      if (/^\s*```/.test(line)) {
-        flush();
-        const code = [];
-        while (++i < lines.length && !/^\s*```/.test(lines[i])) code.push(lines[i]);
-        out.push(codeBlock(code.join('\n')));
-      } else if (heading) {
-        flush();
-        const tag = heading[1].length < 3 ? 'h3' : 'h4';
-        if (heading[1].length > 1) out.push('<' + tag + '>' + inline(heading[2]) + '</' + tag + '>');
-      } else if (/^\s*\|/.test(line)) {
-        flush();
-        const rows = [];
-        while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(lines[i++]);
-        i--;
-        const cells = (row, tag) => '<tr>' + row.trim().replace(/^\||\|$/g, '').split('|').map(c => '<' + tag + '>' + inline(c.trim()) + '</' + tag + '>').join('') + '</tr>';
-        out.push('<div class="scroll"><table>' + cells(rows[0], 'th') + rows.slice(2).map(r => cells(r, 'td')).join('') + '</table></div>');
-      } else if (listLine.test(line)) {
-        flush();
-        const tag = /^\s*\d/.test(line) ? 'ol' : 'ul', entries = [];
-        while (i < lines.length && (listLine.test(lines[i]) || /^\s{2,}\S/.test(lines[i]))) {
-          if (listLine.test(lines[i])) entries.push(lines[i].replace(listLine, '')); else entries[entries.length - 1] += ' ' + lines[i].trim();
-          i++;
-        }
-        i--;
-        out.push('<' + tag + '>' + entries.map(t => '<li>' + inline(t) + '</li>').join('') + '</' + tag + '>');
-      } else if (!line.trim() || /^---+$/.test(line)) flush();
-      else paragraph.push(line.replace(/^>\s?/, ''));
-    }
-    flush();
-    return out.join('');
-  }
-  // Career documents reuse the site's own renderer, which also resolves links between documents.
-  function careerBody(doc) {
-    const page = new DOMParser().parseFromString(window.TIL_CAREER?.render(doc.id) || '', 'text/html').querySelector('.career-prose');
-    return page ? page.innerHTML.replace(/(<\/?)h3\b/g, '$1h4').replace(/(<\/?)h2\b/g, '$1h3') : markdown(doc.markdown);
-  }
-  function projectBody(p) {
-    const part = x => '<h3>' + esc(x.title) + '</h3>' + (x.text ? '<p>' + inline(x.text) + '</p>' : '') + (x.video ? '<p><a class="video" href="' + esc(x.video) + '">영상 재생</a></p>' : '');
-    const work = p.work?.length ? p.work : p.parts || [];
-    return work.map(part).join('') || '<p>작업 과정은 날짜별 기록에 있습니다.</p>' +
-      recordsOf(p).map(r => '<p><button type="button" class="tag" data-go="' + esc(r.key) + '">' + esc(r.title) + '</button></p>').join('');
-  }
-  function fileBody(i, body) {
-    if (i.kind === 'record') return markdown(body.study_content);
-    if (i.kind === 'material') return body.sections.map(s => '<h3>' + esc(s.title) + '</h3>' + (s.html || '') + (s.text ? markdown(s.text) : '') +
-      (s.items?.length ? '<ul>' + s.items.map(t => '<li>' + inline(t) + '</li>').join('') + '</ul>' : '') + (s.code ? codeBlock(s.code) : '')).join('');
-    const learned = [body.learned].flat().filter(Boolean).map(t => '- ' + t).join('\n');
-    return [['문제', body.problem], ['처음 생각', body.question], ['풀이', body.attempt], ['바꾼 점', body.turning], ['알게 된 것', learned], ['채점', body.verification]]
-      .filter(([, text]) => text).map(([title, text]) => '<h3>' + title + '</h3>' + markdown(text)).join('') +
-      (body.solution_code ? '<h3>' + esc(body.code_title || '코드') + '</h3>' + codeBlock(body.solution_code) : '');
-  }
-  const pending = new Map();
-  function load(file) {
-    if (window.TIL_FILES?.[file]) return Promise.resolve(window.TIL_FILES[file]);
-    if (!pending.has(file)) pending.set(file, new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      const fail = () => { pending.delete(file); script.remove(); reject(new Error(file)); };
-      script.src = file;
-      script.onload = () => window.TIL_FILES?.[file] ? resolve(window.TIL_FILES[file]) : fail();
-      script.onerror = fail;
-      document.head.append(script);
-    }));
-    return pending.get(file);
-  }
+  const bodyMarkup = sections => sections.map(({ id, title, html }) => (title ? '<h3' + (id ? ' id="' + esc(id) + '"' : '') + '>' + esc(title) + '</h3>' : '') + html).join('');
 
   /* ---------- Screen ---------- */
-  const SHELL = '<link rel="stylesheet" href="assets/editor-theme.css"><div class="ed" style="visibility:hidden">' +
-    '<header><h1>게임 클라이언트 포트폴리오</h1><p>C++ · Unreal Engine 게임플레이 개발</p><nav aria-label="바로가기"><a href="#career=resume">이력서</a><a href="https://github.com/jwh2077" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:jwh2077@gmail.com">이메일</a></nav></header>' +
+  const SHELL = '<div class="ed"><header><h1>' + esc(profile.title) + '</h1><p>' + esc(profile.headline) + '</p><nav aria-label="바로가기"><a href="#career=resume">이력서</a><a href="' + esc(profile.github) + '" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:' + esc(profile.email) + '">이메일</a></nav></header>' +
     '<div id="tabs" role="group" aria-label="열린 자료"></div>' +
     '<div id="app"><button type="button" id="back">← 콘텐츠 브라우저로</button>' +
     '<section id="view" aria-label="내용"><div class="tool" id="tool"></div><div id="stage"></div><div id="doc" tabindex="0"></div></section>' +
     '<div id="split" role="separator" aria-orientation="horizontal" aria-label="콘텐츠 브라우저 높이" tabindex="0"></div>' +
     '<section id="cb" aria-label="콘텐츠 브라우저"><div class="bar"><select id="pick" aria-label="폴더 선택"></select><div class="path" id="path"></div><input id="q" type="search" autocomplete="off" aria-label="전체 자료 검색" placeholder="전체 자료 검색"><div class="dw"><button type="button" id="cbig" aria-pressed="false">크게 보기</button><button type="button" id="cbx" aria-label="콘텐츠 드로어 닫기" title="아래 콘텐츠 드로어 버튼으로 다시 엽니다">× 닫기</button></div></div><nav id="tree" aria-label="폴더"></nav><div id="list"></div></section>' +
     '<aside id="side"><section class="pan" aria-label="아웃라이너"><h2 class="cap">아웃라이너</h2><div id="out"></div><div class="cnt" id="cnt"></div></section><section class="pan" aria-label="디테일"><h2 class="cap">디테일</h2><div id="det"></div></section></aside></div>' +
-    '<footer><button type="button" id="drawer" aria-expanded="true">콘텐츠 드로어</button><span id="stat" role="status"></span><span class="note">화면 구성과 글 정리에 AI의 도움을 받았으며, 내용과 코드는 제 실제 학습·작업 기록을 바탕으로 했습니다.</span><span class="keys"><span><kbd>Enter</kbd>열기</span><span><kbd>F</kbd>크게</span><span><kbd>/</kbd>검색</span></span><slot name="theme" style="visibility:visible"></slot></footer></div>';
+    '<footer><button type="button" id="drawer" aria-expanded="true">콘텐츠 드로어</button><span id="stat" role="status"></span><span class="note">' + esc(profile.notice) + '</span><span class="keys"><span><kbd>Enter</kbd>열기</span><span><kbd>F</kbd>크게</span><span><kbd>/</kbd>검색</span></span><slot name="theme"></slot></footer></div>';
   const FLOOR = '<span class="floor"></span>';
   const AXIS = '<svg class="axis" viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke-width="2.5"><path d="M20 32V8" stroke="#4b8dff"/><path d="M20 32l23 7" stroke="#ff5548"/><path d="M20 32L5 42" stroke="#7ed14b"/><g font-family="Segoe UI" font-size="11" font-weight="700" stroke="none"><text x="23" y="11" fill="#7fb0ff">Z</text><text x="43" y="48" fill="#ff8a80">X</text><text x="0" y="51" fill="#a6e37d">Y</text></g></svg>';
   const MAX_TABS = 5;
@@ -166,35 +49,29 @@ window.TIL_EDITOR = (() => {
   const $ = id => root.getElementById(id), one = s => root.querySelector(s), all = s => [...root.querySelectorAll(s)];
   const has = name => ed.classList.contains(name);
   const pressed = () => one('#list [aria-pressed=true]');
-  const videoOf = data => data.media?.url || data.parts?.find(p => p.video)?.video;
   const videoId = url => url?.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/)?.[1];
-  const coverSrc = cover => cover.still && matchMedia('(prefers-reduced-motion:reduce)').matches ? cover.still : cover.src;
 
   /* Content browser */
   function filter() {
-    const words = norm(query).split(/\s+/).filter(Boolean);
-    const inTitle = i => words.every(w => i.titleText.includes(w));
-    hits = words.length ? items.filter(i => words.every(w => i.allText.includes(w))) : items;
+    hits = query ? TIL.search(query) : items;
     rows = hits.filter(i => inFolder(i, folder));
-    if (sortBy) {
-      const value = { title: i => i.title, group: i => folder === 'all' ? TYPE[i.kind][0] : i.group, date: i => i.date || '0' }[sortBy];
-      rows.sort((a, b) => String(value(a)).localeCompare(String(value(b)), 'ko') * (ascending ? 1 : -1));
-    } else if (words.length) rows.sort((a, b) => inTitle(b) - inTitle(a));
-    else if (folder.startsWith('algorithm')) rows.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    if (!sortBy) return;
+    const value = { title: i => i.shortTitle, group: i => folder === 'all' ? folderName(i.kind) : placeOf(i).title, date: i => i.date || '0' }[sortBy];
+    rows.sort((a, b) => value(a).localeCompare(value(b), 'ko') * (ascending ? 1 : -1));
   }
-  const itemAttrs = i => ' data-item="' + esc(i.key) + '" aria-pressed="' + (selected === i.key) + '" style="--c:' + TYPE[i.kind][1] + '"';
+  const itemAttrs = i => ' data-item="' + esc(i.key) + '" aria-pressed="' + (selected === i.key) + '" style="--c:' + COLORS[i.kind] + '"';
   const tile = i => '<button type="button" class="tile"' + itemAttrs(i) + '>' +
-    (i.data.cover ? '<img class="pic" src="' + esc(coverSrc(i.data.cover)) + '" alt="">' : '<span class="pic">' + FLOOR + '</span>') +
-    '<span class="tile-text"><b>' + esc(i.title) + '</b><small>' + (i.data.activity === 'team' ? '팀 ' : '개인 ') + dot(i.date.slice(2, 7)) + '</small></span></button>';
+    (i.image ? '<img class="pic" src="' + esc(i.image.src) + '" alt="">' : '<span class="pic">' + FLOOR + '</span>') +
+    '<span class="tile-text"><b>' + esc(i.title) + '</b><small>' + (i.activity === 'team' ? '팀 ' : '개인 ') + dot(i.date.slice(2, 7)) + '</small></span></button>';
   function row(i, previous) {
-    const topic = folder.startsWith('material') && !sortBy && !query && topicOf(i.data) !== (previous ? topicOf(previous.data) : null);
-    const status = i.kind === 'algorithm' && !i.data.status.includes('통과') ? ' <em>' + esc(i.data.status) + '</em>' : '';
-    return (topic ? '<h2 class="grp">' + esc(topicOf(i.data) || '기타') + '</h2>' : '') + '<button type="button" class="row"' + itemAttrs(i) + '><b>' + esc(i.title) + status + '</b><span>' +
-      esc(folder === 'all' ? TYPE[i.kind][0] : i.group) + '</span>' + (i.date && i.kind !== 'project' ? '<time>' + dot(i.date).slice(2) + '</time>' : '<span></span>') + '</button>';
+    const heading = folder.startsWith('note') && !sortBy && !query && i.topic !== previous?.topic ? '<h2 class="grp">' + esc(topicOf(i)) + '</h2>' : '';
+    const status = i.kind === 'algorithm' && !i.passed ? ' <em>' + esc(i.status) + '</em>' : '';
+    return heading + '<button type="button" class="row"' + itemAttrs(i) + '><b>' + esc(i.shortTitle) + status + '</b><span>' +
+      esc(folder === 'all' ? folderName(i.kind) : placeOf(i).title) + '</span>' + (i.date && i.kind !== 'project' ? '<time>' + dot(i.date).slice(2) + '</time>' : '<span></span>') + '</button>';
   }
   function table() {
     const columns = [['title', '이름'], ['group', folder === 'all' ? '종류' : folder.startsWith('record') ? '프로젝트' : '분류'], ['date', '날짜']];
-    return '<div class="' + (/^(material|career)/.test(folder) ? 'no-date' : '') + '"><div class="head">' +
+    return '<div class="' + (/^(note|document)/.test(folder) ? 'no-date' : '') + '"><div class="head">' +
       columns.map(([id, title]) => '<button type="button" data-sort="' + id + '">' + title + (sortBy === id ? (ascending ? ' ▲' : ' ▼') : '') + '</button>').join('') + '</div>' +
       rows.map((i, n) => row(i, rows[n - 1])).join('') + '</div>';
   }
@@ -218,14 +95,14 @@ window.TIL_EDITOR = (() => {
   function drawTabs() {
     const open = pins.map(itemOf).filter(Boolean), current = itemOf(selected);
     if (current && !pins.includes(current.key)) open.push(current);
-    $('tabs').innerHTML = open.map(i => '<div class="tab' + (i === current ? ' on' : '') + '" style="--c:' + TYPE[i.kind][1] + '"><button type="button" data-go="' + esc(i.key) + '"' + (i === current ? ' aria-current="true"' : '') + ' title="' + esc(i.title) + '"><i class="dot"></i><span>' + esc(i.title) + '</span></button>' +
-      (pins.includes(i.key) ? '<button type="button" class="x" data-close="' + esc(i.key) + '" aria-label="' + esc(i.title) + ' 탭 닫기">×</button>' : '') + '</div>').join('');
+    $('tabs').innerHTML = open.map(i => '<div class="tab' + (i === current ? ' on' : '') + '" style="--c:' + COLORS[i.kind] + '"><button type="button" data-go="' + esc(i.key) + '"' + (i === current ? ' aria-current="true"' : '') + ' title="' + esc(i.title) + '"><i class="dot"></i><span>' + esc(i.shortTitle) + '</span></button>' +
+      (pins.includes(i.key) ? '<button type="button" class="x" data-close="' + esc(i.key) + '" aria-label="' + esc(i.shortTitle) + ' 탭 닫기">×</button>' : '') + '</div>').join('');
   }
   function pin(key) { if (!pins.includes(key)) pins.push(key); if (pins.length > MAX_TABS) pins.shift(); drawTabs(); }
   function showStill() {
-    const cover = itemOf(selected)?.data.cover, stop = one('.stop');
+    const image = itemOf(selected)?.image, stop = one('.stop');
     $('stage').className = '';
-    $('stage').innerHTML = cover ? '<img src="' + esc(coverSrc(cover)) + '" alt="' + esc(cover.alt || '프로젝트 화면') + '">' : FLOOR + AXIS;
+    $('stage').innerHTML = image ? '<img src="' + esc(image.src) + '" alt="' + esc(image.alt || '프로젝트 화면') + '">' : FLOOR + AXIS;
     if (stop) stop.disabled = true;
   }
   function play(url) {
@@ -249,32 +126,31 @@ window.TIL_EDITOR = (() => {
   const headings = () => all('#body h3');
   const scrollToHeading = n => headings()[n]?.scrollIntoView({ block: 'start' });
   function drawOutliner(i) {
-    const project = i.kind === 'project', list = project ? recordsOf(i.data) : headings();
+    const project = i.kind === 'project', list = project ? recordsOf(i) : headings();
     const line = (attr, title, side) => '<button type="button" class="or" ' + attr + ' title="' + esc(title) + '"><span>' + esc(title) + '</span><span>' + side + '</span></button>';
     $('out').innerHTML = '<div class="oh"><span>항목 이름</span><span>' + (project ? '날짜' : '유형') + '</span></div>' +
-      list.map((x, n) => project ? line('data-go="' + esc(x.key) + '"', x.title, dot(x.date).slice(2)) : line('data-heading="' + n + '"', x.textContent, '제목')).join('');
+      list.map((x, n) => project ? line('data-go="' + esc(x.key) + '"', x.shortTitle, dot(x.date).slice(2)) : line('data-heading="' + n + '"', x.textContent, '제목')).join('');
     $('out').scrollTop = 0;
     $('cnt').textContent = project ? '작업 기록 ' + list.length + '개' : list.length ? '제목 ' + list.length + '개' : '제목 없이 이어지는 글입니다';
   }
-  function drawDetails(i) {
-    const x = i.data, url = '#' + i.kind + '=' + encodeURIComponent(i.id);
+  function drawDetails(i, sections = []) {
     const category = (title, html) => html ? '<details open><summary>' + title + '</summary>' + html + '</details>' : '';
     const property = (name, html) => html ? '<dl class="pr"><dt>' + name + '</dt><dd>' + html + '</dd></dl>' : '';
     const link = (href, label) => '<a class="li" href="' + esc(href) + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(label) + '</a>';
     const tag = (attr, value, label) => '<button type="button" class="tag" data-' + attr + '="' + esc(value) + '">' + esc(label) + '</button>';
-    const fullPage = '<a class="li" data-page href="' + esc(url) + '">전체 페이지로 열기</a>';
+    const fullPage = '<a class="li" data-page href="' + esc(i.link) + '">전체 페이지로 열기</a>', place = placeOf(i);
     let html;
     if (i.kind === 'project') {
-      const roles = (x.cardRole || x.role_summary || '').split(/ [·/] /).filter(Boolean), work = x.work?.length ? x.work : x.parts || [];
-      html = category('프로젝트', property('이름', esc(i.title)) + property('기간', esc(x.period)) + property('팀', esc(x.team || (x.activity === 'personal' ? '개인 작업' : ''))) + property('기술', esc(x.technology || (x.tags || []).join(', ')))) +
-        category('맡은 일', roles.map(t => '<p class="li">' + esc(t) + '</p>').join('')) + category('소개', '<p class="li">' + esc(x.gameplay || x.summary) + '</p>') +
-        category(x.work?.length ? '해결한 문제와 작업' : '만든 것', work.map((w, n) => '<button type="button" class="li" data-work="' + n + '">' + esc(w.title) + '</button>').join('')) +
-        category('링크', (x.links || []).map(l => link(l.url, l.label)).join('') + fullPage);
+      html = category('프로젝트', property('이름', esc(i.title)) + property('기간', esc(i.dateLabel)) + property('팀', esc(i.team || (i.activity === 'personal' ? '개인 작업' : ''))) + property('기술', esc(i.technology || i.tags.join(', ')))) +
+        category('맡은 일', i.role.split(/ [·/] /).filter(Boolean).map(t => '<p class="li">' + esc(t) + '</p>').join('')) + category('소개', '<p class="li">' + esc(i.intro) + '</p>') +
+        category(i.parts.length ? '만든 것' : '해결한 문제와 작업', (i.parts.length || i.raw?.work?.length ? sections : []).map((part, n) => '<button type="button" class="li" data-work="' + n + '">' + esc(part.title) + '</button>').join('')) +
+        category('링크', i.sources.map(l => link(l.url, l.label)).join('') + fullPage);
     } else {
-      const group = i.kind === 'career' ? property('분류', esc(i.group)) : i.kind === 'record' ? property('프로젝트', i.sub === 'study' ? esc(i.group) : tag('go', 'project:' + i.sub, i.group)) : property('분류', tag('folder', i.kind + '/' + i.sub, i.group));
-      html = category(TYPE[i.kind][0], property('날짜', i.date && dot(x.date) + (x.date_end && x.date_end !== x.date ? '–' + dot(x.date_end) : '')) + group +
-        property('주제', i.kind === 'material' && esc(topicOf(x))) + property('상태', i.kind === 'algorithm' && esc(x.status)) + property('태그', (x.tags || []).map(t => tag('query', t, t)).join(''))) +
-        category('링크', (x.url ? link(x.url, '문제 보기') : '') + fullPage);
+      const project = i.project && itemOf('project:' + i.project);
+      html = category(folderName(i.kind), property('날짜', esc(dot(i.dateLabel))) + property('프로젝트', project ? tag('go', project.key, project.title) : i.kind === 'record' && esc(place.title)) +
+        property('분류', i.kind === 'record' ? '' : i.kind === 'document' ? esc(place.title) : tag('folder', place.id, place.title)) + property('주제', i.kind === 'note' && esc(topicOf(i))) +
+        property('상태', esc(i.status)) + property('태그', i.tags.map(t => tag('query', t, t)).join(''))) +
+        category('링크', (i.url ? link(i.url, '문제 보기') : '') + fullPage);
     }
     $('det').innerHTML = html; $('det').scrollTop = 0;
   }
@@ -283,25 +159,21 @@ window.TIL_EDITOR = (() => {
     ed.classList.toggle('open', Boolean(i && open));
     drawTabs();
     if (!i) return;
-    const x = i.data, project = i.kind === 'project', video = videoOf(x);
-    view = project && !x.cover ? 'work' : 'view'; // without a picture the work text comes first
+    const project = i.kind === 'project';
+    view = project && !i.image ? 'work' : 'view'; // without a picture the work text comes first
     $('tool').innerHTML = (project
       ? '<div class="seg" role="group" aria-label="보기"><button type="button" data-view="view">뷰포트</button><button type="button" data-view="work">작업 내용</button></div>' +
-        (video ? '<div class="pie"><button type="button" class="go" data-play="' + esc(video) + '"><i aria-hidden="true">▶</i>플레이</button><button type="button" class="stop" data-stop disabled><i aria-hidden="true">■</i>정지</button></div>' : '')
-      : '<span>' + TYPE[i.kind][0] + '</span>') + '<button type="button" class="big" data-big>' + (has('wide') ? '원래 크기' : '크게 보기') + '</button>';
-    $('doc').innerHTML = '<h2>' + esc(i.title) + '</h2><p class="sum">' + esc(x.gameplay || x.summary) + '</p><div class="body" id="body"></div>';
+        (i.video ? '<div class="pie"><button type="button" class="go" data-play="' + esc(i.video) + '"><i aria-hidden="true">▶</i>플레이</button><button type="button" class="stop" data-stop disabled><i aria-hidden="true">■</i>정지</button></div>' : '')
+      : '<span>' + folderName(i.kind) + '</span>') + '<button type="button" class="big" data-big>' + (has('wide') ? '원래 크기' : '크게 보기') + '</button>';
+    $('doc').innerHTML = '<h2>' + esc(i.shortTitle) + '</h2><p class="sum">' + esc(i.intro || i.summary) + '</p><div class="body" id="body"></div>';
     $('doc').scrollTop = 0; $('app').scrollTop = 0;
     if (project) showStill(); else $('stage').innerHTML = '';
     drawPane(); drawDetails(i);
     const body = $('body');
     const put = html => { if (body.isConnected) { body.innerHTML = html; drawOutliner(i); } };
-    if (project) put(projectBody(x));
-    else if (i.kind === 'career') put(careerBody(x));
-    else {
-      put('<p>불러오는 중</p>');
-      load(x.file).then(entries => put(fileBody(i, entries.find(r => r.id === x.id))))
-        .catch(() => put('<p role="alert">내용을 불러오지 못했습니다. 전체 페이지로 열어 주세요.</p>'));
-    }
+    put('<p>불러오는 중</p>');
+    TIL.body(i).then(sections => { put(bodyMarkup(sections)); if (project && body.isConnected) drawDetails(i, sections); })
+      .catch(() => put('<p role="alert">내용을 불러오지 못했습니다. 전체 페이지로 열어 주세요.</p>'));
   }
 
   /* Panel sizes */
@@ -351,7 +223,7 @@ window.TIL_EDITOR = (() => {
     const i = itemOf(key);
     enlargeBrowser(false);
     query = $('q').value = '';
-    if (!inFolder(i, folder) || folder === 'all') { folder = i.sub ? i.kind + '/' + i.sub : i.kind; sortBy = ''; fitHeight(); }
+    if (!inFolder(i, folder) || folder === 'all') { folder = placeOf(i).id; sortBy = ''; fitHeight(); }
     selected = key; open = true;
     drawBrowser(); drawItem(); save(true);
     pressed()?.scrollIntoView({ block: 'nearest' });
@@ -374,9 +246,8 @@ window.TIL_EDITOR = (() => {
     if (target.matches('a')) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || 'page' in d) return;
       if (target.matches('.video')) { if (play(target.href)) event.preventDefault(); return; }
-      const [kind, id] = (target.getAttribute('href') || '').replace(/^#/, '').split('=');
-      const key = kind + ':' + decodeURIComponent(id || '');
-      if (target.getAttribute('href')?.startsWith('#') && itemOf(key)) { event.preventDefault(); go(key); }
+      const linked = TIL.get(target.getAttribute('href'));
+      if (items.includes(linked)) { event.preventDefault(); go(linked.key); }
       return;
     }
     if (d.play) play(d.play);
@@ -412,7 +283,7 @@ window.TIL_EDITOR = (() => {
     if (event.key === '/' && !typing) { event.preventDefault(); if (!$('q').offsetWidth) toggleDrawer(); $('q').focus(); return; }
     if (event.code === 'KeyF' && !typing && !small()) { enlargeBrowser(false); enlargeView(); return; }
     if (event.key === 'Enter' && focused?.matches('#list [aria-pressed=true]') && !small()) {
-      event.preventDefault(); pin(selected); enlargeBrowser(false); play(videoOf(itemOf(selected).data)); return;
+      event.preventDefault(); pin(selected); enlargeBrowser(false); play(itemOf(selected).video); return;
     }
     if (!/^Arrow/.test(event.key)) return;
     const list = all('#list [data-item]');
@@ -425,19 +296,11 @@ window.TIL_EDITOR = (() => {
     event.preventDefault();
     if (next) { next.focus(); select(next.dataset.item, false); }
   }
-  // One page-wide listener each; they work only while this home is on screen.
-  const active = () => root?.host.isConnected && kit.route().type === 'home';
-  document.addEventListener('keydown', event => { if (active() && document.activeElement?.contains(root.host)) onKey(event); });
-  window.addEventListener('popstate', () => { if (active()) restore(); });
-
-  function attach(page) {
-    const host = page.querySelector('.editor-host');
-    if (!host) return;
-    root = host.attachShadow({ mode: 'open' });
-    root.innerHTML = SHELL;
-    ed = one('.ed'); dragged = false;
-    const styles = one('link'), show = () => { ed.style.visibility = ''; pressed()?.scrollIntoView({ block: 'nearest' }); };
-    styles.onload = styles.onerror = show;
+  function start(shadow, signal) {
+    root = shadow; ed = one('.ed'); dragged = false;
+    document.addEventListener('keydown', event => { if (document.activeElement?.contains(root.host)) onKey(event); }, { signal });
+    // Leaving the home also moves through history, but those entries carry no place of ours.
+    window.addEventListener('popstate', () => { if (history.state?.editor) restore(); }, { signal });
     ed.addEventListener('click', onClick);
     ed.addEventListener('dblclick', event => { const b = event.target.closest('#list [data-item]'); if (b) { pin(b.dataset.item); enlargeBrowser(false); } });
     $('pick').onchange = event => openFolder(event.target.value);
@@ -454,6 +317,7 @@ window.TIL_EDITOR = (() => {
       setHeight($('cb').offsetHeight + (event.key === 'ArrowUp' ? 30 : -30));
     };
     restore();
+    if (!history.state?.editor) save();
   }
-  return { attach };
+  TIL.theme('editor', { html: SHELL, start });
 })();

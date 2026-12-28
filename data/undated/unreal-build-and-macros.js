@@ -23,6 +23,11 @@ window.TIL_FILES["data/undated/unreal-build-and-macros.js"] = [
       "CDO 개념을 배웠다고 용어 목록만으로 확장하지 않음"
     ],
     "primary_topic": "unreal",
+    "tags": [
+      "Unreal",
+      "C++",
+      "빌드"
+    ],
     "verification_note": "CH3 수업 메모라서 Unreal C++ 수업이 남아 있는 8월 10일부터 챕터 3 작업이 남아 있는 9월 2일까지의 기록에 묶었다. 수업을 들은 날이나 메모를 쓴 날을 확인한 것은 아니다.",
     "date_start": "2026-08-10",
     "date_label": "2026-08-10 ~ 2026-09-02 · 관련 수업·프로젝트 기간",

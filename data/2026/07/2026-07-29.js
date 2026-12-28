@@ -32,6 +32,7 @@ window.TIL_FILES["data/2026/07/2026-07-29.js"] = [
       "팀 작업 기록"
     ],
     "primary_topic": "project",
+    "topic": "oop",
     "summary": "Google C++ Style Guide로 이름 규칙을 정하고, main 구성과 게임 전체 흐름을 팀과 논의했다.",
     "date_start": "2026-07-29",
     "date_label": "2026-07-29",

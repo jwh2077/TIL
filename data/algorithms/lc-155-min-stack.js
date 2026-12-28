@@ -4,6 +4,7 @@ window.TIL_FILES["data/algorithms/lc-155-min-stack.js"] = [
     "id": "lc-155",
     "title": "Min Stack · 최소값을 함께 저장하는 스택",
     "group": "implementation",
+    "topic": "ds",
     "tags": [
       "스택",
       "배열",

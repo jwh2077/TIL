@@ -65,7 +65,8 @@ window.TIL_FILES["data/2026/07/2026-07-03.js"] = [
     "tags": [
       "Unreal",
       "Blueprint",
-      "실습"
+      "실습",
+      "Actor"
     ],
     "study_content": "맵에 Actor를 배치하고 Reload와 Item Spawner를 붙이면서 첫 주 FPS 프로젝트를 마무리했다.",
     "learning_process": "맵에 액터를 배치하고, 장전 기능과 아이템 스포너를 만들었다. 플레이 영상 링크도 함께 남겼다.",

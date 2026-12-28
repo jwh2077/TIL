@@ -22,7 +22,9 @@ window.TIL_FILES["data/algorithms/lc-566-reshape-the-matrix.js"] = [
     "verification": "LeetCode Accepted · 57 / 57 · 9/29 본인 제출 목록의 마지막 결과: 2026-08-17 Accepted (사이트 표시일, 학습일과 구분)",
     "submission_url": "https://leetcode.com/submissions/detail/2109243993/",
     "tags": [
-      "LeetCode"
+      "LeetCode",
+      "2차원 배열",
+      "행렬"
     ]
   }
 ];

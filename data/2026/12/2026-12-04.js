@@ -13,7 +13,8 @@ window.TIL_FILES["data/2026/12/2026-12-04.js"] = [
       "Unreal",
       "C++",
       "UI",
-      "DataTable"
+      "DataTable",
+      "캐릭터 외형"
     ],
     "activity": "team",
     "date_start": "2026-12-04",

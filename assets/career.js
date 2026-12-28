@@ -66,14 +66,13 @@ const remaining=docs.filter(d=>!groups.some(g=>g.items.includes(d)));
 if(remaining.length)groups.push({title:'기타 문서',items:remaining});
 const searchText=window.TIL_FILTERS?.searchText ?? (value=>String(value).trim().toLocaleLowerCase());
 const matches=(d,q)=>searchText([d.title,d.summary,d.markdown].join(' ')).includes(searchText(q));
-const matchingDocuments=q=>docs.filter(d=>matches(d,q));
 function catalog(q){
   const html=groups.map(group=>{
     const found=group.items.filter(d=>matches(d,q));
     if(!found.length)return '';
     return '<section class="document-group"><div class="document-group-heading"><h2>'+esc(group.title)+'</h2><span class="caption">'+found.length+'개 문서</span></div><ul class="document-list">'+found.map(d=>'<li><a href="#career='+encodeURIComponent(d.id)+'"><span><strong>'+esc(d.title)+'</strong><small>'+esc(d.summary)+'</small></span><span class="document-open">문서 열기 →</span></a></li>').join('')+'</ul></section>';
   }).join('');
-  return '<p class="document-count caption" role="status">'+matchingDocuments(q).length+'개 문서</p>'+(html||'<p class="empty">일치하는 문서가 없습니다.</p>');
+  return '<p class="document-count caption" role="status">'+docs.filter(d=>matches(d,q)).length+'개 문서</p>'+(html||'<p class="empty">일치하는 문서가 없습니다.</p>');
 }
 function hub(){
   return '<div class="document-hub"><header class="document-hub-header"><h1>문서</h1><p class="intro">포트폴리오, 지원 준비 자료와 기술 노트. 문서를 열어 읽거나 PDF로 저장할 수 있습니다.</p></header>'+
@@ -90,7 +89,6 @@ function detail(id){
 }
 window.TIL_CAREER={
   render:id=>window.TIL_SHOWCASE?.has(id)?window.TIL_PORTFOLIO?.detail(id)||window.TIL_SHOWCASE.detail(id):id?detail(id):hub(),
-  matchingDocuments,
   primaryDocuments:()=>groups[0].items.slice(),
   attach:root=>{
     const input=root.querySelector('#careerQuery');

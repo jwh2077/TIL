@@ -20,7 +20,10 @@ window.TIL_FILES["data/algorithms/pg-133502.js"] = [
     "code_title": "통과 제출을 바탕으로 정리한 코드",
     "solution_code": "#include <vector>\nusing namespace std;\nint solution(vector<int> ingredient) {\n    int answer = 0;\n    for (int i = 0; ingredient.size() > i; i++) {\n        if (ingredient[i] == 1 && ingredient[i + 3] == 1 &&\n            ingredient[i + 1] == 2 && ingredient[i + 2] == 3) {\n            ingredient.erase(ingredient.begin() + i, ingredient.begin() + i + 4);\n            i -= 4;\n            if (i < 0) i = -1;\n            answer++;\n        }\n    }\n    return answer;\n}",
     "tags": [
-      "프로그래머스"
+      "프로그래머스",
+      "배열",
+      "vector",
+      "배열 범위"
     ]
   }
 ];

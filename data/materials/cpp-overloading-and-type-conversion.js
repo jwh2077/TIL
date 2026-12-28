@@ -5,7 +5,7 @@ window.TIL_FILES["data/materials/cpp-overloading-and-type-conversion.js"] = [
     "title": "함수 오버로딩과 타입 변환",
     "summary": "함수 오버로딩 조건과 승격·표준 변환 예시.",
     "kind": "note",
-    "topic": "oop",
+    "topic": "syntax",
     "source_name": "Velog 원문",
     "source_url": "https://velog.io/@jwh4410/7.13",
     "status": "개념 중심 발췌 · 원문 링크",
@@ -26,6 +26,11 @@ window.TIL_FILES["data/materials/cpp-overloading-and-type-conversion.js"] = [
     "topics": [
       "cpp",
       "oop"
+    ],
+    "tags": [
+      "함수",
+      "오버로딩",
+      "타입 변환"
     ],
     "publication": "reference"
   }

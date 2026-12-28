@@ -5,9 +5,15 @@ window.TIL_FILES["data/materials/unreal-network-roles.js"] = [
     "title": "Unreal NetRole — LocalRole·RemoteRole과 로컬 제어",
     "summary": "Pawn의 역할을 서버·소유 클라이언트·다른 클라이언트에서 읽고, Possess 로그와 Authority·Ownership을 구분한다.",
     "kind": "note",
-    "topic": "unreal",
+    "topic": "network",
     "topics": [
       "unreal"
+    ],
+    "tags": [
+      "멀티플레이",
+      "NetRole",
+      "Possess",
+      "Ownership"
     ],
     "publication": "reference",
     "status": "멀티플레이",

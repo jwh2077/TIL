@@ -5,7 +5,7 @@ window.TIL_FILES["data/materials/unreal-actor-components.js"] = [
     "title": "Unreal Actor — 헤더 선언·컴포넌트 연결",
     "summary": "Item.h에 선언한 변수와 함수, SceneRoot와 메시 연결.",
     "kind": "note",
-    "topic": "unreal",
+    "topic": "actor",
     "source_name": "Velog 원문",
     "source_url": "https://velog.io/@jwh4410/Unreal-C",
     "status": "원문 확인 · 핵심 재구성",
@@ -30,6 +30,11 @@ window.TIL_FILES["data/materials/unreal-actor-components.js"] = [
     ],
     "topics": [
       "unreal"
+    ],
+    "tags": [
+      "Actor",
+      "컴포넌트",
+      "헤더"
     ],
     "publication": "reference",
     "references": [

@@ -5,9 +5,14 @@ window.TIL_FILES["data/materials/unreal-play-settings.js"] = [
     "title": "Unreal 프로젝트·에디터 설정 — 시작 맵, 실행 로그, 멀티플레이 테스트",
     "summary": "Maps & Modes에서 기본 맵과 GameMode 고르기, Standalone 실행 시 -log로 로그 창 열기, PIE에서 서버·클라이언트와 늦은 참가 테스트하기.",
     "kind": "note",
-    "topic": "unreal",
+    "topic": "build",
     "topics": [
       "unreal"
+    ],
+    "tags": [
+      "프로젝트 설정",
+      "PIE",
+      "멀티플레이"
     ],
     "publication": "reference",
     "status": "실행·테스트 설정",

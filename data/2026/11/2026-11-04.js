@@ -13,7 +13,8 @@ window.TIL_FILES["data/2026/11/2026-11-04.js"] = [
       "Unreal",
       "C++",
       "입력",
-      "멀티플레이"
+      "멀티플레이",
+      "캐릭터 이동"
     ],
     "activity": "team",
     "date_start": "2026-11-04",

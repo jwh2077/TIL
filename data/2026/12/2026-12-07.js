@@ -14,7 +14,8 @@ window.TIL_FILES["data/2026/12/2026-12-07.js"] = [
       "C++",
       "AI",
       "테스트",
-      "Git"
+      "Git",
+      "웨이브"
     ],
     "activity": "team",
     "date_start": "2026-12-07",

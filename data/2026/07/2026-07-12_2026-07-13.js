@@ -30,6 +30,7 @@ window.TIL_FILES["data/2026/07/2026-07-12_2026-07-13.js"] = [
       "개인 TextRPG 학습 기록"
     ],
     "primary_topic": "oop",
+    "topic": "syntax",
     "summary": "함수 오버로딩과 호출 순서(정확한 일치 → 승격 → 표준 변환 → 사용자 정의 변환)를 적고 함수 템플릿을 처음 봤다.",
     "date_start": "2026-07-12",
     "date_end": "2026-07-13",

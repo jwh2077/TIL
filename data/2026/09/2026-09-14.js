@@ -6,7 +6,8 @@ window.TIL_FILES["data/2026/09/2026-09-14.js"] = [
     "primary_topic": "unreal",
     "tags": [
       "Unreal",
-      "C++"
+      "C++",
+      "데이터 테이블"
     ],
     "phase": "직접 구현",
     "date_basis": "Git 커밋 작성일",

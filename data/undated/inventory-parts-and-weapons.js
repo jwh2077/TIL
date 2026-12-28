@@ -18,6 +18,10 @@ window.TIL_FILES["data/undated/inventory-parts-and-weapons.js"] = [
       "레벨 간 보존과 UI 장착의 최종 연결 확인"
     ],
     "primary_topic": "oop",
+    "tags": [
+      "Unreal",
+      "설계"
+    ],
     "verification_note": "ProjectPriest의 9월 4일~25일 기록과 함께 묶었다. 파츠 메모를 쓴 날짜는 모르며, 적어둔 계획이 모두 구현됐다는 뜻은 아니다.",
     "date_start": "2026-09-04",
     "date_label": "2026-09-04 ~ 2026-09-25 · 관련 프로젝트 기간",

@@ -22,7 +22,9 @@ window.TIL_FILES["data/project-period/ch3-moving-platforms.js"] = [
     "tags": [
       "Unreal",
       "C++",
-      "개인 프로젝트"
+      "개인 프로젝트",
+      "Actor",
+      "컴포넌트"
     ],
     "source": [
       "CH3_1-main.zip",

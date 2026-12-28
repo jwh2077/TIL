@@ -5,7 +5,7 @@ window.TIL_FILES["data/materials/cpp-function-and-class-templates.js"] = [
     "title": "함수 템플릿과 템플릿 클래스",
     "summary": "T로 타입을 바꿔 쓰는 함수와 Array 클래스 예제.",
     "kind": "note",
-    "topic": "oop",
+    "topic": "syntax",
     "source_name": "Velog 원문",
     "source_url": "https://velog.io/@jwh4410/7.16-gndjynps",
     "status": "개념 중심 발췌 · 원문 링크",
@@ -27,6 +27,11 @@ window.TIL_FILES["data/materials/cpp-function-and-class-templates.js"] = [
     "topics": [
       "cpp",
       "oop"
+    ],
+    "tags": [
+      "템플릿",
+      "함수",
+      "클래스"
     ],
     "publication": "reference",
     "references": [

@@ -12,7 +12,8 @@ window.TIL_FILES["data/2026/11/2026-11-23.js"] = [
     "primary_topic": "unreal",
     "tags": [
       "Unreal",
-      "협업"
+      "협업",
+      "발표"
     ],
     "activity": "team",
     "date_basis": "11월 23일 프로젝트 종료에 대한 사용자 확인과 당일 발표 피드백 메모",

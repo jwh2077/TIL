@@ -21,7 +21,9 @@ window.TIL_FILES["data/algorithms/lc-88-merge-sorted-array.js"] = [
     "verification": "LeetCode Accepted · 63 / 63 · 9/29 본인 제출 목록의 마지막 결과: 2026-09-08 Runtime Error (사이트 표시일, 학습일과 구분) · 위 통과 근거와 마지막 제출 결과는 서로 다른 제출",
     "submission_url": "https://leetcode.com/submissions/detail/2134457404/",
     "tags": [
-      "LeetCode"
+      "LeetCode",
+      "배열",
+      "정렬"
     ]
   }
 ];

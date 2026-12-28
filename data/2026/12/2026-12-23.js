@@ -15,7 +15,8 @@ window.TIL_FILES["data/2026/12/2026-12-23.js"] = [
       "NavMesh",
       "설계",
       "테스트",
-      "디버깅"
+      "디버깅",
+      "웨이브"
     ],
     "activity": "team",
     "date_start": "2026-12-23",

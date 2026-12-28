@@ -5,9 +5,13 @@ window.TIL_FILES["data/materials/unreal-modular-characters.js"] = [
     "title": "Unreal 모듈형 캐릭터 — Leader Pose 연결과 숨긴 메시의 본 갱신",
     "summary": "외형 파츠를 기본 Mesh에 연결하는 방법과 기본 메시를 숨겼을 때 본 자세를 계속 갱신하는 설정.",
     "kind": "note",
-    "topic": "unreal",
+    "topic": "character",
     "topics": [
       "unreal"
+    ],
+    "tags": [
+      "애니메이션",
+      "컴포넌트"
     ],
     "publication": "draft",
     "status": "초안",

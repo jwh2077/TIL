@@ -11,7 +11,9 @@ window.TIL_FILES["data/2026/11/2026-11-24.js"] = [
     "primary_topic": "unreal",
     "tags": [
       "Unreal",
-      "협업"
+      "협업",
+      "애니메이션",
+      "돌아보기"
     ],
     "activity": "team",
     "date_start": "2026-11-24",

@@ -5,9 +5,13 @@ window.TIL_FILES["data/materials/unreal-character-movement.js"] = [
     "title": "Unreal Character Movement — 이동 속도·가속·감속·회전",
     "summary": "최대 속도, 가속, 방향 전환, 입력을 놓은 뒤 감속에 영향을 주는 값을 상황별로 찾는 노트.",
     "kind": "note",
-    "topic": "unreal",
+    "topic": "character",
     "topics": [
       "unreal"
+    ],
+    "tags": [
+      "캐릭터 이동",
+      "입력"
     ],
     "publication": "draft",
     "status": "초안",

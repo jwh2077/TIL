@@ -27,6 +27,10 @@ window.TIL_FILES["data/materials/cpp-classes-and-oop.js"] = [
       "cpp",
       "oop"
     ],
+    "tags": [
+      "클래스",
+      "객체"
+    ],
     "publication": "reference",
     "references": [
       {

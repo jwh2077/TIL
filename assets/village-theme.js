@@ -1,21 +1,16 @@
-/* Tycoon village home (theme "village"). Loaded on demand by assets/loader.js and drawn in a shadow root.
+/* Tycoon village home (theme "village" in assets/themes.js).
    Every project is a lot whose building grows with its dated records; every algorithm record is a tree.
    The selected lot and the day on the slider live in history.state; the address stays #home. */
-window.TIL_VILLAGE = (() => {
+(() => {
   'use strict';
-  const kit = window.TIL_SITE_KIT, { esc, projects } = kit;
+  const TIL = window.TIL, { esc, profile } = TIL;
   const DAY = 864e5;
-  const byDate = (a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
-  const records = kit.records.filter(r => r.date).sort(byDate);
-  const problems = kit.algorithms().filter(a => a.date).sort(byDate);
-  const notes = kit.materials().filter(m => (m.publication || 'reference') === 'reference');
-  const documents = window.TIL_CAREER_DOCUMENTS || [];
-  const allDates = [...records, ...problems].map(x => x.date).sort();
+  const records = TIL.records({ sort: 'old' }).filter(r => r.date), problems = TIL.algorithms({ sort: 'old' }).filter(a => a.date);
+  const allDates = [...records, ...problems].map(item => item.date).sort();
   const firstDay = Date.parse(allDates[0]);
   const dayOf = date => Math.round((Date.parse(date) - firstDay) / DAY);
-  const dateOf = day => new Date(firstDay + day * DAY).toISOString().slice(0, 10).replaceAll('-', '.');
+  const dateOf = day => new Date(firstDay + day * DAY).toISOString().slice(0, 10);
   const lastDay = dayOf(allDates.at(-1));
-  const studyDays = [...new Set(allDates)].map(dayOf);
   const small = () => matchMedia('(max-width:900px)').matches;
 
   /* ---------- Isometric drawing: one unit is 20x10 px on the ground and 18 px high ---------- */
@@ -94,22 +89,24 @@ window.TIL_VILLAGE = (() => {
   };
 
   /* ---------- Lots ---------- */
-  // Drawing and place per project. Projects not listed here get a plain house on a new row in front.
+  // Drawing, place and short sign per project ID. Projects not listed here get a plain house on a new row in front.
   const PLACES = {
-    'FirstFPS': ['shooting', 8, 0], '개인 TextRPG': ['computer', 16, 0], '제13 던전': ['shop', 0, 8], '챕터 3 개인 프로젝트': ['platforms', 8, 8, '챕터 3 실습'],
-    'Project Priest': ['graveyard', 16, 8], '챕터 4 개인 프로젝트': ['race', 0, 16, 'ChatX · CX'], 'Don’t Drop': ['islands', 8, 16], '최종 프로젝트': ['tower', 16, 16]
+    'archive-46-69-72-73-74-46-50-53-20-b7-20-ccab-20-c8fc-20-42-6c-75-65-70-72-69-6e-74-20-d504-b85c-c81d-d2b8': ['shooting', 8, 0], // FirstFPS
+    'archive-ac1c-c778-20-54-65-78-74-52-50-47': ['computer', 16, 0], // 개인 TextRPG
+    'archive-d300-20-54-65-78-74-52-50-47': ['shop', 0, 8], // 제13 던전
+    'archive-cc55-d130-20-33-20-ac1c-c778-20-d504-b85c-c81d-d2b8': ['platforms', 8, 8, '챕터 3 실습'],
+    priest: ['graveyard', 16, 8], 'chapter-4': ['race', 0, 16, 'ChatX · CX'], 'chapter-4-team': ['islands', 8, 16], 'final-project': ['tower', 16, 16]
   };
   const lots = [
     { key: 'documents', name: '마을회관', build: 'hall', x: 0, y: -8 },
     { key: 'library', name: '자료실', build: 'library', x: 8, y: -8 },
     { key: 'algorithms', name: '훈련장', build: 'training', x: 16, y: -8, rows: problems },
-    { key: 'study', name: '첫 공부방', build: 'room', x: 0, y: 0, rows: records.filter(r => !r.project || !projects.some(p => kit.projectNames(p).includes(r.project))) }
+    { key: 'study', name: '첫 공부방', build: 'room', x: 0, y: 0, rows: records.filter(r => !r.project) }
   ];
   let extra = 0;
-  for (const project of projects) {
-    const rows = records.filter(r => kit.projectNames(project).includes(r.project));
-    const [build, x, y, name] = PLACES[project.title] || ['plain', extra % 3 * 8, 24 + Math.floor(extra++ / 3) * 8];
-    lots.push({ key: project.id, name: name || project.title, build, x, y, project, rows });
+  for (const project of TIL.projects()) {
+    const [build, x, y, name] = PLACES[project.id] || ['plain', extra % 3 * 8, 24 + Math.floor(extra++ / 3) * 8];
+    lots.push({ key: project.id, name: name || project.title, build, x, y, project, rows: records.filter(r => r.project === project.id) });
   }
   const lotOf = key => lots.find(l => l.key === key);
   const edge = { left: -3.2, right: 25.8, back: -11.2, front: Math.max(...lots.map(l => l.y)) + 9.8 };
@@ -117,8 +114,7 @@ window.TIL_VILLAGE = (() => {
   const bounds = { left: X(edge.left, edge.front), right: X(edge.right, edge.back), top: Y(edge.left, edge.back) - 30, bottom: Y(edge.right, edge.front) + 24 };
 
   function treeMarkup(x, y, problem) {
-    const solved = (problem.status || '').includes('통과');
-    return part(dayOf(problem.date), '<title>' + esc(problem.title) + '</title>' + (solved ? box(x - .1, y - .1, 0, .2, .2, .35, '#7a4f2c') + cone(x, y, .35, 9, 25, '#3f8a4c') : box(x - .05, y - .05, 0, .1, .1, .4, '#7a4f2c') + cone(x, y, .35, 4, 9, '#a9c24a')));
+    return part(dayOf(problem.date), '<title>' + esc(problem.title) + '</title>' + (problem.passed ? box(x - .1, y - .1, 0, .2, .2, .35, '#7a4f2c') + cone(x, y, .35, 9, 25, '#3f8a4c') : box(x - .05, y - .05, 0, .1, .1, .4, '#7a4f2c') + cone(x, y, .35, 4, 9, '#a9c24a')));
   }
   const part = (at, markup, cls = '') => '<g class="p' + cls + '" data-day="' + at + '">' + markup + '</g>';
   // One tree per algorithm record, evenly spaced around the island in date order.
@@ -154,13 +150,13 @@ window.TIL_VILLAGE = (() => {
   }
 
   /* ---------- Screen ---------- */
-  const SHELL = '<link rel="stylesheet" href="assets/village-theme.css"><div class="vg" style="visibility:hidden"><div class="world">' +
+  const SHELL = '<div class="vg"><div class="world">' +
     '<svg id="map" role="group" aria-label="학습 기록으로 만든 마을"></svg>' +
-    '<section class="win hud" aria-label="마을 현황"><h1>C++ · Unreal Engine 게임플레이 개발</h1><dl id="stats"></dl></section>' +
+    '<section class="win hud" aria-label="마을 현황"><h1>' + esc(profile.headline) + '</h1><dl id="stats"></dl></section>' +
     '<div class="zoom" role="group" aria-label="지도 크기"><button type="button" data-zoom="in" aria-label="확대">+</button><button type="button" data-zoom="out" aria-label="축소">−</button><button type="button" data-zoom="fit" class="fit">전체</button></div>' +
     '<section class="win time" aria-label="날짜별로 보기"><button type="button" id="play" class="btn">처음부터 보기</button><input type="range" id="day" min="0" aria-label="날짜"><p id="log"></p></section>' +
     '<aside class="win info" id="info" aria-label="선택한 건물"></aside></div>' +
-    '<footer><button type="button" id="reopen" class="btn">건물 정보</button><p>화면 구성과 글 정리에 AI의 도움을 받았으며, 내용과 코드는 제 실제 학습·작업 기록을 바탕으로 했습니다.</p><slot name="theme" style="visibility:visible"></slot></footer></div>';
+    '<footer><button type="button" id="reopen" class="btn">건물 정보</button><p>' + esc(profile.notice) + '</p><slot name="theme"></slot></footer></div>';
 
   let root = null, frame = null, parts = [], timer = 0, drawn = '';
   let day = lastDay, selected = '', panel = true;
@@ -214,32 +210,32 @@ window.TIL_VILLAGE = (() => {
   }
 
   /* Building panel */
-  const link = (href, label, side = '') => '<li><a href="' + esc(href) + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + (side ? '<time>' + esc(side) + '</time>' : '') + '<span>' + esc(label) + '</span></a></li>';
+  const link = (href, label, date = '') => '<li><a href="' + esc(href) + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + (date ? '<time>' + shortDate(date) + '</time>' : '') + '<span>' + esc(label) + '</span></a></li>';
+  // Titles leave out the project name when the panel already says it.
+  const list = (items, title = item => item.title, date = item => item.date) => items.length ? '<ul>' + items.map(item => link(item.link, title(item), date(item))).join('') + '</ul>' : '';
   const section = (title, body) => body ? '<h3>' + title + '</h3>' + body : '';
   const shortDate = date => date.slice(5).replace('-', '.');
   const button = (href, label) => '<a class="btn" href="' + esc(href) + '">' + label + '</a>';
   function lotPanel(lot) {
     const done = (lot.rows || []).filter(r => dayOf(r.date) <= day).reverse();
     const empty = '<p>이 날짜에는 아직 시작하지 않았습니다.</p>';
-    if (lot.key === 'documents') return ['이력서·문서', '<h2>마을회관</h2><p>이력서와 포트폴리오, 기술 노트를 모아 둔 곳입니다.</p><div class="acts">' + button('#career=resume', '이력서 보기') + '</div>' +
-      section('문서 ' + documents.length + '개', '<ul>' + documents.map(d => link('#career=' + encodeURIComponent(d.id), d.title)).join('') + '</ul>') + section('연락', '<ul>' + link('https://github.com/jwh2077', 'GitHub') + link('mailto:jwh2077@gmail.com', 'jwh2077@gmail.com') + '</ul>')];
-    if (lot.key === 'library') {
-      const groups = (window.TIL_LIBRARY_NAVIGATION || []).map(f => [f.title, notes.filter(n => f.topics.some(t => t.documents.includes(n.id)))]);
-      const rest = notes.filter(n => !groups.some(([, list]) => list.includes(n)));
-      return ['자료실', '<h2>자료실</h2><p>필요할 때 다시 펼쳐 보는 정리 노트 ' + notes.length + '개입니다.</p><div class="acts">' + button('#library', '자료실 열기') + '</div>' +
-        [...groups, ['기타', rest]].filter(([, list]) => list.length).map(([title, list]) => section(esc(title), '<ul>' + list.map(n => link('#material=' + encodeURIComponent(n.id), n.title)).join('') + '</ul>')).join('')];
+    if (lot.key === 'documents') {
+      const documents = TIL.documents();
+      return ['이력서·문서', '<h2>마을회관</h2><p>이력서와 포트폴리오, 기술 노트를 모아 둔 곳입니다.</p><div class="acts">' + button('#career=resume', '이력서 보기') + '</div>' +
+        section('문서 ' + documents.length + '개', list(documents)) + section('연락', '<ul>' + link(profile.github, 'GitHub') + link('mailto:' + profile.email, profile.email) + '</ul>')];
     }
+    if (lot.key === 'library') return ['자료실', '<h2>자료실</h2><p>필요할 때 다시 펼쳐 보는 정리 노트 ' + TIL.stats().notes + '개입니다.</p><div class="acts">' + button('#library', '자료실 열기') + '</div>' +
+      TIL.shelf({ by: 'field', kind: 'note' }).map(shelf => section(esc(shelf.title), list(shelf.items))).join('')];
     if (lot.key === 'algorithms') {
-      const passed = done.filter(a => (a.status || '').includes('통과')).length;
+      const passed = done.filter(a => a.passed).length;
       return ['알고리즘', '<h2>훈련장</h2>' + (done.length ? '<p>섬 둘레의 나무 한 그루가 풀이 기록 하나입니다. 큰 나무 ' + passed + '그루는 통과한 문제' + (done.length > passed ? ', 어린나무 ' + (done.length - passed) + '그루는 아직 통과하지 못한 문제' : '') + '입니다.</p>' : empty) +
-        '<div class="acts">' + button('#algorithms', '알고리즘 열기') + '</div>' + section('풀이 기록 ' + done.length + '개', done.length ? '<ul>' + done.map(a => link('#algorithm=' + encodeURIComponent(a.id), a.title, shortDate(a.date))).join('') + '</ul>' : '')];
+        '<div class="acts">' + button('#algorithms', '알고리즘 열기') + '</div>' + section('풀이 기록 ' + done.length + '개', list(done))];
     }
-    const p = lot.project, history = section('작업 기록 ' + done.length + '개', done.length ? '<ul>' + done.map(r => link('#record=' + encodeURIComponent(r.id), p && r.title.startsWith(p.title + ' · ') ? r.title.slice(p.title.length + 3) : r.title, shortDate(r.date))).join('') + '</ul>' : '');
+    const p = lot.project, history = section('작업 기록 ' + done.length + '개', list(done, r => p ? r.shortTitle : r.title));
     if (!p) return ['처음 배운 것들', '<h2>' + esc(lot.name) + '</h2>' + (done.length ? '<p>프로젝트를 시작하기 전과 사이사이에 따로 공부한 기록입니다.</p>' : empty) + history];
-    const role = p.cardRole || p.role_summary, video = p.media?.url || p.parts?.find(x => x.video)?.video;
-    return [p.activity === 'team' ? '팀 프로젝트' : '개인 프로젝트', (p.cover?.src ? '<img src="' + esc(p.cover.still && matchMedia('(prefers-reduced-motion:reduce)').matches ? p.cover.still : p.cover.src) + '" alt="' + esc(p.cover.alt) + '">' : '') +
-      '<h2>' + esc(lot.name) + '</h2><small>' + esc([p.period, p.team].filter(Boolean).join(' · ')) + '</small>' + (done.length ? '<p>' + esc(p.gameplay || p.summary) + '</p>' + (role ? '<p class="role"><b>맡은 일</b>' + esc(role) + '</p>' : '') : empty) +
-      '<div class="acts">' + button('#project=' + encodeURIComponent(p.id), '프로젝트 보기') + (video ? '<a class="btn plain" href="' + esc(video) + '" target="_blank" rel="noopener noreferrer">플레이 영상</a>' : '') + '</div>' + history];
+    return [p.activity === 'team' ? '팀 프로젝트' : '개인 프로젝트', (p.image ? '<img src="' + esc(p.image.src) + '" alt="' + esc(p.image.alt) + '">' : '') +
+      '<h2>' + esc(lot.name) + '</h2><small>' + esc([p.dateLabel, p.team].filter(Boolean).join(' · ')) + '</small>' + (done.length ? '<p>' + esc(p.intro) + '</p>' + (p.role ? '<p class="role"><b>맡은 일</b>' + esc(p.role) + '</p>' : '') : empty) +
+      '<div class="acts">' + button(p.link, '프로젝트 보기') + (p.video ? '<a class="btn plain" href="' + esc(p.video) + '" target="_blank" rel="noopener noreferrer">플레이 영상</a>' : '') + '</div>' + history];
   }
   function drawPanel() {
     const [kind, body] = lotPanel(lotOf(selected));
@@ -265,10 +261,10 @@ window.TIL_VILLAGE = (() => {
   function showDay(next, follow) {
     day = Math.max(0, Math.min(lastDay, next));
     for (const p of parts) p.node.classList.toggle('no', p.day > day);
-    const done = records.filter(r => dayOf(r.date) <= day), latest = done.at(-1), date = dateOf(day);
+    const to = dateOf(day), date = to.replaceAll('-', '.'), latest = records.findLast(r => r.date <= to), grown = TIL.stats({ kind: ['record', 'algorithm'], to });
     $('day').value = day; $('day').setAttribute('aria-valuetext', date);
-    $('stats').innerHTML = [['날짜', date], ['공부한 날', studyDays.filter(d => d <= day).length], ['기록', done.length], ['나무', problems.filter(a => dayOf(a.date) <= day).length]].map(([name, value]) => '<div><dt>' + name + '</dt><dd>' + value + '</dd></div>').join('');
-    $('log').innerHTML = latest ? '<time>' + shortDate(latest.date) + '</time><a href="#record=' + encodeURIComponent(latest.id) + '">' + esc(latest.title) + '</a>' : '';
+    $('stats').innerHTML = [['날짜', date], ['공부한 날', grown.days], ['기록', grown.records], ['나무', grown.algorithms]].map(([name, value]) => '<div><dt>' + name + '</dt><dd>' + value + '</dd></div>').join('');
+    $('log').innerHTML = latest ? '<time>' + shortDate(latest.date) + '</time>' + TIL.link(latest, latest.title) : '';
     const lot = lots.find(l => l.key !== 'algorithms' && l.rows?.includes(latest));
     if (lot) $('walker').style.transform = 'translate(' + X(lot.x + 3, lot.y + 7) + 'px,' + Y(lot.x + 3, lot.y + 7) + 'px)';
     if (follow && lot && lot.key !== selected) select(lot.key, false); else drawPanel();
@@ -277,7 +273,7 @@ window.TIL_VILLAGE = (() => {
   function playAll() {
     if (timer) { stop(); save(); return; }
     showDay(0, true); $('play').textContent = '멈추기';
-    timer = setInterval(() => { if (!root.host.isConnected) return stop(); if (day >= lastDay) { stop(); save(); return; } showDay(day + 1, true); }, 130);
+    timer = setInterval(() => { if (day >= lastDay) { stop(); save(); return; } showDay(day + 1, true); }, 130);
   }
 
   /* Input */
@@ -327,13 +323,8 @@ window.TIL_VILLAGE = (() => {
     event.preventDefault(); if (timer) stop(); select(lot.dataset.lot);
   }
 
-  function attach(page) {
-    const host = page.querySelector('.village-host');
-    if (!host) return;
-    stop();
-    root = host.attachShadow({ mode: 'open' });
-    root.innerHTML = SHELL; drawn = '';
-    frame = one('.vg');
+  function start(shadow, signal) {
+    root = shadow; frame = one('.vg'); drawn = '';
     $('map').innerHTML = mapMarkup();
     parts = all('[data-day]').map(node => ({ node, day: Number(node.dataset.day) }));
     const saved = history.state?.village || {}, latest = lots.find(l => l.project && l.rows.includes(records.at(-1))) || lots.find(l => l.project);
@@ -348,11 +339,10 @@ window.TIL_VILLAGE = (() => {
     frame.addEventListener('keydown', onKey);
     $('map').addEventListener('focusin', event => { const lot = event.target.closest('[data-lot]'); if (lot?.matches(':focus-visible')) reveal(lotOf(lot.dataset.lot)); });
     showDay(day, false);
-    const styles = one('link');
-    styles.onload = styles.onerror = () => {
-      homeCamera(); frame.style.visibility = '';
-      new ResizeObserver(() => { if (camera.fitted) fitCamera(); else drawCamera(); }).observe(one('.world'));
-    };
+    homeCamera();
+    const resized = new ResizeObserver(() => { if (camera.fitted) fitCamera(); else drawCamera(); });
+    resized.observe(one('.world'));
+    signal.addEventListener('abort', () => { stop(); resized.disconnect(); });
   }
-  return { attach };
+  TIL.theme('village', { html: SHELL, start });
 })();

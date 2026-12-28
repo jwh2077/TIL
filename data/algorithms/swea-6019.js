@@ -23,7 +23,9 @@ window.TIL_FILES["data/algorithms/swea-6019.js"] = [
     "verification": "SWEA Pass · 제출 2026-09-23 08:44 · 512 ms / 5,832 KB",
     "submission_url": "https://swexpertacademy.com/main/code/problem/problemSubmitHistory.do?contestProbId=AWajaTmaZw4DFAWM",
     "tags": [
-      "SWEA"
+      "SWEA",
+      "실수 연산",
+      "입출력"
     ]
   }
 ];

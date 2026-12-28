@@ -23,7 +23,10 @@ window.TIL_FILES["data/algorithms/swea-16910.js"] = [
     "verification": "SWEA Pass · 제출 2026-09-10 08:42 · 38 ms / 5,832 KB",
     "submission_url": "https://swexpertacademy.com/main/code/problem/problemSubmitHistory.do?contestProbId=AYcllbDqUVgDFASR",
     "tags": [
-      "SWEA"
+      "SWEA",
+      "좌표",
+      "완전 탐색",
+      "중첩 반복문"
     ]
   }
 ];

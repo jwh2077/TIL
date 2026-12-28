@@ -5,7 +5,7 @@ window.TIL_FILES["data/materials/cpp-loops.js"] = [
     "title": "C++ 반복문 — for, while, break, continue",
     "summary": "for와 while의 반복 순서, break와 continue를 만난 뒤 어디서 실행을 이어가는지 비교한다.",
     "kind": "note",
-    "topic": "cpp",
+    "topic": "syntax",
     "source_name": "26.08.24.txt",
     "status": "원본 예제 보존 · 질문 별도 표시",
     "sections": [
@@ -32,6 +32,9 @@ window.TIL_FILES["data/materials/cpp-loops.js"] = [
     ],
     "topics": [
       "cpp"
+    ],
+    "tags": [
+      "반복문"
     ],
     "publication": "reference",
     "notice": "원본 파일의 주석 표기 메모는 사용 도구와 처리 결과가 확인되지 않아 로컬 검토 메모에 별도로 보관했다."

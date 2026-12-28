@@ -5,7 +5,7 @@ window.TIL_FILES["data/materials/unreal-containers.js"] = [
     "title": "Unreal 자료구조 · TArray / TMap / TSet",
     "summary": "TArray, TMap, TSet의 용도와 기본 예제. 아직 실행 전인 초안.",
     "kind": "file",
-    "topic": "unreal",
+    "topic": "containers",
     "status": "게시 준비 초안 · 예제 실행 확인 필요",
     "source_name": "자료구조.html",
     "source_url": "data/guides/stl-reference.html",
@@ -41,6 +41,11 @@ window.TIL_FILES["data/materials/unreal-containers.js"] = [
     "topics": [
       "unreal",
       "ds"
+    ],
+    "tags": [
+      "TArray",
+      "TMap",
+      "TSet"
     ],
     "publication": "draft",
     "notice": "아래 예제는 Unreal에서 컴파일·실행 확인 전인 초안이다.",

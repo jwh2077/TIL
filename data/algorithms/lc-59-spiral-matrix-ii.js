@@ -22,7 +22,9 @@ window.TIL_FILES["data/algorithms/lc-59-spiral-matrix-ii.js"] = [
     "verification": "LeetCode Accepted · 20 / 20 · 당시 결과: Runtime 0 ms / Beats 100.00% · 9/29 본인 제출 목록의 마지막 결과: 2026-08-17 Accepted (사이트 표시일, 학습일과 구분)",
     "submission_url": "https://leetcode.com/submissions/detail/2109446133/",
     "tags": [
-      "LeetCode"
+      "LeetCode",
+      "2차원 배열",
+      "행렬"
     ]
   }
 ];

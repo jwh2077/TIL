@@ -5,9 +5,14 @@ window.TIL_FILES["data/materials/unreal-multiplayer-basics.js"] = [
     "title": "Unreal 멀티플레이 — 클래스 역할·서버·복제",
     "summary": "서버·클래스별 역할, 접속 흐름과 Property Replication의 방향·Replicated·DOREPLIFETIME 설정.",
     "kind": "note",
-    "topic": "unreal",
+    "topic": "network",
     "topics": [
       "unreal"
+    ],
+    "tags": [
+      "멀티플레이",
+      "서버",
+      "Replication"
     ],
     "publication": "reference",
     "status": "멀티플레이 개념 정리",

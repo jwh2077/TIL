@@ -22,7 +22,9 @@ window.TIL_FILES["data/algorithms/lc-2022-convert-1d-array-into-2d-array.js"] = 
     "verification": "LeetCode Accepted · 107 / 107 · 9/29 본인 제출 목록의 마지막 결과: 2026-08-17 Accepted (사이트 표시일, 학습일과 구분) · 학습일 8월 14일, 코드를 질문한 대화 8월 17일",
     "submission_url": "https://leetcode.com/submissions/detail/2109169458/",
     "tags": [
-      "LeetCode"
+      "LeetCode",
+      "배열",
+      "2차원 배열"
     ]
   }
 ];

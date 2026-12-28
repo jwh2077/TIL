@@ -32,7 +32,8 @@ window.TIL_FILES["data/2026/09/2026-09-02.js"] = [
     "tags": [
       "Unreal",
       "C++",
-      "개인 프로젝트"
+      "개인 프로젝트",
+      "웨이브"
     ],
     "date_basis": "Git 커밋 작성일 · 공식 수업 주차 미확인",
     "repository": "https://github.com/jwh2077/CH3",

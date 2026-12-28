@@ -21,7 +21,9 @@ window.TIL_FILES["data/algorithms/lc-26-remove-duplicates-from-sorted-array.js"]
     "solution_code": "class Solution {\npublic:\n    int removeDuplicates(vector<int>& nums) {\n        for(int i = -100; i <= 100;i++) {\n            bool era = false;\n            for(int index = 0; index < nums.size();index++) {\n                if(!era && nums[index] == i) era = true;\n                else if(era && nums[index] == i) { nums.erase(nums.begin() + index); index--; }\n            }\n        }\n        return nums.size();\n    }\n};",
     "submission_url": "https://leetcode.com/submissions/detail/2125551510/",
     "tags": [
-      "LeetCode"
+      "LeetCode",
+      "배열",
+      "vector"
     ]
   }
 ];

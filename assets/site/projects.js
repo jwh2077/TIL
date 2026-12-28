@@ -1,7 +1,7 @@
 /* Project list, project detail, team project detail and reflection pages. */
 (() => {
   'use strict';
-  const kit=window.TIL_SITE_KIT,{$,esc,projects,featured,projectRecords,recordURL,links,section,mediaLink,relatedRecords,caseFor}=kit;
+  const TIL=window.TIL,kit=window.TIL_SITE_KIT,{$,esc,projects,featured,projectRecords,recordURL,links,section,mediaLink,relatedRecords,caseFor}=kit;
   const sitePages=$('#sitePages');
   function projectCover(p){
     return p.cover ? '<img class="project-cover" src="'+esc(p.cover.src)+'" alt="'+esc(p.cover.alt)+'" width="960" height="540">' : '';
@@ -79,7 +79,7 @@
         const index=p.work.indexOf(w);
         const figures=window.TIL_SHOWCASE.workFigures(w.figures);
         const recordsMarkup=relatedRecords(w.ids);
-        const relatedMaterials=kit.materials().filter(m=>m.publication!=='draft'&&(m.related_ids||[]).some(id=>w.ids.includes(id))).map(m=>'<a class="related-button" href="#material='+encodeURIComponent(m.id)+'">'+esc(m.title)+' →</a>').join('');
+        const relatedMaterials=TIL.notes().filter(note=>w.ids.some(id=>note.links.includes('record:'+id))).map(note=>'<a class="related-button" href="'+esc(note.link)+'">'+esc(note.title)+' →</a>').join('');
         return '<details class="work-entry team-work-entry" id="project-work-'+index+'"><summary>'+esc(w.title)+'</summary><div class="work-entry-body"><p>'+esc(w.text)+'</p>'+details(w)+figures+(w.note?'<p class="caption">덧붙임<br>'+esc(w.note)+'</p>':'')+(recordsMarkup?'<div class="team-work-records"><h4>관련 작업 기록</h4><div class="related-list">'+recordsMarkup+'</div></div>':'')+(relatedMaterials?'<div class="team-work-records"><h4>관련 자료실</h4><div class="related-list">'+relatedMaterials+'</div></div>':'')+'</div></details>';
       }).join('')+'</div></div>';
     }).join(''));

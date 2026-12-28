@@ -5,9 +5,14 @@ window.TIL_FILES["data/materials/unreal-rpc.js"] = [
     "title": "Unreal RPC — Server·Client·NetMulticast 호출 조건",
     "summary": "RPC 호출 조건과 소유 연결, PlayerController별 채팅 전달, Reliable·WithValidation 옵션.",
     "kind": "note",
-    "topic": "unreal",
+    "topic": "network",
     "topics": [
       "unreal"
+    ],
+    "tags": [
+      "멀티플레이",
+      "RPC",
+      "Ownership"
     ],
     "publication": "reference",
     "status": "멀티플레이",

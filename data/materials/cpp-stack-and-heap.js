@@ -34,6 +34,10 @@ window.TIL_FILES["data/materials/cpp-stack-and-heap.js"] = [
       "cpp",
       "memory"
     ],
+    "tags": [
+      "메모리",
+      "포인터"
+    ],
     "publication": "reference",
     "references": [
       {

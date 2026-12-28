@@ -2,9 +2,20 @@ window.TIL_FILES = window.TIL_FILES || {};
 window.TIL_FILES["data/materials/algorithm-techniques.js"] = [
   {
     "kind": "note",
-    "topic": "ds",
+    "topic": "technique",
     "topics": [
       "ds"
+    ],
+    "tags": [
+      "선형 탐색",
+      "이진 탐색",
+      "DFS",
+      "BFS",
+      "완전 탐색",
+      "DP",
+      "그리디",
+      "백트래킹",
+      "재귀"
     ],
     "publication": "reference",
     "status": "개념 참고",

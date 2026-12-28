@@ -22,7 +22,9 @@ window.TIL_FILES["data/algorithms/lc-1603-design-parking-system.js"] = [
     "verification": "LeetCode Accepted · 102 / 102 · 9/29 본인 제출 목록의 마지막 결과: 2026-09-04 Accepted (사이트 표시일, 학습일과 구분)",
     "submission_url": "https://leetcode.com/submissions/detail/2130652933/",
     "tags": [
-      "LeetCode"
+      "LeetCode",
+      "클래스",
+      "배열"
     ]
   }
 ];

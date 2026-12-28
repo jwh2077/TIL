@@ -33,6 +33,7 @@ window.TIL_FILES["data/2026/07/2026-07-30.js"] = [
       "팀 작업 기록"
     ],
     "primary_topic": "project",
+    "topic": "oop",
     "summary": "Logger 기록을 연결하고, 브랜치 흐름을 맞추고, 콘솔 한글 깨짐을 UTF-8 설정으로 고쳤다.",
     "date_start": "2026-07-30",
     "date_label": "2026-07-30",

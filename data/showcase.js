@@ -24,7 +24,7 @@ window.TIL_SHOWCASE_DATA=[
       "NavMesh",
       "Subsystem"
     ],
-    "projectName": "최종 프로젝트",
+    "project": "final-project",
     "own": [
       "적 폰과 대상 고르기·이동·두뇌 컴포넌트",
       "던전 웨이브와 보스 소환 요청",
@@ -84,7 +84,7 @@ window.TIL_SHOWCASE_DATA=[
     lead:'공격 모션은 나오는데 피해가 들어가지 않던 문제를 추적했습니다. 적 전방 95 cm·고정 30 Hz 자동화 테스트에서 손 Sphere는 50회 중 24회(48%), 바꾼 루트 Box는 50회 중 50회(100%) 피해가 들어갔습니다.',
     summary:'순찰부터 추적·공격까지 이어지는 AI와 무기 파츠 정보를 게임 및 UI에 전달하는 기능을 담당했습니다.',
     tags:['Behavior Tree','Blackboard','DataTable'],
-    projectName:'Project Priest',
+    project:'priest',
     own:['근접·원거리 적의 순찰, 감지, 추적, 공격 조건 연결','파츠 장착과 능력치 데이터·UI 연동','공격 판정 및 사망 Mesh 처리 점검'],
     challenge:'공격 애니메이션은 실행되지만 조건에 따라 피해가 적용되지 않았습니다. AI는 플레이어를 놓친 순간 대상 정보를 비우면 전투 흐름이 갑자기 끊기는 문제도 있었습니다.',
     approach:'Behavior Tree와 Blackboard의 조건을 나눠 확인하고, 공격에서는 Box Overlap, 저장된 대상, Anim Notify 실행 시점을 순서대로 점검했습니다. 충돌 Box의 높이를 조정했을 때 판정이 더 안정적으로 들어오는 현상을 확인했습니다. Notify 순간에 겹침 검사가 비는 경우가 잦다고 판단해, 손 Sphere 검사 대신 사거리 안의 플레이어를 미리 기억해 두는 방식으로 바꿨습니다. 파츠 정보는 메뉴에서 장착한 상태가 게임 시작 후에도 유지되도록 GameInstanceSubsystem에 두었습니다.',
@@ -104,7 +104,7 @@ window.TIL_SHOWCASE_DATA=[
   {
     homeStory:{linkLabel:'가드 이동 작업 기록',title:'가드를 풀면 방어구 무게에 맞춰 이동 속도를 다시 계산한다',text:'가드를 풀 때 기본 속도로 되돌리면 무거운 방어구의 감속 효과까지 사라질 수 있습니다. 가드 상태가 바뀌는 순간 캐릭터가 알림을 받아, 현재 방어구 무게와 가드 여부로 이동 속도를 다시 계산하도록 바꿨습니다.',record:'20261117-dont-drop'},
     id:'case-dontdrop',merged:true,index:'01',title:'Don’t Drop',kind:'팀 멀티플레이 게임 · 5명',status:'발표 완료',
-    projectName:'Don’t Drop',
+    project:'chapter-4-team',
     period:'2026.10~11',engine:'Unreal Engine 5.6 · C++',role:'캐릭터 이동 · 입력 · 전투 연결',
     lead:'방어구 무게에 따라 이동 속도가 달라지도록 연결했습니다. 키를 놓은 뒤 멈추기까지 갑옷 없음은 0.25초, 무거운 갑옷은 0.73초가 걸렸습니다(12월 4일 자동화 테스트, 조건당 5회).',
     summary:'이동 설정을 DataTable에서 읽고, 무게 변화 이벤트와 공격·가드 입력을 캐릭터 코드에 연결했습니다.',
@@ -127,6 +127,8 @@ window.TIL_SHOWCASE_DATA=[
   {
     // Home page “개인 실습” paragraph.
     practiceText:'숫자 야구의 정답 판정은 서버의 GameMode에 두고, 이름과 시도 횟수는 PlayerState에 저장했습니다. 채팅은 서버가 각 플레이어의 Client RPC를 호출해 전달하도록 코드를 작성했습니다.',
+    // part: 프로젝트 전체가 아니라 그 안의 한 갈래만 다룬 사례.
+    project:'chapter-4',part:'ChatX · 숫자 야구',
     id:'case-chatx',index:'04',title:'ChatX · 숫자 야구',kind:'개인 멀티플레이 실습',status:'학습·구현 기록',
     period:'2026.10',engine:'Unreal Engine · C++',role:'게임 규칙 · 채팅 RPC · 상태 복제',
     lead:'서버에서 규칙을 판정하고 클라이언트에 필요한 정보를 전달하는 흐름을 작성했습니다.',
@@ -147,7 +149,7 @@ window.TIL_SHOWCASE_DATA=[
     lead:'상점 기능을 구현하고 아이템 소유권과 클래스 책임을 분리했습니다.',
     summary:'아이템 구매·판매와 데이터 기록, unique_ptr을 이용한 Item 관리 구조를 다뤘습니다.',
     tags:['C++','std::unique_ptr','Git 협업'],
-    projectName:'제13 던전',
+    project:'archive-d300-20-54-65-78-74-52-50-47',
     own:['Shop 구매·판매 기능과 Item 클래스 분리','std::unique_ptr<Item> 기반 관리','Logger 데이터 집계 및 Git 협업'],
     challenge:'아이템 관리와 상점 처리를 한 구조에 계속 추가하면 책임이 섞이기 쉬웠습니다. 팀 작업에서는 병합과 작업 범위 조율도 필요했습니다.',
     approach:'Shop과 Item을 분리하고 unique_ptr을 통해 아이템의 소유권을 관리했습니다. Git 브랜치와 PR로 작업을 올리고 병합했습니다.',

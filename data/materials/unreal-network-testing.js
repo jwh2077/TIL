@@ -5,9 +5,17 @@ window.TIL_FILES["data/materials/unreal-network-testing.js"] = [
     "title": "Unreal 전용 서버 — 실행 설정과 연결·소유 관계",
     "summary": "전용 서버와 두 클라이언트의 관계, 실행 위치, NetDriver의 연결 관리와 Owner를 따라 Owning Connection을 찾는 흐름.",
     "kind": "note",
-    "topic": "unreal",
+    "topic": "network",
     "topics": [
       "unreal"
+    ],
+    "tags": [
+      "멀티플레이",
+      "서버",
+      "NetConnection",
+      "Ownership",
+      "NetMode",
+      "PIE"
     ],
     "publication": "reference",
     "status": "멀티플레이 실행·디버깅",

@@ -105,6 +105,14 @@ window.TIL_FILES["data/materials/stl-foundation.js"] = [
       "cpp",
       "stl"
     ],
+    "tags": [
+      "STL",
+      "vector",
+      "map",
+      "문자열",
+      "스택",
+      "큐"
+    ],
     "publication": "reference",
     "references": [
       {

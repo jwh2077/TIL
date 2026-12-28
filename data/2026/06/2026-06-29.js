@@ -11,7 +11,9 @@ window.TIL_FILES["data/2026/06/2026-06-29.js"] = [
       "Unreal",
       "Blueprint",
       "실습",
-      "개념정리"
+      "개념정리",
+      "입력",
+      "반복문"
     ],
     "study_content": "Enhanced Input으로 이동, 시점 회전, 조준을 붙여봤다. 같은 날 C에서는 복합 대입·증감·논리·조건(삼항) 연산자와 switch-case, while·for·do 반복문을 공부하고, 정수 5개를 입력받아 누적 합·누적 곱·최댓값·최솟값을 구하는 연습을 했다.",
     "learning_process": "IA_Move와 IA_Look은 X, Y 두 값이 필요해서 Axis2D로 만들고 IA_Aim은 누른 상태만 구분하면 돼서 Bool로 만들었다. IMC_FPS에서 키를 연결한 뒤 Move의 X는 오른쪽, Y는 앞쪽 이동에 썼다. Look은 마우스 X, Y를 Yaw와 Pitch에 연결했고 Aim은 Started가 들어올 때마다 IsAiming을 반대로 바꿨다.",

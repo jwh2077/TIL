@@ -22,7 +22,10 @@ window.TIL_FILES["data/algorithms/lc-121-best-time-to-buy-and-sell-stock.js"] = 
     "verification": "LeetCode Accepted · 213 / 213 · 9/29 본인 제출 목록의 마지막 결과: 2026-09-03 Accepted (사이트 표시일, 학습일과 구분)",
     "submission_url": "https://leetcode.com/submissions/detail/2129035853/",
     "tags": [
-      "LeetCode"
+      "LeetCode",
+      "그리디",
+      "배열",
+      "최댓값"
     ]
   }
 ];

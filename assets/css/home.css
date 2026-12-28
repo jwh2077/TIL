@@ -206,28 +206,19 @@
  .folio-skills dl>div{grid-template-columns:76px minmax(0,1fr)}
  .pf-footer-theme{margin-top:16px}
 }
-/* Unreal Editor theme: the page around assets/editor-theme.js. */
-body.editor-home{background:#101010}
-body.editor-home .site-header{display:none}
-body.editor-home .layout{display:block;max-width:none}
-body.editor-home[data-portfolio-theme] main{width:auto;max-width:none;margin:0;padding:0}
-.editor-home #sitePages>.caption{margin:0;padding:24px;color:#d0d0d0}
-.editor-host .pf-footer-theme{--pf-paper:#2b2b2b;--pf-ink:#e0e0e0;--pf-dim:#a6a6a6;--pf-line:#454545;--pf-accent:#7ab8ff;--pf-soft:#1f3550;margin:0}
-body.editor-home .pf-settings>summary{min-height:28px;padding:2px 10px}
-body.editor-home .pf-settings-panel{left:auto;right:0}
-@media(max-width:760px){
- body.editor-home .pf-settings>summary{min-height:44px}
- body.editor-home .pf-settings-panel{left:0;right:auto}
-}
-/* Tycoon village theme: the site header stays, assets/village-theme.js fills the rest of the window. */
-body.village-home{display:flex;flex-direction:column;height:100dvh;background:#a4d0e0}
-body.village-home>.site-header{flex:none}
-body.village-home .layout{display:block;flex:1;width:100%;max-width:none;min-height:0;margin:0}
-body.village-home[data-portfolio-theme] main{width:auto;max-width:none;height:100%;margin:0;padding:0}
-body.village-home :is(#sitePages,.village-host){height:100%}
-.village-home #sitePages>.caption{margin:0;padding:24px;color:#22303a}
-.village-host .pf-footer-theme{margin:0}
-body.village-home .pf-settings>summary{min-height:32px;padding:2px 10px}
-body.village-home .pf-settings-panel{left:auto;right:0}
-@media(max-width:900px){body.village-home .pf-settings>summary{min-height:44px}}
+/* Homes that a theme draws itself (assets/themes.js): the whole width below the site header, or the whole window. */
+body.theme-home{display:flex;flex-direction:column;min-height:100dvh;background:var(--theme-back)}
+body.theme-home>.site-header{flex:none}
+body.theme-bare>.site-header{display:none}
+body.theme-home .layout{display:block;flex:1 0 auto;width:100%;max-width:none;margin:0}
+body.theme-home[data-portfolio-theme] main{width:auto;max-width:none;margin:0;padding:0}
+body.theme-fill{height:100dvh}
+body.theme-fill .layout{flex:1;min-height:0}
+body.theme-fill :is(main,#sitePages,.theme-host){height:100%}
+.theme-home #sitePages>.caption{margin:0;padding:24px;color:var(--theme-ink,inherit)}
+.theme-host .pf-footer-theme{margin:0}
+/* A theme moves the picker's list with --picker-left and --picker-right when it would leave the window. */
+body.theme-home .pf-settings>summary{min-height:30px;padding:2px 10px}
+body.theme-home .pf-settings-panel{left:var(--picker-left,auto);right:var(--picker-right,0)}
+@media(max-width:900px){body.theme-home .pf-settings>summary{min-height:44px}}
 }

@@ -2,8 +2,7 @@
   'use strict';
   const materials = window.TIL_LIBRARY_INDEX || [];
   const $ = s => document.querySelector(s);
-  const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const topics = {cpp:'C / C++',unreal:'Unreal',ds:'자료구조',stl:'STL',oop:'객체지향 · 설계',memory:'포인터 · 메모리'};
+  const TIL = window.TIL, { esc, load } = TIL;
   const storageKey='til-library-preferences';
   let preferences={};
   try {preferences=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};} catch {}
@@ -13,17 +12,16 @@
   const state = {fields:[],publication:defaultPublication,query:'',tags:[],sort:'topic',subject:preferences.subject||'unreal',page:0};
   function savePreferences(){try{localStorage.setItem(storageKey,JSON.stringify({pins:[...pins],subject:state.subject}));}catch{}}
   const fields = r => r.topics || [r.topic];
-  const classification = r => fields(r).map(id=>topics[id]||id).join(' · ');
-  const pending=new Map(); let token = 0, requestedSection = null;
+  const classification = r => fields(r).map(id=>TIL.topic(id)?.title||id).join(' · ');
+  let token = 0, requestedSection = null;
   function active() { return location.hash === '#library' || location.hash.startsWith('#material='); }
-  const searchText = window.TIL_FILTERS?.searchText ?? (value => String(value).trim().toLocaleLowerCase());
+  const { searchText } = TIL;
   const queryTerms = query => searchText(query).split(/\s+/).filter(Boolean);
   const contains = (text, query) => queryTerms(query).every(term => searchText(text).includes(term));
   const matchesQuery = (r, query) => contains([r.title,r.summary,classification(r),...(r.outline||[]).map(s=>s.text)].join(' '), query);
-  const subjectGroups = window.TIL_LIBRARY_NAVIGATION || [];
-  if(!subjectGroups.some(g=>g.id===state.subject)&&!['all','pinned','unfiled'].includes(state.subject))state.subject='all';
-  const groupIds=g=>g.topics.flatMap(t=>t.documents);
-  const indexed=new Set(subjectGroups.flatMap(groupIds));
+  // Every note already carries its topic, so a new one appears under its subject without another list to edit.
+  const subjectGroups=TIL.shelf({by:'field',kind:'note',drafts:true}).map(({id,title,items})=>({id:id||'unfiled',title:id?title:'기타 자료',ids:items.map(item=>item.id)}));
+  if(!subjectGroups.some(g=>g.id===state.subject)&&!['all','pinned'].includes(state.subject))state.subject='all';
   function groupedSections(r) {
     const sections=(r.outline||[]).map((s,index)=>({...s,index}));
     const groups=(r.toc_groups||[]).map(g=>({...g,index:sections.findIndex(s=>s.title===g.start)})).filter(g=>g.index>=0).sort((a,b)=>a.index-b.index);
@@ -53,8 +51,7 @@
   }
   function cards() {
     const found=results(),searching=Boolean(state.query.trim());
-    const options=[{id:'all',title:'전체',ids:materials.map(r=>r.id)},...subjectGroups.map(g=>({...g,ids:groupIds(g)})),{id:'pinned',title:'고정',ids:[...pins]}];
-    if(materials.some(r=>!indexed.has(r.id)))options.push({id:'unfiled',title:'기타 자료',ids:materials.filter(r=>!indexed.has(r.id)).map(r=>r.id)});
+    const options=[{id:'all',title:'전체',ids:materials.map(r=>r.id)},...subjectGroups,{id:'pinned',title:'고정',ids:[...pins]}];
     const selected=options.find(g=>g.id===state.subject)||options[0];
     const shown=searching?found:found.filter(r=>selected.ids.includes(r.id));
     const pages=Math.max(1,Math.ceil(shown.length/12));state.page=Math.min(state.page,pages-1);
@@ -64,16 +61,6 @@
     $('#libraryPagination').innerHTML=pages>1?`<button type="button" data-library-page="${state.page-1}" ${state.page===0?'disabled':''}>이전</button><span>${state.page+1} / ${pages}</span><button type="button" data-library-page="${state.page+1}" ${state.page===pages-1?'disabled':''}>다음</button>`:'';
   }
   window.TIL_MATERIAL_VIEW={state,records:materials,results,matchesQuery,defaultPublication,matchesPublication,groupedSections,update(patch){Object.assign(state,patch,{page:0});cards();}};
-  function load(file) {
-    if(!/^data\/materials\/[a-zA-Z0-9_-]+\.js$/.test(file))return Promise.reject(new Error('잘못된 자료 경로입니다.'));
-    if(window.TIL_FILES?.[file]) return Promise.resolve(window.TIL_FILES[file]);
-    if(!pending.has(file))pending.set(file,new Promise((resolve,reject)=>{
-      const s=document.createElement('script');s.src=file;
-      const fail=()=>{pending.delete(file);s.remove();reject(new Error('자료를 열지 못했습니다.'));};
-      s.onload=()=>window.TIL_FILES?.[file]?resolve(window.TIL_FILES[file]):fail();s.onerror=fail;document.head.append(s);
-    }));
-    return pending.get(file);
-  }
   // The interactive demos are only used inside library notes, so the home page does not wait for them.
   const demoScripts=["assets/learning-demo-data.js","assets/learning-demos.js","assets/vector-demo.js","assets/binary-demo.js"];
   let demos;

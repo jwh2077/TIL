@@ -23,7 +23,10 @@ window.TIL_FILES["data/algorithms/swea-2005.js"] = [
     "verification": "SWEA Pass · 제출 2026-09-28 09:25 · 7 ms / 5,844 KB · My제출에서 코드와 결과 확인",
     "submission_url": "https://swexpertacademy.com/main/code/problem/problemSubmitHistory.do?contestProbId=AV5P0-h6Ak4DFAUq",
     "tags": [
-      "SWEA"
+      "SWEA",
+      "2차원 배열",
+      "vector",
+      "중첩 반복문"
     ]
   }
 ];

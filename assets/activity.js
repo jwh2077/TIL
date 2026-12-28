@@ -1,14 +1,10 @@
 (() => {
   'use strict';
-  const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value || '') && !Number.isNaN(Date.parse(value+'T00:00:00Z')) && new Date(value+'T00:00:00Z').toISOString().slice(0,10) === value;
-  function collect(records, algorithms, today) {
-    const days=new Map(), seen=new Set(); let excluded=0;
-    for(const [kind,rows] of [['record',records],['algorithm',algorithms]])for(const r of rows){
-      const key=kind+':'+r.id;if(seen.has(key))continue;seen.add(key);
-      if(!validDate(r.date) || r.date>today || (r.date_end && r.date_end!==r.date) || r.month==='project-period'){excluded++;continue;}
-      if(!days.has(r.date))days.set(r.date,[]);
-      days.get(r.date).push({id:r.id,title:r.title,date:r.date,kind,status:r.status});
-    }
+  const TIL=window.TIL;
+  // Exact days up to today. Periods, undated and future items are only counted.
+  function collect(today) {
+    const days=new Map(); let excluded=0;
+    for(const {id,items} of TIL.shelf({by:'day',kind:['record','algorithm']})) {if(id&&id<=today)days.set(id,items);else excluded+=items.length;}
     return {days,excluded};
   }
   function calendar(year) {
@@ -20,10 +16,10 @@
   }
   window.TIL_ACTIVITY={collect,calendar};
   if(typeof document==='undefined')return;
-  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const {esc}=TIL;
   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
   const currentYear=Number(today.slice(0,4));
-  const {days,excluded}=collect(window.TIL_INDEX.records,window.TIL_ALGORITHMS,today);
+  const {days,excluded}=collect(today);
   const years=[...new Set([currentYear,...[...days.keys()].map(d=>Number(d.slice(0,4)))])].sort((a,b)=>b-a);
   let year=currentYear,selected='',expanded=false;
   const host=document.createElement('section');host.id='learningActivity';host.className='learning-activity';host.hidden=true;
@@ -33,7 +29,7 @@
     const panel=host.querySelector('.activity-day');panel.hidden=!selected;
     if(!selected){panel.innerHTML='';return;}
     const entries=days.get(selected)||[];
-    panel.innerHTML=`<div class="activity-day-head"><h3>${esc(selected)}</h3><button type="button" class="related-button" data-clear-day>선택 해제</button></div>${entries.length?entries.map(r=>`<a class="activity-entry" href="#${r.kind}=${encodeURIComponent(r.id)}"><span class="topic-badge">${r.kind==='record'?'학습 기록':'알고리즘'}</span><strong>${esc(r.title)}</strong>${r.kind==='algorithm'?`<small>${esc(r.status)}</small>`:''}<span aria-hidden="true">→</span></a>`).join(''):'<p class="caption">이 날짜에 등록된 학습·알고리즘 기록이 없습니다.</p>'}`;
+    panel.innerHTML=`<div class="activity-day-head"><h3>${esc(selected)}</h3><button type="button" class="related-button" data-clear-day>선택 해제</button></div>${entries.length?entries.map(r=>`<a class="activity-entry" href="${esc(r.link)}"><span class="topic-badge">${r.kind==='record'?'학습 기록':'알고리즘'}</span><strong>${esc(r.title)}</strong>${r.kind==='algorithm'?`<small>${esc(r.status)}</small>`:''}<span aria-hidden="true">→</span></a>`).join(''):'<p class="caption">이 날짜에 등록된 학습·알고리즘 기록이 없습니다.</p>'}`;
   }
   function render(){
     const cells=calendar(year),weeks=cells.length/7;

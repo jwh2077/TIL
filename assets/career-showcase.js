@@ -3,15 +3,12 @@
   const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   // Case text: data/showcase.js.
   const cases=(window.TIL_SHOWCASE_DATA||[]).slice().sort((a,b)=>a.index.localeCompare(b.index));
-  const projectFor=item=>(window.TIL_PROJECTS||[]).find(p=>p.title===item.projectName);
+  const projectFor=item=>(window.TIL_PROJECTS||[]).find(p=>p.id===item.project);
   const resources=item=>{
     const project=projectFor(item);
-    const links=[...(project?.media?[project.media]:[]),...(project?.links||[])];
-    if(item.id==='case-chatx'){
-      const chapter=(window.TIL_PROJECTS||[]).find(p=>p.parts?.some(part=>part.title==='ChatX · 숫자 야구'));
-      const video=chapter?.parts.find(part=>part.title==='ChatX · 숫자 야구')?.video;
-      if(video)links.push({label:'ChatX 시연 영상',url:video});
-    }
+    // A case about one part of a project shows that part's video; the other links belong to the whole project.
+    const video=project?.parts?.find(part=>part.title===item.part)?.video;
+    const links=item.part?(video?[{label:item.title+' 시연 영상',url:video}]:[]):[...(project?.media?[project.media]:[]),...(project?.links||[])];
     return '<nav class="career-evidence-links" aria-label="프로젝트 자료">'+
       links.map(link=>'<a href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer">'+esc(link.label)+' ↗</a>').join('')+
       (project?'<a href="#project='+esc(project.id)+'">프로젝트 전체 기록 →</a>':'')+
@@ -43,12 +40,12 @@
     const item=cases.find(c=>c.id===id);
     if(!item)return '<div class="career-case"><a href="#projects">← 프로젝트 목록</a><h1>프로젝트를 찾을 수 없습니다.</h1></div>';
     const project=projectFor(item);
-    const period=project?.period||item.period;
+    const period=(!item.part&&project?.period)||item.period;
     const facts=[['형태',item.kind],['기간',period],['기술',item.engine],['담당',item.role]];
     return '<div class="career-case"><nav class="career-case-back"><a href="'+(project?'#project='+encodeURIComponent(project.id):'#projects')+'">'+(project?'← 프로젝트 상세':'← 프로젝트 목록')+'</a><span>'+esc(item.status)+'</span><button type="button" class="career-print">PDF로 저장 · 인쇄</button></nav>'+
       '<header class="career-case-hero"><h1>'+esc(item.title)+'</h1><p>'+esc(item.lead)+'</p>'+
       '<div class="career-case-facts">'+facts.map(([key,value])=>'<div><dt>'+esc(key)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</div></header>'+
-      resources(item)+(project?.cover?'<div class="career-case-visual">'+cover(item)+'</div>':'')+
+      resources(item)+(project?.cover&&!item.part?'<div class="career-case-visual">'+cover(item)+'</div>':'')+
       '<section class="career-case-section career-case-overview"><div><h2>내가 맡은 부분</h2><p>'+esc(item.summary)+'</p></div><ul>'+item.own.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>'+
       caseWork(item,project)+
       '<section class="career-case-section"><h2>결과와 확인 범위</h2>'+
@@ -56,5 +53,5 @@
       '<footer class="career-case-footer"><span>근거 · '+esc(item.evidence)+'</span><a href="#record='+encodeURIComponent(item.record)+'">원본 작업 기록 보기 →</a></footer>'+
       '<div class="career-case-next"><span>다음 프로젝트</span><a href="#career='+esc(cases[(cases.indexOf(item)+1)%cases.length].id)+'">'+esc(cases[(cases.indexOf(item)+1)%cases.length].title)+' →</a></div></div>';
   }
-  window.TIL_SHOWCASE={detail,workFigures,has:id=>cases.some(c=>c.id===id),cases:cases.map(({id,merged,index,title,kind,status,period,engine,role,lead,summary,tags,projectName,record,homeStory,practiceText,observation,outcome,caution,evidence,measurement,measured})=>({id,merged:Boolean(merged),index,title,kind,status,period,engine,role,lead,summary,tags,projectName,record,homeStory,practiceText,observation,outcome,caution,evidence,measurement,measured}))};
+  window.TIL_SHOWCASE={detail,workFigures,has:id=>cases.some(c=>c.id===id),cases:cases.map(({id,merged,index,title,kind,status,period,engine,role,lead,summary,tags,project,part,record,homeStory,practiceText,observation,outcome,caution,evidence,measurement,measured})=>({id,merged:Boolean(merged),index,title,kind,status,period,engine,role,lead,summary,tags,project,part,record,homeStory,practiceText,observation,outcome,caution,evidence,measurement,measured}))};
 })();

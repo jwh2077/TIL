@@ -20,6 +20,10 @@ window.TIL_FILES["data/2026/08/2026-08-01.js"] = [
       "각 작업의 개인 구현 및 완료 여부 확인"
     ],
     "primary_topic": "project",
+    "tags": [
+      "C++",
+      "상점"
+    ],
     "verification_note": "날짜는 같은 팀 TextRPG 묶음의 2026-07-29~2026-08-05 기록과 8.1.txt를 함께 보고 연결했다. 계획과 완료 작업은 구분해서 읽는다.",
     "date_start": "2026-08-01",
     "date_label": "2026-08-01",

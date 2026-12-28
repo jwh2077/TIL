@@ -5,9 +5,14 @@ window.TIL_FILES["data/materials/unreal-build-settings.js"] = [
     "title": "Unreal Build.cs 설정",
     "summary": "모듈 추가, Public/Private 선택 기준, 헤더 검색 경로와 파일 위치별 #include 예시.",
     "kind": "note",
-    "topic": "unreal",
+    "topic": "build",
     "topics": [
       "unreal"
+    ],
+    "tags": [
+      "빌드",
+      "Build.cs",
+      "헤더"
     ],
     "publication": "reference",
     "status": "빌드 설정 참고 · 2026-10-02",

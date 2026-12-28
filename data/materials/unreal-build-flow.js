@@ -5,9 +5,13 @@ window.TIL_FILES["data/materials/unreal-build-flow.js"] = [
     "title": "C++·Unreal 빌드 과정",
     "summary": "cpp와 헤더가 컴파일·링크되는 순서, UBT·UHT의 역할, IntelliSense와 실제 빌드 결과의 차이. Development·DebugGame·Shipping과 Editor 대상 구분.",
     "kind": "note",
-    "topic": "unreal",
+    "topic": "build",
     "topics": [
       "unreal"
+    ],
+    "tags": [
+      "빌드",
+      "헤더"
     ],
     "publication": "reference",
     "status": "빌드 과정 참고 · 2026-10-02",
