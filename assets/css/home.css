@@ -132,14 +132,14 @@
 .pf-button-secondary,.pf-site .pf-button-secondary{background:var(--pf-paper);color:var(--pf-accent);border-color:var(--pf-line)}
 .pf-button-secondary:hover,.pf-button-secondary:focus-visible{background:var(--pf-soft);border-color:var(--pf-accent)}
 /* Visitor-facing portfolio home (portfolio and journal themes) */
-.folio{max-width:1100px;padding-top:8px}
+.folio{max-width:var(--page);padding-top:8px}
 .folio .pf-index-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
 .folio .pf-index-heading h2{margin:0;font-size:var(--pf-fs-h2);line-height:1.35;letter-spacing:-.03em}
 .folio .pf-index-all{font-size:13px;font-weight:650;color:var(--pf-accent)}
 .folio-context{margin:0 0 4px;font-size:13px;font-weight:650;color:var(--pf-accent)}
 /* Intro: text and buttons beside the resume's skill table, kept short so the featured project shows on the first screen. */
 .folio .folio-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,44px);padding:26px 0 28px;margin-bottom:26px;border-bottom:1px solid var(--pf-line)}
-.folio .folio-intro h1{margin:0 0 10px;font-size:var(--pf-fs-h1);line-height:1.2;letter-spacing:-.04em;word-break:keep-all}
+.folio .folio-intro h1{margin:0 0 10px;font-size:var(--pf-fs-h1);line-height:1.2;letter-spacing:-.04em;word-break:keep-all;text-wrap:balance}
 .folio-intro-text>p{margin:0;font-size:16px;line-height:1.75;color:var(--pf-dim);word-break:keep-all}
 .folio-intro-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .folio-skills{padding:16px 18px;border:1px solid var(--pf-line);border-radius:6px;background:var(--pf-paper)}
@@ -169,11 +169,11 @@
 .folio-facts>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--pf-line)}
 .folio-facts>div:last-child{border-bottom:0;padding-bottom:0}
 .folio-facts dt{font-size:13px;font-weight:700;color:var(--pf-dim)}
-.folio-facts dd{margin:0;font-size:14px;line-height:1.6;color:var(--pf-ink);word-break:keep-all}
+.folio-facts dd{margin:0;font-size:14px;line-height:1.6;color:var(--pf-ink);word-break:keep-all;text-wrap:pretty}
 .folio-facts a{position:relative;z-index:1;color:var(--pf-accent);text-decoration:underline;text-underline-offset:3px}
-.folio-feature{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-bottom:16px}
-.folio-feature-media{display:flex;align-items:center;background:#252627}
-.folio-feature-media img{aspect-ratio:16/9;height:auto}
+.folio-feature{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);margin-bottom:16px}
+.folio-feature-media{position:relative;aspect-ratio:16/9;width:100%;align-self:stretch}
+.folio-feature-media img{position:absolute;inset:0;height:100%}
 .folio-wide{grid-column:1/-1}
 .folio-wide .folio-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:28px;align-items:start}
 .folio-wide .folio-copy>.folio-context,.folio-wide .folio-copy>h2,.folio-wide .folio-copy>p{grid-column:1}
@@ -183,10 +183,11 @@
 .folio-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:16px;position:relative;z-index:1}
 /* Personal practice and documents share one row under the projects. */
 .folio-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:28px 0 8px}
-.folio-panel{padding:18px 20px;border:1px solid var(--pf-line);border-radius:6px;background:var(--pf-paper)}
+.folio-panel{display:flex;flex-direction:column;padding:18px 20px;border:1px solid var(--pf-line);border-radius:6px;background:var(--pf-paper)}
 .folio-panel>h2{margin:0 0 8px;font-size:var(--pf-fs-h2);line-height:1.35;letter-spacing:-.03em}
+.folio-practice h3{margin:0 0 8px;font-size:18px;line-height:1.35;letter-spacing:-.02em}
 .folio-practice>p:not(.folio-context){margin:0;font-size:15px;line-height:1.7;word-break:keep-all}
-.folio-more{display:inline-block;margin-top:10px;padding:4px 0;font-size:14px;font-weight:650;color:var(--pf-accent);text-decoration:underline;text-underline-offset:3px}
+.folio-more{align-self:flex-start;margin-top:auto;padding:12px 0 4px;font-size:14px;font-weight:650;color:var(--pf-accent);text-decoration:underline;text-underline-offset:3px}
 .folio-docs ul{margin:0;padding:0;list-style:none}
 .folio-docs li+li{border-top:1px solid var(--pf-line)}
 .folio-docs a{display:grid;gap:2px;padding:9px 0;color:var(--pf-ink);text-decoration:none}
@@ -195,14 +196,26 @@
 .folio-docs span{font-size:13px;color:var(--pf-dim)}
 .pf-footer{align-items:center}
 .pf-footer-theme:empty{display:none}
+@media(min-width:961px) and (max-width:1259px){
+ .folio-feature{grid-template:auto auto 1fr auto auto/minmax(0,1.4fr) minmax(0,1fr);column-gap:24px}
+ .folio-feature-media{grid-area:1/1/5/2}
+ .folio-feature .folio-copy{display:contents}
+ .folio-feature .folio-copy>*{margin-right:24px}
+ .folio-feature .folio-context{padding-top:20px}
+ .folio-feature .folio-actions{padding:14px 0 20px}
+ .folio-feature .folio-facts{grid-area:5/1/auto/-1;margin:0 24px 16px}
+}
+@media(max-width:960px){
+ .folio-feature{grid-template-columns:minmax(0,1fr)}
+}
 @media(max-width:900px){
  .folio .folio-intro{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
  .folio .folio-intro{padding:16px 0 22px}
- .folio-feature,.folio-cards,.folio-bottom{grid-template-columns:minmax(0,1fr)}
- .folio-feature-media img{aspect-ratio:16/9;height:auto}
+ .folio-cards,.folio-bottom{grid-template-columns:minmax(0,1fr)}
  .folio-wide .folio-copy{display:flex}
+ .folio-wide .folio-facts{margin-top:14px}
  .folio-skills dl>div{grid-template-columns:76px minmax(0,1fr)}
  .pf-footer-theme{margin-top:16px}
 }

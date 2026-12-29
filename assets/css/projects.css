@@ -90,6 +90,7 @@
  .project-index-info .project-index-role{font-weight:650;color:var(--pf-ink)}
  .project-index-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:4px}
  .project-index-actions a,.project-index-actions .project-video{font-size:13px;color:var(--pf-accent);font-weight:650;text-decoration:underline;text-underline-offset:3px;background:transparent;border:0;padding:5px 0;min-height:0;border-radius:0}
+ .project-index-actions :is(.project-video,.caption){margin:0}
  .project-index-actions .caption{font-size:12px}
  .project-index-personal{margin-top:30px}
  .project-index-personal ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--pf-line)}
@@ -118,7 +119,6 @@
 }
 @media screen and (max-width:460px){
  .project-index-row.has-cover:not(.project-index-feature){grid-template-columns:minmax(0,1fr)}
- .project-index-row:not(.project-index-feature) .project-index-image img{max-height:180px}
  .project-shortcuts{grid-template-columns:1fr}
 }
 @media print{

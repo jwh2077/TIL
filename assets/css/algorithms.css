@@ -7,6 +7,20 @@
 @media(max-width:600px){
  .algorithm-review .caption{flex-basis:100%;margin:2px 0}
 }
+/* One problem per row, like the study records: date, title, topic and result, then the link to the original problem. */
+#algorithmCards .record{display:grid;grid-template-columns:minmax(0,1fr) auto}
+#algorithmCards .record-button{display:grid;grid-template-columns:92px minmax(0,1fr) 210px;align-items:baseline;gap:16px}
+#algorithmCards .record-description strong{word-break:keep-all}
+.algorithm-marks{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:var(--muted)}
+#algorithmCards .source{align-self:start;margin-top:3px;padding:0 8px;font-size:13px;line-height:44px;font-weight:650;white-space:nowrap}
+@media(max-width:800px){
+ #algorithmCards .record-button{grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+ #algorithmCards .source{position:absolute;top:0;right:0;margin:0}
+ #algorithmCards .record-date{grid-area:1/1}
+ #algorithmCards .algorithm-marks{grid-area:1/2;font-size:12px}
+ #algorithmCards .record-description{grid-area:2/1/auto/-1}
+ #algorithmCards .record-excerpt,.algorithm-source-word{display:none}
+}
 .algorithm-tag-popover{width:460px;max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain}
 .algorithm-tag-group{margin:0;padding:10px 0;border:0;border-top:1px solid var(--line)}
 .algorithm-tag-group h3,.filter-option .algorithm-tag-group>summary{font-size:14px;font-weight:650;margin:0 0 7px;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink)}

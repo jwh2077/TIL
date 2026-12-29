@@ -51,11 +51,12 @@ function intro(){
 }
 function portfolioHome(){
   // Each card reads role → problem → result in labelled rows; numbers appear only inside the result sentence.
+  // A project without a measurement says what the work was instead.
   const facts=(item,project)=>{
     const story=item.homeStory;
     const rows=[['담당',esc(project.cardRole||item.role)]];
     if(story)rows.push(['해결한 문제',link(story.record?route('record',story.record):route('project',project.id),story.title)]);
-    if(item.measured?.summary)rows.push(['확인한 결과',esc(item.measured.summary)]);
+    rows.push(item.measured?.summary?['확인한 결과',esc(item.measured.summary)]:['작업 내용',esc(item.summary)]);
     return '<dl class="folio-facts">'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
   };
   const card=item=>{
@@ -73,7 +74,7 @@ function portfolioHome(){
   const lead=projects.find(item=>projectFor(item)?.featured);
   const cards=(lead?feature(lead):'')+'<div class="folio-cards">'+projects.filter(item=>item!==lead).map(card).join('')+'</div>';
   const practice=cases.find(item=>projectFor(item)?.activity==='personal');
-  const personal=practice?'<section class="folio-panel folio-practice" aria-labelledby="pf-practice"><h2 id="pf-practice">개인 실습</h2><p class="folio-context">'+esc(practice.title)+' · '+esc(practice.period)+' · '+esc(practice.kind)+'</p><p>'+esc(practice.practiceText)+'</p>'+link(route('career',practice.id),'기술 사례 보기 →','folio-more')+'</section>':'';
+  const personal=practice?'<section class="folio-panel folio-practice" aria-labelledby="pf-practice"><h2 id="pf-practice">개인 실습</h2><p class="folio-context">'+esc(practice.period)+' · '+esc(practice.kind)+'</p><h3>'+esc(practice.title)+'</h3><p>'+esc(practice.practiceText)+'</p>'+link(route('career',practice.id),'기술 사례 보기 →','folio-more')+'</section>':'';
   const docs=(window.TIL_CAREER?.primaryDocuments()||[]).slice(0,3);
   const documents='<section class="folio-panel folio-docs" aria-labelledby="pf-documents"><div class="pf-index-heading"><h2 id="pf-documents">문서</h2>'+link('#documents','전체 보기 →','pf-index-all')+'</div><ul>'+docs.map(d=>'<li><a href="'+route('career',d.id)+'"><strong>'+esc(d.title)+'</strong><span>'+esc(d.summary)+'</span></a></li>').join('')+'</ul></section>';
   return '<div class="pf-site pf-index folio">'+intro()+'<section class="folio-projects" aria-labelledby="pf-projects"><div class="pf-index-heading"><h2 id="pf-projects">프로젝트</h2>'+link('#projects','전체 보기 →','pf-index-all')+'</div>'+cards+'</section><div class="folio-bottom">'+personal+documents+'</div>'+footer()+'</div>';

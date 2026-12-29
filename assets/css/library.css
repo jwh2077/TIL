@@ -1,10 +1,8 @@
 /* 자료실 목록과 정리 노트 본문. */
 @layer base{
 .material-section,.project-section,.section,.related,.project-section>h2,.material-section>h2{scroll-margin-top:115px}
-.library-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))!important}
 @media(max-width:800px){
  .project-section>h2,.material-section>h2,.section,.related{scroll-margin-top:135px}
- .library-grid{grid-template-columns:1fr!important}
 }
 .material-section th{background:var(--soft)}
 .material-section td,.material-section th{vertical-align:top}
@@ -92,7 +90,6 @@
 }
 #libraryPage{max-width:920px}
 .library-search{width:min(100%,480px);padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;margin:20px 0 5px}
-.library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:15px;margin-top:22px}
 .material-section{margin-top:30px;scroll-margin-top:24px}
 .material-section h2{font-size:1.3rem}
 .material-section h3{font-size:1rem}
@@ -147,7 +144,6 @@ body.reading #libraryPage .intro{font-size:16px;color:var(--pf-dim)}
 }
 @media screen{
  .learning-activity{border:1px solid var(--pf-line);border-radius:3px;background:var(--pf-paper)}
- #algorithmPage .library-grid{grid-template-columns:1fr;gap:0}
  #librarySubjects button{border-radius:2px;border-left:3px solid transparent}
  #librarySubjects button[aria-pressed=true]{border-left-color:var(--pf-accent)}
  .library-results .material-row{border-radius:0}
