@@ -89,6 +89,6 @@ window.TIL_FILES["data/2026/09/2026-09-24_2026-09-25.js"] = [
     "date_start": "2026-09-25",
     "date_label": "2026-09-25",
     "activity": "team",
-    "notice": "당시 수정하면서 적어 둔 내용이라, 마지막 코드와는 조금 다를 수 있다. Damage Sense와 감지 상태 분리는 설계 단계의 내용이다. BP_Whisper의 세부 설정과 Collision 수정 뒤 실행 결과는 기록에 없다. 이후 공격 범위를 바꾼 9/28 커밋도 함께 연결해 뒀다."
+    "notice": "Damage Sense와 감지 상태 분리는 설계까지만 했다. BP_Whisper의 세부 설정과 Collision을 고친 뒤의 실행 결과는 적어 두지 않았다. 공격 범위는 9월 28일에 다시 바꿔서 그 커밋도 연결해 뒀다."
   }
 ];

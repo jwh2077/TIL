@@ -16,7 +16,7 @@ window.TIL_FILES["data/2026/09/2026-09-02.js"] = [
     ],
     "mistakes_or_difficulties": [
       "SpawnRandomItem은 SpawnItem을 호출한 뒤 항상 nullptr을 반환한다. StartWave는 이 반환값으로 코인 수를 세므로 생성 수가 늘지 않아 코인 수집으로 웨이브를 끝내는 경로에 문제가 생길 수 있다.",
-      "레벨 타이머와 웨이브 타이머가 함께 끝날 때 중복으로 넘어가는지는 실행 확인이 필요하다."
+      "레벨 타이머와 웨이브 타이머가 함께 끝날 때 중복으로 넘어가는지는 실행해서 봐야 한다."
     ],
     "source_files": [
       "CH3GameState.cpp",

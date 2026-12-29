@@ -69,6 +69,6 @@ window.TIL_FILES["data/2026/06/2026-06-29.js"] = [
     ],
     "repository_verification": "사용자가 제공한 저장소 연결 정보 기준. 로컬 FirstFPS 경로를 현재 읽을 수 없어 Git 이력과 Blueprint 노드·실행 결과는 대조하지 않았다.",
     "activity": "personal",
-    "notice": "시야에 따라 이동 속도가 바뀌던 문제를 어떻게 처리했는지는 원문에 남아 있지 않다."
+    "notice": "시야에 따라 이동 속도가 바뀌던 문제를 어떻게 처리했는지는 적어 두지 않았다."
   }
 ];
