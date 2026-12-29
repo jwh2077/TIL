@@ -4,7 +4,7 @@ window.TIL_SHOWCASE_DATA=[
   {
     "homeStory": {
       "linkLabel": "적 AI 구현 과정",
-      "title": "자동화 테스트는 통과했는데 PIE에서 적이 움직이지 않을 때",
+      "title": "테스트는 모두 통과했는데 게임을 켜면 적이 가만히 서 있던 문제",
       "record": "20261206-final-enemy-ai",
       "text": "이동 컴포넌트가 높이를 고정하면서 바닥에 붙은 적이 옆으로 가지 못했습니다. 빈 시험 세계에는 바닥이 없어 자동화 테스트가 놓친 경우였습니다."
     },
@@ -33,7 +33,7 @@ window.TIL_SHOWCASE_DATA=[
     "challenge": "몬스터 종류가 늘어날 것을 고려한 구조가 필요했고, 다른 담당의 코드와 명세에 닿는 부분이 많았습니다.",
     "approach": "두뇌를 인터페이스로 두고 행동은 부품으로 끼웠습니다. 다른 담당 코드에 닿는 부분은 명세 변경과 확인 요청을 먼저 거쳤습니다.",
     "measured": {
-      "summary": "적 8마리가 동시에 움직이는 PIE에서 10.14초 동안 607프레임, 평균 59.8 FPS(상한 60)였습니다.",
+      "summary": "몬스터마다 길을 따로 찾으면 무거울 것 같아, 대상이 움직이거나 길이 막혔을 때만 찾도록 정했습니다. 적 8마리가 함께 움직일 때 평균 59.8 FPS였습니다(상한 60, 에디터에서 10.14초).",
       "caption": "2026.12.07~12.09 · 에디터 PIE 로그와 명령줄 자동화 테스트 · 팀 저장소는 비공개",
       "columns": [
         "확인 항목",
@@ -78,7 +78,7 @@ window.TIL_SHOWCASE_DATA=[
     "record": "20261207-final-enemy-ai-wave"
   },
   {
-    homeStory:{linkLabel:'공격 판정 조사 과정',title:'공격 모션은 나오는데 피해가 들어가지 않을 때',text:'공격 대상과 Notify 실행 시점, 충돌 범위를 나눠 살폈습니다. 제가 맡은 근접 적은 사거리 진입 시 대상을 기억하고, 공격 Notify에서 피해를 줍니다. 종료 후 같은 전방 거리(95 cm), 고정 30 Hz로 비교했을 때 손 Sphere는 50회 중 24회, 루트 Box는 50회 모두 피해가 들어갔습니다.'},
+    homeStory:{linkLabel:'공격 판정 조사 과정',title:'몬스터가 때리는 모션은 나오는데 피해가 안 들어가던 문제',text:'공격 대상과 Notify 실행 시점, 충돌 범위를 나눠 살폈습니다. 제가 맡은 근접 적은 사거리 진입 시 대상을 기억하고, 공격 Notify에서 피해를 줍니다. 종료 후 같은 전방 거리(95 cm), 고정 30 Hz로 비교했을 때 손 Sphere는 50회 중 24회, 루트 Box는 50회 모두 피해가 들어갔습니다.'},
     id:'case-priest',merged:true,index:'02',title:'Project Priest',kind:'팀 액션 게임 · 4명',status:'발표 완료',
     period:'2026.09',engine:'Unreal Engine 5 · C++',role:'적 AI · 무기 파츠 · UI 데이터 연동',
     lead:'공격 모션은 나오는데 피해가 들어가지 않던 문제를 추적했습니다. 적 전방 95 cm·고정 30 Hz 자동화 테스트에서 손 Sphere는 50회 중 24회(48%), 바꾼 루트 Box는 50회 중 50회(100%) 피해가 들어갔습니다.',
@@ -91,7 +91,7 @@ window.TIL_SHOWCASE_DATA=[
     // 2026-12-04 automation test, same numbers as career/portfolio.md. `summary` explains the result in words;
     // the table keeps the compared conditions next to each value so numbers never appear without context.
     measured:{
-      summary:'공격 판정을 손 Sphere에서 루트 Box로 바꾼 뒤, 같은 테스트에서 피해 적용 비율이 48~76%에서 모든 조건 100%로 늘었습니다.',
+      summary:'때리는 순간에만 닿았는지 보니 프레임 사이에 놓치고 있었습니다. 플레이어가 사거리에 들어온 것을 미리 기억해 두게 바꿨고, 같은 테스트에서 48~76%만 들어가던 피해가 모두 들어갔습니다.',
       caption:'2026.12.04 자동화 테스트 · 플레이어를 적 앞 95 cm에 두고 조건마다 약 50회 공격 Notify 발생',
       columns:['조건','손 Sphere (변경 전)','루트 Box (변경 후)'],
       rows:[['멈춰 있는 플레이어 · 고정 120·60·30·15 Hz','48~76%','각 조건 50회 중 50회 (100%)'],['공격 중 범위로 걸어 들어올 때 · 60 Hz','46회 중 30회 (65%)','40회 중 40회 (100%)']]
@@ -102,7 +102,7 @@ window.TIL_SHOWCASE_DATA=[
     evidence:'9월 개발 기록 · 팀 발표 · 12월 4일 판정 및 순찰 테스트',record:'20260925-priest-ai',measurement:{label:'12월 4일 측정 조건과 결과',doc:'projects'}
   },
   {
-    homeStory:{linkLabel:'가드 이동 작업 기록',title:'가드를 풀면 방어구 무게에 맞춰 이동 속도를 다시 계산한다',text:'가드를 풀 때 기본 속도로 되돌리면 무거운 방어구의 감속 효과까지 사라질 수 있습니다. 가드 상태가 바뀌는 순간 캐릭터가 알림을 받아, 현재 방어구 무게와 가드 여부로 이동 속도를 다시 계산하도록 바꿨습니다.',record:'20261117-dont-drop'},
+    homeStory:{linkLabel:'가드 이동 작업 기록',title:'가드를 풀 때 갑옷 때문에 느려진 속도까지 원래대로 돌아갈 수 있던 문제',text:'가드를 풀 때 기본 속도로 되돌리면 무거운 방어구의 감속 효과까지 사라질 수 있습니다. 가드 상태가 바뀌는 순간 캐릭터가 알림을 받아, 현재 방어구 무게와 가드 여부로 이동 속도를 다시 계산하도록 바꿨습니다.',record:'20261117-dont-drop'},
     id:'case-dontdrop',merged:true,index:'01',title:'Don’t Drop',kind:'팀 멀티플레이 게임 · 5명',status:'발표 완료',
     project:'chapter-4-team',
     period:'2026.10~11',engine:'Unreal Engine 5.6 · C++',role:'캐릭터 이동 · 입력 · 전투 연결',
@@ -113,7 +113,7 @@ window.TIL_SHOWCASE_DATA=[
     challenge:'출발 속도를 높였더니 처음 빠르게 움직인 뒤 급격히 느려져 대시처럼 보였습니다. 테이블에 있는 값이 실제 이동 컴포넌트에 적용되지 않는 구간도 확인했습니다.',
     approach:'시작 순간의 속도와 입력을 누르는 동안 증가하는 이동 세기를 분리했습니다. CharacterMovementComponent에 값을 적용하고, 무게가 바뀌면 최대 속도 등을 다시 계산하는 흐름을 정리했습니다. 갑옷이 무거울수록 둔하고 가벼울수록 가볍게 움직이도록 속도·가속·감속·마찰·중력에 무게 계수를 두었고, 밸런스 조정 중에 바뀔 값이라 DataTable로 뺐습니다.',
     measured:{
-      summary:'방어구가 무거울수록 최고 속도가 낮아지고 늦게 멈춥니다. 키를 놓은 뒤 정지까지 갑옷 없음 0.25초, 무거운 갑옷 0.73초가 걸렸습니다.',
+      summary:'무거운 갑옷은 더 밀리고 불편하게, 가벼운 갑옷은 가볍게 움직이도록 했습니다. 키를 놓고 멈추기까지 갑옷이 없으면 0.25초, 무거운 갑옷은 0.73초 걸립니다.',
       caption:'2026.12.04 자동화 테스트 · 실제 갑옷 데이터로 정지 상태에서 3초 동안 앞으로 이동, 조건당 5회',
       columns:['항목','갑옷 없음','가벼운 갑옷','무거운 갑옷'],
       rows:[['최대 속도','900 cm/s','825 cm/s','675 cm/s'],['키를 놓은 뒤 정지까지','0.25초','0.38초','0.73초']]
@@ -126,7 +126,7 @@ window.TIL_SHOWCASE_DATA=[
   },
   {
     // Home page “개인 실습” paragraph.
-    practiceText:'숫자 야구의 정답 판정은 서버의 GameMode에 두고, 이름과 시도 횟수는 PlayerState에 저장했습니다. 채팅은 서버가 각 플레이어의 Client RPC를 호출해 전달하도록 코드를 작성했습니다.',
+    practiceText:'채팅으로 숫자 야구를 하는 실습입니다. 정답 판정은 서버에만 있는 GameMode에 두었습니다. 채팅을 한 번에 뿌리면 다른 사람 화면에는 전달되지 않아서, 서버가 플레이어마다 따로 보내도록 했습니다.',
     // part: 프로젝트 전체가 아니라 그 안의 한 갈래만 다룬 사례.
     project:'chapter-4',part:'ChatX · 숫자 야구',
     id:'case-chatx',index:'04',title:'ChatX · 숫자 야구',kind:'개인 멀티플레이 실습',status:'학습·구현 기록',
@@ -143,11 +143,11 @@ window.TIL_SHOWCASE_DATA=[
     evidence:'TIL 2026.10.12 / RPC·숫자 야구 실습 기록',record:'20261012-chatx'
   },
   {
-    homeStory:{linkLabel:'상점·아이템 구조',title:'상점 거래와 아이템 소유권 분리',text:'Shop은 구매·판매를 처리하고 Item은 아이템 데이터를 관리하도록 나눴습니다. 아이템 소유권은 unique_ptr로 표현하고, 전투·아이템·골드 기록을 Logger에 모았습니다. 당시 상점 화면과 집계 화면에서 두 기능을 살펴볼 수 있습니다.'},
+    homeStory:{linkLabel:'상점·아이템 구조',title:'상점과 아이템 코드가 섞이지 않게 나누기',text:'Shop은 구매·판매를 처리하고 Item은 아이템 데이터를 관리하도록 나눴습니다. 아이템 소유권은 unique_ptr로 표현하고, 전투·아이템·골드 기록을 Logger에 모았습니다. 당시 상점 화면과 집계 화면에서 두 기능을 살펴볼 수 있습니다.'},
     id:'case-textrpg',index:'03',title:'제13 던전',kind:'C++ 콘솔 팀 프로젝트',status:'팀 과제 마무리',
     period:'2026.07~08',engine:'C++ · STL',role:'상점 · 아이템 · Logger',
     lead:'상점 기능을 구현하고 아이템 소유권과 클래스 책임을 분리했습니다.',
-    summary:'아이템 구매·판매와 데이터 기록, unique_ptr을 이용한 Item 관리 구조를 다뤘습니다.',
+    summary:'탕비실 자판기에서 사고 보급품 회수소에 파는 상점을 만들었습니다. 얻고 쓴 아이템과 골드는 Logger에 모아 통계 화면에서 볼 수 있습니다.',
     tags:['C++','std::unique_ptr','Git 협업'],
     project:'archive-d300-20-54-65-78-74-52-50-47',
     own:['Shop 구매·판매 기능과 Item 클래스 분리','std::unique_ptr<Item> 기반 관리','Logger 데이터 집계 및 Git 협업'],
