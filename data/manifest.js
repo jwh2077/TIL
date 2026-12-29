@@ -1,6 +1,132 @@
 window.TIL_INDEX = {
   "records": [
     {
+      "id": "20261229-final-spawn-bug-boss-transition",
+      "date": "2026-12-29",
+      "date_end": null,
+      "date_label": "2026-12-29",
+      "title": "최종 프로젝트 · 공중에 뭉쳐 나오는 적의 원인, 보스 페이즈 전환 수정",
+      "summary": "버섯이 공중에 뭉쳐 나오는 버그를 시험 맵과 자동 반복 시험으로 쫓아, 궁극기 그림이 길 찾기 발판으로 남는 원인을 찾았다. 막힌 자리 스폰(PR #311)과 보스 전환이 기절로 끊기는 문제(PR #314)도 고쳤다.",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "NavMesh",
+        "디버깅",
+        "테스트",
+        "AI"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-29.js"
+    },
+    {
+      "id": "20261228-final-airborne-ranged-attack-token",
+      "date": "2026-12-28",
+      "date_end": null,
+      "date_label": "2026-12-28",
+      "title": "최종 프로젝트 · 하늘을 나는 적과 공격 예고 변경, 공격 토큰",
+      "summary": "박쥐와 새끼 용이 스쳐 지나가며 공격하게 하고 보스의 불편한 점 세 가지를 고쳤다(PR #291). 원거리 적의 공격 예고를 빨간 선으로 바꾸고(PR #288), 동시에 공격하는 적의 수를 제한하는 공격 토큰을 만들었다(PR #293).",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "데이터 테이블",
+        "설계",
+        "테스트",
+        "Codex",
+        "AI"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-28.js"
+    },
+    {
+      "id": "20261225-dont-drop-merge-heavy-armor",
+      "date": "2026-12-25",
+      "date_end": "2026-12-28",
+      "date_label": "2026-12-25 ~ 2026-12-28",
+      "title": "Don’t Drop · 방어구 추가와 dev 병합, 망치 공격 일그러짐 수정",
+      "summary": "경갑 꿀벌과 중갑 성채를 추가하고 커스터마이징 작업을 dev에 합쳤다(PR #54). 이후 망치 공격 때 몸이 일그러지는 정도를 줄이고, 중갑 두 벌을 전신을 감싸는 모양으로 바꿨다.",
+      "project": "Don’t Drop",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "애니메이션",
+        "Blender",
+        "캐릭터 외형",
+        "AI"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-25_2026-12-28.js"
+    },
+    {
+      "id": "20261227-final-combat-density-airborne-design",
+      "date": "2026-12-27",
+      "date_end": null,
+      "date_label": "2026-12-27",
+      "title": "최종 프로젝트 · 전투가 부족한 이유 확인, 하늘을 나는 적의 공격 정하기",
+      "summary": "몬스터를 추가해도 전투가 부족하게 느껴져 로그로 적의 수와 전투 시간을 확인하고 2~5층의 적 예산을 2배로 올렸다. 박쥐는 멈추지 않고 스쳐 지나가며 무는 방식으로 정했다.",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "데이터 테이블",
+        "설계",
+        "웨이브",
+        "AI"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-27.js"
+    },
+    {
+      "id": "20261226-final-boss-balance-attack-art",
+      "date": "2026-12-26",
+      "date_end": null,
+      "date_label": "2026-12-26",
+      "title": "최종 프로젝트 · 보스 패턴 비중과 수치 조정, 공격 그림 고르기",
+      "summary": "로그에서 거의 안 나오던 새 보스 패턴의 비중을 올려 PR #270으로 올렸다. 주민과 적의 수치를 조정하고, 탄과 장판 그림을 시안을 보고 골라 바꿨다(PR #271).",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "데이터 테이블",
+        "테스트",
+        "Codex",
+        "AI"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-26.js"
+    },
+    {
+      "id": "20261225-final-boss-concept-patterns",
+      "date": "2026-12-25",
+      "date_end": null,
+      "date_label": "2026-12-25",
+      "title": "최종 프로젝트 · 1~5층 보스 컨셉 패턴 추가",
+      "summary": "단검 탄막, 주민 던지기 피해, 폐문 자세, 라이프베슬과 폭탄 해골, 불타는 띠를 층마다 추가했다. 플레이하다가 멈춘 이유를 찾아 고치고, 하드 1~5층 보스가 페이즈 3까지 가는 것을 확인했다.",
+      "project": "최종 프로젝트",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "StateTree",
+        "설계",
+        "디버깅",
+        "AI"
+      ],
+      "activity": "team",
+      "month": "2026-12",
+      "file": "data/2026/12/2026-12-25.js"
+    },
+    {
       "id": "20261224-final-enemy-variety-lord-target",
       "date": "2026-12-24",
       "date_end": null,
@@ -566,6 +692,26 @@ window.TIL_INDEX = {
       "activity": "team",
       "month": "2026-11",
       "file": "data/2026/11/2026-11-16.js"
+    },
+    {
+      "id": "20261114-dont-drop",
+      "date": "2026-11-14",
+      "date_end": null,
+      "date_label": "2026-11-14",
+      "title": "Don’t Drop · 옆구리와 그림자, 방어구 보정 이어서 맡기기",
+      "summary": "임시 프로젝트에서 공격·방어 모션 때 늘어나는 옆구리, 발자국처럼 남는 그림자, 방어구 위치를 AI에 이어서 맡겼다. 캐릭터 폴더의 주석과 AI가 만든 코드는 내 스타일에 맞춰 정리하게 했다.",
+      "project": "Don’t Drop",
+      "primary_topic": "unreal",
+      "tags": [
+        "Unreal",
+        "C++",
+        "애니메이션",
+        "캐릭터 외형",
+        "AI"
+      ],
+      "activity": "team",
+      "month": "2026-11",
+      "file": "data/2026/11/2026-11-14.js"
     },
     {
       "id": "20261113-dont-drop",
